@@ -1,0 +1,2 @@
+export const task = () => 'a markscheme. If a source paper is supplied, match its question numbers, parts and marks exactly; otherwise write a short original practice set first. Use a table: question, answer and method, marks, guidance; give method, accuracy and reasoning marks where the subject uses them, accepted equivalent answers and common errors, and state the total.';
+export const rules = () => ['Question numbers and marks must match the source paper exactly. Check every calculation and the total.'];

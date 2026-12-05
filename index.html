@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-prog="MYP">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Planfolio: free planning documents for IB MYP and DP teachers">
+<meta name="referrer" content="no-referrer">
+<title>Planfolio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side" aria-label="Planfolio navigation">
+    <a class="brand" href="#dashboard" aria-label="Planfolio dashboard">
+      <picture class="logo logo-auto">
+        <source srcset="/mark-dark.svg" media="(max-width: 899px) and (prefers-color-scheme: dark)">
+        <source srcset="/mark-light.svg" media="(max-width: 899px)">
+        <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-light.svg" alt="Planfolio" height="28">
+      </picture>
+      <picture class="logo logo-light">
+        <source srcset="/mark-light.svg" media="(max-width: 899px)">
+        <img src="/logo-light.svg" alt="Planfolio" height="28">
+      </picture>
+      <picture class="logo logo-dark">
+        <source srcset="/mark-dark.svg" media="(max-width: 899px)">
+        <img src="/logo-dark.svg" alt="Planfolio" height="28">
+      </picture>
+    </a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="sfoot">
+      <button class="coffee" id="coffeeBtn" type="button">Buy a coffee for a good cause<span>Optional. Every donation goes to Humanity Exists</span></button>
+      <p class="snote">Independent tool, not affiliated with the IB</p>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <header class="top">
+      <div class="crumb">Planfolio / <strong id="crumb">Dashboard</strong></div>
+      <div class="tright">
+        <div class="seg" role="group" aria-label="Programme">
+          <button type="button" data-prog="MYP" aria-pressed="true"><span class="dot myp"></span>MYP</button>
+          <button type="button" data-prog="DP" aria-pressed="false"><span class="dot dp"></span>DP</button>
+        </div>
+        <button class="chip" id="aiChip" type="button" title="AI connection"><i></i><span>Demo mode</span></button>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light or dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      </div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="view" id="v-dashboard">
+      <div class="vhead"><div><h1 id="dashTitle">Planning</h1><p id="dashSub"></p></div><button class="btn" type="button" data-go="lesson-plan">Plan a lesson</button></div>
+      <div class="stack">
+        <div class="progs">
+          <div class="prog myp"><h2><span class="dot myp"></span>MYP</h2><p>Years 1 to 5, eight subject groups, criteria A to D, units built on concepts and global contexts</p><button class="ghost" type="button" data-pickprog="MYP">Plan for MYP</button></div>
+          <div class="prog dp"><h2><span class="dot dp"></span>DP</h2><p>Years 1 and 2, SL and HL courses, exam sessions and syllabus versions</p><button class="ghost" type="button" data-pickprog="DP">Plan for DP</button></div>
+        </div>
+        <div class="panel pad">
+          <h2 class="ptitle">Teaching context</h2><p class="psub">Entered once and shared by all ten tools. Change it in any tool's planning brief.</p>
+          <div class="ctx" id="ctxCards"></div>
+          <h2 class="ptitle mt-24">Workflow</h2><p class="psub">Each step can start from the one before it</p>
+          <div class="flow" id="flow"></div>
+        </div>
+        <div class="panel pad callout" id="keyCallout"><div><h2 class="ptitle">Demo templates until you add a Gemini key</h2><p class="psub">A free key from Google AI Studio takes about two minutes</p></div><button class="ghost" type="button" data-go="connect-ai">Add key</button></div>
+        <div class="panel pad"><h2 class="ptitle mb-8">Recent documents</h2><div class="list" id="recent"></div></div>
+      </div>
+    </section>
+
+    <!-- Tool workspace, shared by all ten modules -->
+    <section class="view hidden" id="v-tool">
+      <div class="vhead"><div><h1 id="toolTitle">Lesson planner</h1><p id="toolDesc"></p></div></div>
+      <div class="work">
+        <section class="panel" aria-label="Planning brief">
+          <div class="phead"><h2 class="ptitle">Planning brief</h2><span class="badge" id="progBadge">MYP</span></div>
+          <form id="brief" novalidate>
+            <div class="two"><div class="field"><label for="fGroup">Subject group</label><select id="fGroup"></select></div><div class="field"><label for="fSubject">Subject or course</label><select id="fSubject"></select></div></div>
+            <div class="field hidden" id="customWrap"><label for="fCustom">Course name</label><input id="fCustom" maxlength="120" placeholder="Exact subject or language"></div>
+            <div class="two"><div class="field"><label for="fYear">Year</label><select id="fYear"></select></div><div class="field"><label for="fLevel">Level</label><select id="fLevel"></select></div></div>
+            <div class="field" id="mypVer"><label for="fFramework">MYP framework</label><select id="fFramework"><option>Established MYP framework</option><option>Enhanced framework (school confirmed)</option></select></div>
+            <div class="two hidden" id="dpVer"><div class="field"><label for="fSession">Exam session</label><select id="fSession"><option>May</option><option>November</option></select></div><div class="field"><label for="fExam">Exam year</label><input id="fExam" type="number" min="2026" max="2035" value="2027"></div></div>
+            <p class="hint" id="verHint"></p>
+            <div class="field"><label for="fUnit">Unit or topic <span class="req">required</span></label><input id="fUnit" maxlength="160" required></div>
+            <div class="field"><label for="fTopics">Topics or syllabus content <span class="req">required</span></label><textarea id="fTopics" rows="3" maxlength="3000" required></textarea></div>
+            <div class="two"><div class="field"><label for="fDur">Minutes per lesson</label><input id="fDur" type="number" min="15" max="240" value="60"></div><div class="field"><label for="fQty" id="qtyLabel">Number of lessons</label><input id="fQty" type="number" min="1" max="40" value="5"></div></div>
+            <div class="field hidden" id="lpwWrap"><label for="fLpw">Lessons per week</label><input id="fLpw" type="number" min="1" max="10" value="4"></div>
+            <details class="adv"><summary>Advanced options</summary>
+              <div class="field"><label for="fObj">Objectives or syllabus references</label><textarea id="fObj" rows="2" maxlength="3000" placeholder="School-approved objectives"></textarea></div>
+              <div class="two"><div class="field"><label for="fReady">Learner readiness</label><select id="fReady"><option>Mixed readiness</option><option>Needs support</option><option>On track</option><option>Ready for challenge</option></select></div><div class="field"><label for="fLang">Output language</label><input id="fLang" value="English" maxlength="60"></div></div>
+              <div class="two"><div class="field"><label for="fMarks">Total marks</label><input id="fMarks" type="number" min="5" max="200" value="30"></div><div class="field"><label for="fCalc">Calculator</label><select id="fCalc"><option>Not permitted</option><option>Permitted (GDC)</option></select></div></div>
+              <div class="field"><label for="fCtx">Class context and resources</label><textarea id="fCtx" rows="2" maxlength="3000" placeholder="Class size, devices, lab access"></textarea></div>
+              <div class="field"><label for="fNotes">Guide notes or a document to build on</label><textarea id="fNotes" rows="3" maxlength="20000" placeholder="Criterion strands, a past plan, a paper to mark"></textarea></div>
+            </details>
+            <button class="btn gen" type="submit" id="genBtn">Generate draft</button>
+            <button class="ghost wide hidden" type="button" id="stopBtn">Stop generating</button>
+            <p class="fstatus" id="fStatus" role="status" aria-live="polite"></p>
+            <p class="privacy">With your own key, the brief goes from this browser straight to Google's Gemini API. Never enter student names or personal data.</p>
+          </form>
+        </section>
+        <section aria-label="Document workspace">
+          <div class="tools"><div class="tabs" role="group" aria-label="View"><button type="button" id="tPrev" aria-pressed="true">Preview</button><button type="button" id="tEdit" aria-pressed="false">Edit</button></div>
+            <div class="acts"><button type="button" id="aUndo" title="Undo last change" disabled>Undo</button><button type="button" id="aSave" disabled>Save</button><button type="button" id="aCopy" disabled>Copy</button><button type="button" id="aDocx" disabled>Word</button><button type="button" id="aPdf" disabled>PDF</button></div></div>
+          <p class="meta hidden" id="meta"></p>
+          <div class="checks hidden" id="checks" aria-label="Automatic checks"></div>
+          <div class="sheet-wrap">
+            <div class="empty" id="empty">Fill in the brief and generate a draft</div>
+            <article class="doc hidden" id="doc"></article>
+            <textarea class="editor hidden" id="editor" spellcheck="true" aria-label="Edit document text"></textarea>
+          </div>
+          <div class="next hidden" id="next"></div>
+          <div class="foot"><span>Teacher review required</span><span id="words">0 words</span></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Saved documents -->
+    <section class="view hidden" id="v-saved">
+      <div class="vhead"><div><h1>Saved documents</h1><p>Stored only in this browser. They don't sync between devices and are lost if browser data is cleared, so export a backup now and then.</p></div>
+        <div class="acts gap-8"><button class="ghost" type="button" id="expProj">Export backup</button><label class="ghost filebtn">Import backup<input type="file" id="impProj" accept="application/json,.json" class="visually-hidden"></label><button class="ghost" type="button" id="clearAll">Clear all</button></div></div>
+      <div class="panel pad"><div class="filters"><input id="qSearch" type="search" placeholder="Search" aria-label="Search documents"><select id="qProg" aria-label="Programme"><option value="">All programmes</option><option>MYP</option><option>DP</option></select><select id="qType" aria-label="Document type"><option value="">All types</option></select></div><div id="savedList"></div></div>
+    </section>
+
+    <!-- AI connection -->
+    <section class="view hidden" id="v-connect-ai">
+      <div class="vhead"><div><h1>AI connection</h1><p>Each teacher uses their own free Gemini API key. It stays in this browser and goes only to Google.</p></div></div>
+      <div class="sgrid">
+        <div class="panel pad">
+          <h2 class="ptitle">Add your key</h2><p class="psub">About two minutes, once</p>
+          <ol class="steps">
+            <li><div><b>Open Google AI Studio.</b> Go to <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/app/apikey</a> and sign in with a Google account. If a school account blocks AI Studio, use a personal one.</div></li>
+            <li><div><b>Create a key.</b> Click Create API key. Don't set up billing on this project, so the key only uses the free tier.</div></li>
+            <li><div><b>Paste it below and click Save and test.</b> Planfolio sends one small request and lists the Gemini models your key can use.</div></li>
+            <li><div><b>Choose how it's kept.</b> This tab only, or remembered on this device. Remove key deletes it at any time.</div></li>
+          </ol>
+          <div class="field mt-24"><label for="keyIn">Gemini API key</label><div class="keyrow"><input id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"><button class="ghost" id="keyShow" type="button">Show</button></div></div>
+          <div class="radios" role="radiogroup" aria-label="Where to keep the key">
+            <label><input type="radio" name="keep" value="session" checked><span><b>This tab only</b><br><span class="psub">Forgotten when the tab closes</span></span></label>
+            <label><input type="radio" name="keep" value="local"><span><b>Remember on this device</b><br><span class="psub">Kept in this browser. Not for shared computers.</span></span></label>
+          </div>
+          <div class="field"><label for="modelSel">Model</label><select id="modelSel"></select></div>
+          <div class="acts gap-8"><button class="btn" id="keySave" type="button">Save and test</button><button class="ghost tall" id="keyRemove" type="button">Remove key</button></div>
+          <div class="status" id="keyStatus" role="status" aria-live="polite">No key saved. Planfolio is in demo mode.</div>
+        </div>
+        <div class="panel pad">
+          <h2 class="ptitle">Good to know</h2>
+          <ul class="plain">
+            <li>Your key never reaches Planfolio, because there is no Planfolio server.</li>
+            <li>On the free tier, Google may use prompts to improve its products. Never enter student names.</li>
+            <li>With billing off, a leaked key can only use up your free allowance, never money.</li>
+            <li>The daily allowance resets at 2 pm Dhaka time.</li>
+          </ul>
+          <h2 class="ptitle mt-24">If something goes wrong</h2>
+          <div class="dl">
+            <div><b>Key not accepted</b><span>Create a new key in AI Studio. Older standard keys stopped working in September 2026.</span></div>
+            <div><b>Free limit reached</b><span>Wait until 2 pm Dhaka time, or switch to gemini-3.1-flash-lite.</span></div>
+            <div><b>Model not available</b><span>Test again and pick a model from the new list.</span></div>
+            <div><b>Can't reach Google</b><span>Check the connection, or try another network.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curriculum resources -->
+    <section class="view hidden" id="v-curriculum">
+      <div class="vhead"><div><h1>Curriculum resources</h1><p>Public starting points. Criterion strands, descriptors and syllabus wording come from your school's authorised guides.</p></div></div>
+      <div class="sgrid">
+        <div class="panel pad"><h2 class="ptitle">DP syllabus changes</h2><p class="psub">First assessment of each new syllabus, from the IB curriculum-updates page</p><div class="doc ref" id="transTable"></div></div>
+        <div class="panel pad"><h2 class="ptitle">MYP criteria by subject group</h2><p class="psub">Titles only. Confirm year-specific strands in your guide.</p><div class="doc ref" id="critTable"></div>
+          <h2 class="ptitle mt-24">Official sources</h2><div class="list" id="links"></div></div>
+      </div>
+    </section>
+
+    <!-- Help -->
+    <section class="view hidden" id="v-help">
+      <div class="vhead"><div><h1>Help and about</h1><p>How Planfolio works, and what it is not</p></div></div>
+      <div class="sgrid">
+        <div class="panel pad"><h2 class="ptitle">Workflow</h2>
+          <ol class="steps"><li><div>Pick MYP or DP in the top bar and fill in the planning brief once.</div></li><li><div>Choose a tool and generate. Without a key you get labelled demo templates.</div></li><li><div>Read the checks, edit the text, then save or export to Word or PDF.</div></li><li><div>Use Create next to build lessons, worksheets, assessments and markschemes from the same context.</div></li></ol>
+          <p class="mt-20"><button class="ghost" type="button" data-go="connect-ai">Add your Gemini key</button></p></div>
+        <div class="panel pad"><h2 class="ptitle">About Planfolio</h2>
+          <p class="mt-8 muted">Planfolio is an independent, free planning tool for IB MYP and DP teachers. It is not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts need teacher review, curriculum requirements change, and official subject guides remain the authority. Generated assessments are teacher-created classroom resources, not official IB examinations.</p>
+          <p class="mt-12 muted">Planfolio has no server and collects nothing. Documents stay in your browser.</p></div>
+      </div>
+    </section>
+
+    <footer class="legal">Planfolio is an independent planning tool, not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts require teacher review; official subject guides remain the authority. Generated assessments are teacher-created classroom resources, not official IB examinations.</footer>
+  </main>
+</div>
+
+<dialog id="donate" aria-labelledby="donTitle">
+  <div class="dhead"><h2 id="donTitle">Buy a coffee for a good cause</h2><button class="iconbtn" id="donClose" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+  <div class="dbody">
+    <p id="donIntro"></p>
+    <div class="tabs mt-16" role="group" aria-label="Where are you giving from"><button type="button" id="dBD" aria-pressed="true">In Bangladesh</button><button type="button" id="dAb" aria-pressed="false">From abroad</button></div>
+    <div id="donBD"><div class="nums" id="donNums"></div><p class="small" id="donHow"></p></div>
+    <div id="donAb" class="hidden"><p class="mt-16 muted" id="donAbroad"></p><div id="donBank"></div></div>
+    <p class="small" id="donFb"></p>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="printArea" aria-hidden="true"></section>
+<!-- Interface direction follows the demo's redesign pass "after unslop by Damir Sokolovsky (@heydamir)", CC BY 4.0 -->
+</body>
+</html>

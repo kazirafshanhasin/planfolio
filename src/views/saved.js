@@ -1,0 +1,82 @@
+import { $, el, toast } from '../lib/dom.js';
+import { S, prefs, emit } from '../state.js';
+import { T, TOOLS } from '../modules/index.js';
+import { allDocs, putDoc, deleteDoc, clearDocs, exportBackup, importBackup, countDocs, newId } from '../services/storage.js';
+
+/** Open a saved document in its tool. */
+function openDoc(d) {
+  if (S.prog !== d.prog) emit('prog', d.prog);
+  S.ctx = { ...S.ctx, ...d.ctx, prog: d.prog };
+  prefs.set('pf-ctx', S.ctx);
+  S.results[d.tool] = { text: d.text, mode: d.mode, ctx: { ...d.ctx, prog: d.prog }, model: d.model, date: d.date, docId: d.id, parentTitle: d.parentTitle };
+  emit('go', T(d.tool).hash);
+}
+
+export function docRow(d, full) {
+  const r = el('div', null, full ? 'drow' : 'row');
+  const t = el('div');
+  t.append(el('b', d.title), el('div', `${d.prog} · ${d.subject} · ${T(d.tool)?.short || d.tool} · ${d.date}`, 'psub'));
+  const a = el('div', null, 'acts');
+  const btn = (label, fn) => { const b = el('button', label); b.type = 'button'; b.addEventListener('click', fn); a.append(b); return b; };
+  btn('Open', () => openDoc(d));
+  if (full) {
+    btn('Duplicate', async () => { await putDoc({ ...d, id: newId(), title: `${d.title} (copy)`, created: Date.now() }); emit('docs'); });
+    btn('Delete', async () => { await deleteDoc(d.id); emit('docs'); toast('Deleted.'); });
+  }
+  r.append(t, a);
+  return r;
+}
+
+export async function renderSaved() {
+  const q = $('#qSearch').value.toLowerCase(), p = $('#qProg').value, ty = $('#qType').value;
+  const L = $('#savedList');
+  let all = [];
+  try { all = await allDocs(); } catch { L.replaceChildren(el('p', 'This browser blocks local storage, so documents cannot be saved here.', 'psub')); return; }
+  const ds = all.filter((d) => (!p || d.prog === p) && (!ty || d.tool === ty) && (!q || `${d.title} ${d.subject}`.toLowerCase().includes(q)));
+  L.replaceChildren();
+  if (!ds.length) L.append(el('p', all.length ? 'No documents match these filters.' : 'Nothing saved yet. Generate a draft in any tool and press Save.', 'psub'));
+  ds.forEach((d) => L.append(docRow(d, true)));
+}
+
+export async function updateCount() {
+  try { $('#docCount').textContent = String(await countDocs()); } catch { $('#docCount').textContent = '0'; }
+}
+
+function download(blob, name) {
+  const a = document.createElement('a'), u = URL.createObjectURL(blob);
+  a.href = u; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 3000);
+}
+
+export function initSaved() {
+  $('#qType').append(...TOOLS.map((t) => { const o = el('option', t.short); o.value = t.id; return o; }));
+  $('#qSearch').addEventListener('input', renderSaved);
+  $('#qProg').addEventListener('change', renderSaved);
+  $('#qType').addEventListener('change', renderSaved);
+  $('#clearAll').addEventListener('click', async () => {
+    const b = $('#clearAll');
+    if (b.dataset.sure) {
+      await clearDocs();
+      emit('docs');
+      toast('All saved documents cleared.');
+      delete b.dataset.sure;
+      b.textContent = 'Clear all';
+    } else {
+      b.dataset.sure = '1';
+      b.textContent = 'Press again to clear all';
+      setTimeout(() => { delete b.dataset.sure; b.textContent = 'Clear all'; }, 5000);
+    }
+  });
+  $('#expProj').addEventListener('click', async () => {
+    const json = await exportBackup(S.ctx);
+    download(new Blob([json], { type: 'application/json' }), `planfolio-backup-${new Date().toISOString().slice(0, 10)}.json`);
+  });
+  $('#impProj').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    if (f.size > 5e6) { toast('That file is too large.'); return; }
+    try { const n = await importBackup(await f.text()); emit('docs'); toast(`Imported ${n} documents.`); }
+    catch { toast('Not a Planfolio backup file.'); }
+  });
+}

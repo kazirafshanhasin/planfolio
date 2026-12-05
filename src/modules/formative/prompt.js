@@ -1,0 +1,2 @@
+export const task = () => 'the requested number of formative assessment tasks, each with purpose, type, target objective, estimated minutes, student prompt, expected response, a likely misconception, feedback guidance and the next teaching decision. Then a student version with prompts only.';
+export const rules = () => ['Formative tasks support learning; do not present them as graded examinations.'];

@@ -1,0 +1,92 @@
+/* Planfolio design tokens. Every colour, size and font in the app comes from here,
+   so the site can be rebranded without touching components.
+
+   Direction
+   Product    planning documents for IB MYP and DP teachers
+   Character  calm, exact, a little warm
+   World      a teacher's desk with printed plans on a plain surface
+   Moment     the generated document, set as a real white page
+   Signature  the automatic checks as quiet tallies with a dot, "Lesson 1 · 60 of 60 min" */
+
+:root {
+  color-scheme: light dark;
+
+  /* Type: Arial only. The fallbacks exist only for computers without Arial. */
+  --font: Arial, "Liberation Sans", Helvetica, sans-serif;
+  --w-regular: 400;
+  --w-bold: 700;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 24px;
+  --fs-2xl: 28px;
+
+  /* Neutral ramp */
+  --page: light-dark(#fafafa, #141415);
+  --sidebar: light-dark(#f4f4f5, #0f0f10);
+  --card: light-dark(#ffffff, #19191b);
+  --raised: light-dark(#f4f4f5, #232325);
+  --ink: light-dark(#171717, #ededed);
+  --ink-2: light-dark(#525252, #a1a1a6);
+  --ink-3: light-dark(#737373, #85858b);
+  --line: light-dark(rgb(23 23 23 / 0.09), rgb(237 237 237 / 0.09));
+  --line-2: light-dark(rgb(23 23 23 / 0.16), rgb(237 237 237 / 0.16));
+
+  /* Checks only */
+  --positive: light-dark(#16a34a, #4cc38a);
+  --warning: light-dark(#b45309, #e5a14c);
+
+  /* Programme colours (both always available, for the MYP and DP dots) */
+  --myp: #f26b1d;
+  --myp-ink: #171717;
+  --myp-deep: #b8470b;
+  --myp-text: light-dark(#b8470b, #ff9f66);
+  --dp: light-dark(#1f3a68, #8fb3ea);
+  --dp-ink: light-dark(#ffffff, #0d1a2e);
+  --dp-navy: #1f3a68;
+  --dp-teal: light-dark(#0f7c80, #5cc8cc);
+  --dp-teal-fixed: #0f7c80;
+
+  /* The generated document is always a white page, in both modes */
+  --paper: #ffffff;
+  --paper-ink: #171717;
+  --paper-ink-2: #525252;
+  --paper-ink-3: #737373;
+  --paper-line: rgb(0 0 0 / 0.1);
+  --paper-head: #f4f4f5;
+
+  /* Shape and space (4px grid) */
+  --r-control: 8px;
+  --r-inner: 6px;
+  --r-card: 12px;
+  --r-dialog: 16px;
+  --r-page: 4px;
+  --sidebar-w: 248px;
+  --topbar-h: 56px;
+  --brief-w: 368px;
+
+  /* Motion: 150ms colour changes and a small press */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-colour: 150ms;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-page: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.06);
+  --shadow-dialog: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* One programme accent at a time */
+:root[data-prog="MYP"] {
+  --accent: var(--myp);
+  --accent-ink: var(--myp-ink);
+  --accent-text: var(--myp-text);
+}
+:root[data-prog="DP"] {
+  --accent: var(--dp);
+  --accent-ink: var(--dp-ink);
+  --accent-text: var(--dp-teal);
+}

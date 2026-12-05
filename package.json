@@ -1,0 +1,33 @@
+{
+  "name": "planfolio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Free planning documents for IB MYP and DP teachers",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test --trace off"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "docx": "9.16.2",
+    "dompurify": "3.5.1",
+    "idb": "8.0.4",
+    "katex": "0.19.1",
+    "mammoth": "1.13.0",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "fflate": "0.8.3",
+    "jsdom": "31.0.1",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

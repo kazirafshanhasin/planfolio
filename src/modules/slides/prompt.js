@@ -1,0 +1,2 @@
+export const task = () => 'the requested number of slides: title, objectives, starter, explanation, worked example, guided and independent practice, knowledge check, summary and exit ticket as fits. Each slide: number and title, on-screen text, suggested visual, speaker notes and "Time: N min"; times add up to the lesson length.';
+export const rules = (c) => [`Slide times must add up to exactly ${c.dur} minutes.`];

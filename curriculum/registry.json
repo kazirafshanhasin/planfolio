@@ -1,0 +1,525 @@
+{
+ "schema": 1,
+ "checked": "2026-12-05",
+ "note": "Public facts only. No text copied from restricted IB guides. Criterion strands, descriptors and syllabus wording come from each school's authorised guides.",
+ "programmes": {
+  "MYP": {
+   "years": [
+    "MYP 1",
+    "MYP 2",
+    "MYP 3",
+    "MYP 4",
+    "MYP 5"
+   ],
+   "frameworks": [
+    "Established MYP framework",
+    "Enhanced framework (school confirmed)"
+   ],
+   "hoursPerGroupPerYear": 50,
+   "groups": [
+    {
+     "id": "myp-langlit",
+     "name": "Language and literature",
+     "subjects": [
+      "Language and literature",
+      "Other / custom"
+     ],
+     "criteria": [
+      "Analysing",
+      "Organizing",
+      "Producing text",
+      "Using language"
+     ]
+    },
+    {
+     "id": "myp-langacq",
+     "name": "Language acquisition",
+     "subjects": [
+      "English acquisition",
+      "French acquisition",
+      "Spanish acquisition",
+      "Other / custom"
+     ],
+     "criteria": [
+      "Listening",
+      "Reading",
+      "Speaking",
+      "Writing"
+     ],
+     "note": "A language acquisition phase is not the same as an MYP year."
+    },
+    {
+     "id": "myp-ins",
+     "name": "Individuals and societies",
+     "subjects": [
+      "Integrated humanities",
+      "History",
+      "Geography",
+      "Economics",
+      "Other / custom"
+     ],
+     "criteria": [
+      "Knowing and understanding",
+      "Investigating",
+      "Communicating",
+      "Thinking critically"
+     ]
+    },
+    {
+     "id": "myp-sci",
+     "name": "Sciences",
+     "subjects": [
+      "Integrated sciences",
+      "Biology",
+      "Chemistry",
+      "Physics",
+      "Other / custom"
+     ],
+     "criteria": [
+      "Knowing and understanding",
+      "Inquiring and designing",
+      "Processing and evaluating",
+      "Reflecting on the impacts of science"
+     ]
+    },
+    {
+     "id": "myp-math",
+     "name": "Mathematics",
+     "subjects": [
+      "Mathematics",
+      "Other / custom"
+     ],
+     "levels": [
+      "Standard",
+      "Extended"
+     ],
+     "criteria": [
+      "Knowing and understanding",
+      "Investigating patterns",
+      "Communicating",
+      "Applying mathematics in real-life contexts"
+     ]
+    },
+    {
+     "id": "myp-arts",
+     "name": "Arts",
+     "subjects": [
+      "Visual arts",
+      "Music",
+      "Drama",
+      "Dance",
+      "Media arts",
+      "Other / custom"
+     ],
+     "criteria": [
+      "Investigating",
+      "Developing",
+      "Creating/performing",
+      "Evaluating"
+     ]
+    },
+    {
+     "id": "myp-phe",
+     "name": "Physical and health education",
+     "subjects": [
+      "Physical and health education"
+     ],
+     "criteria": [
+      "Knowing and understanding",
+      "Planning for performance",
+      "Applying and performing",
+      "Reflecting and improving performance"
+     ]
+    },
+    {
+     "id": "myp-design",
+     "name": "Design",
+     "subjects": [
+      "Digital design",
+      "Product design",
+      "Other / custom"
+     ],
+     "criteria": [
+      "Inquiring and analysing",
+      "Developing ideas",
+      "Creating the solution",
+      "Evaluating"
+     ]
+    },
+    {
+     "id": "myp-projects",
+     "name": "Projects and interdisciplinary",
+     "subjects": [
+      "Interdisciplinary unit",
+      "Personal project",
+      "Community project",
+      "Service as action"
+     ],
+     "criteria": null,
+     "note": "Use the interdisciplinary or project criteria from your guide; do not reuse ordinary subject criteria A to D."
+    }
+   ]
+  },
+  "DP": {
+   "years": [
+    "DP 1",
+    "DP 2"
+   ],
+   "hours": {
+    "SL": 150,
+    "HL": 240,
+    "Theory of knowledge": 100
+   },
+   "groups": [
+    {
+     "id": "dp-g1",
+     "name": "Studies in language and literature",
+     "subjects": [
+      "Language A: literature",
+      "Language A: language and literature",
+      "Literature and performance",
+      "Other / custom"
+     ],
+     "slOnly": [
+      "Literature and performance"
+     ]
+    },
+    {
+     "id": "dp-g2",
+     "name": "Language acquisition",
+     "subjects": [
+      "Language B",
+      "Language ab initio",
+      "Classical languages",
+      "Other / custom"
+     ],
+     "slOnly": [
+      "Language ab initio"
+     ]
+    },
+    {
+     "id": "dp-g3",
+     "name": "Individuals and societies",
+     "subjects": [
+      "Business management",
+      "Digital society",
+      "Economics",
+      "Geography",
+      "Global politics",
+      "History",
+      "Philosophy",
+      "Psychology",
+      "Social and cultural anthropology",
+      "World religions",
+      "Environmental systems and societies",
+      "Other / custom"
+     ],
+     "slOnly": [
+      "World religions"
+     ]
+    },
+    {
+     "id": "dp-g4",
+     "name": "Sciences",
+     "subjects": [
+      "Biology",
+      "Chemistry",
+      "Physics",
+      "Computer science",
+      "Design technology",
+      "Sports, exercise and health science",
+      "Environmental systems and societies",
+      "Other / custom"
+     ]
+    },
+    {
+     "id": "dp-g5",
+     "name": "Mathematics",
+     "subjects": [
+      "Mathematics: analysis and approaches",
+      "Mathematics: applications and interpretation"
+     ]
+    },
+    {
+     "id": "dp-g6",
+     "name": "The arts",
+     "subjects": [
+      "Dance",
+      "Film",
+      "Music",
+      "Theatre",
+      "Visual arts"
+     ]
+    },
+    {
+     "id": "dp-core",
+     "name": "DP core",
+     "subjects": [
+      "Theory of knowledge",
+      "Extended essay",
+      "Creativity, activity, service"
+     ],
+     "noLevel": true,
+     "coursework": true
+    }
+   ],
+   "transitions": [
+    {
+     "courses": [
+      "Environmental systems and societies",
+      "Global politics",
+      "Sports, exercise and health science"
+     ],
+     "firstTeaching": "2024-08",
+     "firstAssessment": "May 2026",
+     "year": 2026,
+     "status": "verified"
+    },
+    {
+     "courses": [
+      "Computer science",
+      "Design technology",
+      "Psychology",
+      "Visual arts",
+      "Extended essay"
+     ],
+     "firstTeaching": "2025-08",
+     "firstAssessment": "May 2027",
+     "year": 2027,
+     "status": "verified"
+    },
+    {
+     "courses": [
+      "History"
+     ],
+     "firstTeaching": "2026-08",
+     "firstAssessment": "May 2028",
+     "year": 2028,
+     "status": "verified"
+    },
+    {
+     "courses": [
+      "Dance",
+      "Language ab initio",
+      "Language B",
+      "Religion and society",
+      "Mathematics: analysis and approaches",
+      "Mathematics: applications and interpretation"
+     ],
+     "firstTeaching": "2027-08",
+     "firstAssessment": "May 2029",
+     "year": 2029,
+     "status": "verified",
+     "lastAssessmentOfOutgoing": {
+      "Mathematics: analysis and approaches": "November 2028",
+      "Mathematics: applications and interpretation": "November 2028"
+     },
+     "notes": {
+      "Mathematics: analysis and approaches": "Reduced content, revised paper totals and exploration criteria. The 2029 SL papers have 75 marks rather than 80.",
+      "Mathematics: applications and interpretation": "Reduced content, revised paper totals and exploration criteria."
+     }
+    }
+   ]
+  }
+ },
+ "sources": [
+  {
+   "id": "M1",
+   "title": "MYP curriculum and subject group links",
+   "url": "https://www.ibo.org/programmes/middle-years-programme/curriculum/"
+  },
+  {
+   "id": "M2",
+   "title": "How the MYP works",
+   "url": "https://www.ibo.org/programmes/middle-years-programme/what-is-the-myp/how-the-myp-works/"
+  },
+  {
+   "id": "M3",
+   "title": "MYP school-based assessment and eAssessment",
+   "url": "https://www.ibo.org/programmes/middle-years-programme/assessment-and-exams/"
+  },
+  {
+   "id": "M4",
+   "title": "Public subject briefs",
+   "url": "https://www.ibo.org/digital-toolkit/brochures-flyers-and-posters/"
+  },
+  {
+   "id": "M5",
+   "title": "MYP teacher resources",
+   "url": "https://www.ibo.org/programmes/middle-years-programme/resources-for-teachers/"
+  },
+  {
+   "id": "M6",
+   "title": "Starting with eAssessment",
+   "url": "https://www.ibo.org/programmes/middle-years-programme/assessment-and-exams/starting-with-eassessment/"
+  },
+  {
+   "id": "M7",
+   "title": "Personal project",
+   "url": "https://www.ibo.org/programmes/middle-years-programme/assessment-and-exams/personal-project/"
+  },
+  {
+   "id": "M8",
+   "title": "Available on-screen examination subjects",
+   "url": "https://www.ibo.org/programmes/middle-years-programme/assessment-and-exams/onscreen-examinations/available-subjects/"
+  },
+  {
+   "id": "M9",
+   "title": "Preparing for ePortfolios",
+   "url": "https://www.ibo.org/programmes/middle-years-programme/assessment-and-exams/e-portfolios/preparing-for-an-exam/"
+  },
+  {
+   "id": "M10",
+   "title": "Enhancing the MYP (beta, 2024; planned 2027 release)",
+   "url": "https://pds.ibo.org/Prototype10MYPBeta-EN/course/en/assets/6752a5296bbe08d1d82df1c6/file.pdf"
+  },
+  {
+   "id": "M11",
+   "title": "MYP mathematics brief, first assessment 2022",
+   "url": "https://www.ibo.org/globalassets/new-structure/brochures-and-infographics/pdfs/myp-brief-mathematics-en.pdf"
+  },
+  {
+   "id": "M12",
+   "title": "MYP passing criteria",
+   "url": "https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/myp-passing-criteria/"
+  },
+  {
+   "id": "D1",
+   "title": "DP curriculum: subject pages and briefs",
+   "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/"
+  },
+  {
+   "id": "D2",
+   "title": "Official full DP subject list: codes and SL/HL availability",
+   "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/all-dp-subjects-list-en.pdf"
+  },
+  {
+   "id": "D3",
+   "title": "Understanding DP assessment",
+   "url": "https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/understanding-ib-assessment/"
+  },
+  {
+   "id": "D4",
+   "title": "DP assessment and examinations",
+   "url": "https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/"
+  },
+  {
+   "id": "D5",
+   "title": "Latest curriculum updates and transition calendar",
+   "url": "https://www.ibo.org/university-admission/latest-curriculum-updates/"
+  },
+  {
+   "id": "D6",
+   "title": "DP mathematics: current and 2029 subject briefs",
+   "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/mathematics/"
+  },
+  {
+   "id": "D7",
+   "title": "Mathematics AA updates for first assessment 2029",
+   "url": "https://www.ibo.org/university-admission/latest-curriculum-updates/dp-mathematics-analysis-and-approaches-updates/"
+  },
+  {
+   "id": "D8",
+   "title": "Mathematics AI updates for first assessment 2029",
+   "url": "https://www.ibo.org/university-admission/latest-curriculum-updates/dp-mathematics-applications-and-interpretation-updates/"
+  },
+  {
+   "id": "D9",
+   "title": "DP teacher resources",
+   "url": "https://www.ibo.org/programmes/diploma-programme/resources-for-teachers/"
+  },
+  {
+   "id": "D10",
+   "title": "IB Questionbank (licensed resource)",
+   "url": "https://questionbank.ibo.org/"
+  },
+  {
+   "id": "D11",
+   "title": "DP passing criteria",
+   "url": "https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/"
+  },
+  {
+   "id": "D12",
+   "title": "DP individuals and societies",
+   "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/"
+  },
+  {
+   "id": "D13",
+   "title": "DP sciences and collaborative project",
+   "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/"
+  },
+  {
+   "id": "D14",
+   "title": "DP history: outgoing and incoming briefs",
+   "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/history/"
+  },
+  {
+   "id": "D15",
+   "title": "DP computer science: outgoing and incoming briefs",
+   "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/sciences/computer-science/"
+  },
+  {
+   "id": "C1",
+   "title": "IB academic integrity",
+   "url": "https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/responsibilities-of-students-and-ib-world-schools/academic-integrity/"
+  },
+  {
+   "id": "C2",
+   "title": "AI in learning, teaching and assessment",
+   "url": "https://www.ibo.org/programmes/artificial-intelligence-ai-in-learning-teaching-and-assessment/"
+  },
+  {
+   "id": "C3",
+   "title": "Assessment principles and practices",
+   "url": "https://www.ibo.org/about-assessment/"
+  },
+  {
+   "id": "C4",
+   "title": "Copyright and intellectual property",
+   "url": "https://www.ibo.org/terms-and-conditions/intellectual-property/"
+  },
+  {
+   "id": "C5",
+   "title": "Licensing policies",
+   "url": "https://www.ibo.org/become-an-ib-school/ib-publishing/licensing/licensing-policies/"
+  },
+  {
+   "id": "C6",
+   "title": "Free professional learning",
+   "url": "https://www.ibo.org/professional-development/free-learning/"
+  },
+  {
+   "id": "C7",
+   "title": "Teacher development videos",
+   "url": "https://www.ibo.org/digital-toolkit/professional-development/pd-videos/"
+  },
+  {
+   "id": "C8",
+   "title": "Programme implementation resources",
+   "url": "https://www.ibo.org/become-an-ib-school/useful-resources/"
+  },
+  {
+   "id": "C9",
+   "title": "Approaches to teaching and learning overview",
+   "url": "https://ibpublishing.ibo.org/extendedessay/apps/dpapp/guide.html?chapter=2&doc=d_3_gplts_gui_1505_1_e&part=1&section=4"
+  }
+ ],
+ "links": [
+  {
+   "title": "MYP curriculum",
+   "source": "M1"
+  },
+  {
+   "title": "DP curriculum",
+   "source": "D1"
+  },
+  {
+   "title": "Latest curriculum updates",
+   "source": "D5"
+  },
+  {
+   "title": "Programme Resource Centre (school login)",
+   "url": "https://resources.ibo.org/"
+  }
+ ]
+}

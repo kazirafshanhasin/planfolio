@@ -4,3 +4,6 @@ dist/
 .env.*
 .DS_Store
 reference/*.pdf
+test-results/
+playwright-report/
+screenshots/
