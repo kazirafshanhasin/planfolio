@@ -62,10 +62,10 @@ export function initDonate() {
     a.rel = 'noopener noreferrer';
     fb.replaceChildren(a);
   } else {
-    fb.textContent = `Every donation goes to ${CHARITY.name}, not to Planfolio.`;
+    fb.classList.add('hidden'); // shown once the charity's Facebook link is confirmed
   }
 
-  $('#coffeeBtn').addEventListener('click', () => $('#donate').showModal());
+  document.querySelectorAll('[data-coffee]').forEach((b) => b.addEventListener('click', () => $('#donate').showModal()));
   $('#donClose').addEventListener('click', () => $('#donate').close());
   $('#donate').addEventListener('click', (e) => { if (e.target === $('#donate')) $('#donate').close(); });
   $('#dBD').addEventListener('click', () => tab(true));

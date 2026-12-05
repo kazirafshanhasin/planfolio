@@ -12,6 +12,9 @@ import { cleanMarkdown } from '../services/sanitize.js';
 import { putDoc } from '../services/storage.js';
 import { printDocument } from '../services/print.js';
 
+/** Drafts are kept per programme and tool, so an MYP draft never shows under DP. */
+export const rk = (tool = S.tool, prog = S.prog) => `${prog}:${tool}`;
+
 // ---------- brief <-> context ----------
 function opts(id, list, val) {
   const s = $(id);
@@ -107,7 +110,7 @@ const metaLine = (r) => {
 };
 
 export function showResult() {
-  const r = S.results[S.tool];
+  const r = S.results[rk()];
   const has = !!r;
   ['#doc', '#meta', '#checks', '#next'].forEach((s) => $(s).classList.toggle('hidden', !has));
   $('#empty').classList.toggle('hidden', has);
@@ -115,7 +118,7 @@ export function showResult() {
   $('#tPrev').setAttribute('aria-pressed', 'true');
   $('#tEdit').setAttribute('aria-pressed', 'false');
   ['#aSave', '#aCopy', '#aDocx', '#aPdf', '#tEdit'].forEach((s) => { $(s).disabled = !has; });
-  $('#aUndo').disabled = !S.undo.some((u) => u.tool === S.tool);
+  $('#aUndo').disabled = !S.undo.some((u) => u.tool === rk());
   if (!has) { $('#words').textContent = '0 words'; return; }
   $('#meta').textContent = metaLine(r);
   render(r.text, $('#doc'));
@@ -140,9 +143,9 @@ export function showResult() {
 }
 
 function pushUndo() {
-  const prev = S.results[S.tool];
+  const prev = S.results[rk()];
   if (!prev) return;
-  S.undo.push({ tool: S.tool, res: { ...prev } });
+  S.undo.push({ tool: rk(), res: { ...prev } });
   if (S.undo.length > 30) S.undo.shift();
   S.redo = [];
 }
@@ -154,7 +157,7 @@ async function generate() {
   S.qty[S.tool] = c.qty;
   prefs.set('pf-qty', S.qty);
   saveCtx();
-  const parent = S.pending && S.pending.tool !== S.tool ? S.pending : S.results[S.tool]?.parent || null;
+  const parent = S.pending && S.pending.tool !== S.tool ? S.pending : S.results[rk()]?.parent || null;
   S.pending = null;
   const key = getKey();
   S.busy = true;
@@ -174,7 +177,7 @@ async function generate() {
       text = demoFor(S.tool, c, parent);
     }
     pushUndo();
-    S.results[S.tool] = { text, mode, ctx: c, model: S.model, date: today(), parent, parentTitle: parent?.title };
+    S.results[rk()] = { text, mode, ctx: c, model: S.model, date: today(), parent, parentTitle: parent?.title };
     showResult();
     $('#fStatus').textContent = mode === 'ai' ? 'Draft ready. Check it and edit before use.' : 'Demo template ready. Connect your key for real AI drafts.';
   } catch (e) {
@@ -188,7 +191,7 @@ async function generate() {
 }
 
 function setTab(edit) {
-  const r = S.results[S.tool];
+  const r = S.results[rk()];
   if (!r) return;
   if (edit) {
     pushUndo();
@@ -201,10 +204,10 @@ function setTab(edit) {
   }
   $('#tEdit').setAttribute('aria-pressed', String(edit));
   $('#tPrev').setAttribute('aria-pressed', String(!edit));
-  $('#aUndo').disabled = !S.undo.length;
+  $('#aUndo').disabled = !S.undo.some((u) => u.tool === rk());
 }
 
-const fname = () => safeFileName(`${S.results[S.tool]?.ctx.unit || 'Planfolio'} ${T(S.tool).short}`);
+const fname = () => safeFileName(`${S.results[rk()]?.ctx.unit || 'Planfolio'} ${T(S.tool).short}`);
 
 function download(blob, name) {
   const a = document.createElement('a'), u = URL.createObjectURL(blob);
@@ -225,20 +228,20 @@ export function initTool() {
   $('#tPrev').addEventListener('click', () => setTab(false));
   $('#tEdit').addEventListener('click', () => setTab(true));
   $('#editor').addEventListener('input', () => {
-    const r = S.results[S.tool];
+    const r = S.results[rk()];
     if (r) { r.text = $('#editor').value; $('#words').textContent = `${wordCount(r.text)} words`; }
   });
   $('#aUndo').addEventListener('click', () => {
-    const i = S.undo.map((u) => u.tool).lastIndexOf(S.tool);
+    const i = S.undo.map((u) => u.tool).lastIndexOf(rk());
     if (i < 0) return;
     const [u] = S.undo.splice(i, 1);
-    S.redo.push({ tool: S.tool, res: S.results[S.tool] });
-    S.results[S.tool] = u.res;
+    S.redo.push({ tool: rk(), res: S.results[rk()] });
+    S.results[rk()] = u.res;
     showResult();
     toast('Restored the previous version.');
   });
   $('#aSave').addEventListener('click', async () => {
-    const r = S.results[S.tool];
+    const r = S.results[rk()];
     if (!r) return;
     if (!$('#editor').classList.contains('hidden')) r.text = $('#editor').value;
     try {
@@ -251,12 +254,12 @@ export function initTool() {
     }
   });
   $('#aCopy').addEventListener('click', async () => {
-    const r = S.results[S.tool];
+    const r = S.results[rk()];
     try { await navigator.clipboard.writeText(r.text); toast('Copied the document text.'); }
     catch { setTab(true); $('#editor').select(); toast('Press Ctrl+C (or Cmd+C) to copy the selected text.'); }
   });
   $('#aDocx').addEventListener('click', async () => {
-    const r = S.results[S.tool];
+    const r = S.results[rk()];
     $('#aDocx').disabled = true;
     try {
       const { makeDocx } = await import('../services/docx.js');
@@ -267,16 +270,16 @@ export function initTool() {
     } finally { $('#aDocx').disabled = false; }
   });
   $('#aPdf').addEventListener('click', () => {
-    const r = S.results[S.tool];
+    const r = S.results[rk()];
     printDocument(r.text, metaLine(r));
   });
 }
 
 /** Seed the lesson planner with a demo draft so the first visit shows a real page. */
 export function seedFirstDraft() {
-  if (S.results.lesson) return;
+  if (S.results[rk('lesson')]) return;
   const c = { ...ensureCtx(), qty: S.qty.lesson || 5 };
-  S.results.lesson = { text: demoFor('lesson', c, null), mode: 'demo', ctx: c, date: today() };
+  S.results[rk('lesson')] = { text: demoFor('lesson', c, null), mode: 'demo', ctx: c, date: today() };
 }
 
 export { $$ };

@@ -21,3 +21,26 @@ test.describe('every module produces a labelled demo template', () => {
     }
   }
 });
+
+test('switching programme never shows the other programme\'s draft', async ({ page }) => {
+  await page.goto('./#lesson-plan');
+  await expect(page.locator('#meta')).toContainText('MYP');
+  await page.click('.seg button[data-prog=DP]');
+  await expect(page.locator('#empty')).toBeVisible();
+  await page.click('#genBtn');
+  await expect(page.locator('#meta')).toContainText('DP · Mathematics: analysis and approaches');
+  await page.click('.seg button[data-prog=MYP]');
+  await expect(page.locator('#meta')).toContainText('MYP · Mathematics');
+});
+
+test('logo follows the theme toggle and switches to the mark under 900px', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('./');
+  const visibleLogo = () => page.evaluate(() => [...document.querySelectorAll('.brand img')].find((i) => i.getBoundingClientRect().width > 0).currentSrc.split('/').pop());
+  expect(await visibleLogo()).toBe('logo-light.svg');
+  await page.click('#themeBtn');
+  expect(await visibleLogo()).toBe('logo-dark.svg');
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await visibleLogo()).toBe('mark-dark.svg');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+});

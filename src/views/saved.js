@@ -8,7 +8,7 @@ function openDoc(d) {
   if (S.prog !== d.prog) emit('prog', d.prog);
   S.ctx = { ...S.ctx, ...d.ctx, prog: d.prog };
   prefs.set('pf-ctx', S.ctx);
-  S.results[d.tool] = { text: d.text, mode: d.mode, ctx: { ...d.ctx, prog: d.prog }, model: d.model, date: d.date, docId: d.id, parentTitle: d.parentTitle };
+  S.results[`${d.prog}:${d.tool}`] = { text: d.text, mode: d.mode, ctx: { ...d.ctx, prog: d.prog }, model: d.model, date: d.date, docId: d.id, parentTitle: d.parentTitle };
   emit('go', T(d.tool).hash);
 }
 
