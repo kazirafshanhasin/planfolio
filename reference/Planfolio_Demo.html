@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en" data-prog="MYP">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Planfolio: free planning studio for IB MYP and DP teachers">
+<title>Planfolio Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* Direction
+   Product   planning documents for IB MYP and DP teachers
+   Character calm, exact, a little warm
+   World     a teacher's desk: printed plans on a plain surface
+   Moment    the generated document, set as a real white page
+   Signature checks as quiet mono tallies, like "Lesson 1 · 60 of 60 min" */
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#141415);--side:light-dark(#f4f4f5,#0f0f10);--card:light-dark(#fff,#19191b);--raised:light-dark(#f4f4f5,#232325);--ink:light-dark(#171717,#ededed);--ink2:light-dark(#525252,#a1a1a6);--ink3:light-dark(#737373,#85858b);--line:light-dark(rgb(23 23 23/.09),rgb(237 237 237/.09));--line2:light-dark(rgb(23 23 23/.16),rgb(237 237 237/.16));--pos:light-dark(#16a34a,#4cc38a);--warn:light-dark(#b45309,#e5a14c);--ease:cubic-bezier(.22,1,.36,1);--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-prog=MYP]{--accent:#f26b1d;--accent-ink:#171717;--accent-text:light-dark(#b8470b,#ff9f66)}
+:root[data-prog=DP]{--accent:light-dark(#1f3a68,#8fb3ea);--accent-ink:light-dark(#fff,#0d1a2e);--accent-text:light-dark(#1f3a68,#a9c6f2)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+a{color:var(--accent-text);text-underline-offset:2px}
+h1,h2,h3,p{margin:0}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%}
+.side{background:var(--side);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:block;padding:4px 8px 8px;text-decoration:none;color:var(--ink)}
+.brand b{display:block;font-size:17px;font-weight:600;line-height:1.2}
+.brand small{font-size:12px;color:var(--ink3)}
+.ngroup{font-size:12px;color:var(--ink3);padding:24px 8px 8px}
+.nav{display:flex;align-items:center;gap:8px;width:100%;height:32px;margin:2px 0;padding:0 8px;border-radius:8px;text-align:left;color:var(--ink2);font-size:14px;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.nav:hover{background:var(--raised);color:var(--ink)}
+.nav[aria-current=page]{background:var(--card);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgb(0 0 0/.05),inset 0 0 0 1px var(--line)}
+.nav[aria-current=page]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:auto}
+.nav .count{margin-left:auto;font:12px var(--mono);color:var(--ink3)}
+.sfoot{margin-top:auto;padding-top:24px}
+.coffee{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px;font-size:13px;line-height:20px;color:var(--ink);transition:background-color 150ms var(--ease)}
+.coffee:hover{background:var(--raised)}
+.coffee span{display:block;color:var(--ink3);font-size:12px;line-height:16px;margin-top:4px}
+.snote{font-size:12px;color:var(--ink3);padding:12px 8px 0}
+</style>
+<div class="shell">
+<aside class="side" aria-label="Planfolio navigation">
+  <a class="brand" href="#dashboard" aria-label="Planfolio dashboard"><b>Planfolio</b><small>Planning for IB teachers</small></a>
+  <nav id="nav"></nav>
+  <div class="sfoot">
+    <button class="coffee" id="coffeeBtn">Buy a coffee for a good cause<span>Optional. Every donation goes to Humanity Exists</span></button>
+    <p class="snote">Independent tool, not affiliated with the IB</p>
+  </div>
+</aside>
+<main>
+<style>
+.top{height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 32px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.crumb{font-size:14px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb strong{color:var(--ink);font-weight:500}
+.tright{display:flex;align-items:center;gap:8px}
+.seg{display:inline-flex;background:var(--raised);border-radius:8px;padding:2px}
+.seg button{height:28px;padding:0 12px;border-radius:6px;font-size:13px;font-weight:500;color:var(--ink2);display:flex;align-items:center;gap:8px;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.dot.myp{background:#f26b1d}.dot.dp{background:linear-gradient(90deg,#1f3a68 50%,#0f7c80 50%)}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--ink2);white-space:nowrap;transition:background-color 150ms var(--ease)}
+.chip:hover,.iconbtn:hover{background:var(--raised)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--ink3)}
+.chip.on i{background:var(--pos)}
+.iconbtn{display:inline-grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);border-radius:8px;color:var(--ink2)}
+.view{padding:32px;max-width:1440px}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.vhead h1{font-size:28px;line-height:1.2;font-weight:500}
+.vhead p{color:var(--ink2);margin-top:4px;max-width:60ch}
+.btn{height:40px;padding:0 16px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:14px;font-weight:500;transition:opacity 150ms var(--ease),transform 120ms var(--ease)}
+.btn:hover{opacity:.9}.btn:active{transform:scale(.98)}
+.ghost{height:36px;padding:0 12px;border:1px solid var(--line2);background:var(--card);border-radius:8px;font-size:13px;font-weight:500;color:var(--ink);transition:background-color 150ms var(--ease)}
+.ghost:hover{background:var(--raised)}
+footer.legal{padding:0 32px 32px;font-size:12px;color:var(--ink3);max-width:960px}
+</style>
+<header class="top">
+  <div class="crumb">Planfolio / <strong id="crumb">Dashboard</strong></div>
+  <div class="tright">
+    <div class="seg" role="group" aria-label="Programme">
+      <button data-prog="MYP" aria-pressed="true"><span class="dot myp"></span>MYP</button>
+      <button data-prog="DP" aria-pressed="false"><span class="dot dp"></span>DP</button>
+    </div>
+    <button class="chip" id="aiChip" title="AI connection"><i></i><span>Demo mode</span></button>
+    <button class="iconbtn" id="themeBtn" aria-label="Switch light or dark mode" title="Light or dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<style>
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:border-color 150ms var(--ease)}
+:root[data-prog=MYP] .prog.myp,:root[data-prog=DP] .prog.dp{border-color:var(--line2);box-shadow:0 1px 2px rgb(0 0 0/.05)}
+.prog h2{font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px}
+.prog h2 .dot{width:10px;height:10px}
+.prog p{color:var(--ink2);max-width:44ch;margin-bottom:8px}
+.prog button{align-self:flex-start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.pad{padding:20px}
+.stack>*+*{margin-top:16px}
+.ptitle{font-size:15px;font-weight:500}
+.psub{font-size:13px;color:var(--ink3)}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:8px;margin-top:16px}
+.ctx div{background:var(--raised);border-radius:8px;padding:8px 12px}
+.ctx small{display:block;color:var(--ink3);font-size:12px}
+.ctx b{font-weight:500}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.flow button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--ink);transition:background-color 150ms var(--ease)}
+.flow button:hover{background:var(--raised)}
+.flow span{color:var(--ink3);font-size:12px}
+.callout{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.list .row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.list .row:first-child{border-top:0;padding-top:4px}
+@media(max-width:760px){.progs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-dashboard">
+  <div class="vhead"><div><h1 id="dashTitle">Fractions</h1><p id="dashSub">MYP 1 · Mathematics</p></div><button class="btn" data-go="lesson-plan">Plan a lesson</button></div>
+  <div class="stack">
+    <div class="progs">
+      <div class="prog myp"><h2><span class="dot myp"></span>MYP</h2><p>Years 1 to 5, eight subject groups, criteria A to D, units built on concepts and global contexts</p><button class="ghost" data-pickprog="MYP">Plan for MYP</button></div>
+      <div class="prog dp"><h2><span class="dot dp"></span>DP</h2><p>Years 1 and 2, SL and HL courses, exam sessions and syllabus versions</p><button class="ghost" data-pickprog="DP">Plan for DP</button></div>
+    </div>
+    <div class="panel pad">
+      <div class="ptitle">Teaching context</div><div class="psub">Entered once and shared by all ten tools. Change it in any tool's planning brief.</div>
+      <div class="ctx" id="ctxCards"></div>
+      <div class="ptitle" style="margin-top:24px">Workflow</div><div class="psub">Each step can start from the one before it</div>
+      <div class="flow" id="flow"></div>
+    </div>
+    <div class="panel pad callout" id="keyCallout"><div><div class="ptitle">Demo templates until you add a Gemini key</div><div class="psub">A free key from Google AI Studio takes about two minutes</div></div><button class="ghost" data-go="connect-ai">Add key</button></div>
+    <div class="panel pad"><div class="ptitle" style="margin-bottom:8px">Recent documents</div><div class="list" id="recent"></div></div>
+  </div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(300px,368px) minmax(0,1fr);gap:24px;align-items:start}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);color:var(--ink2)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+form{padding:20px}
+.field{margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:8px}
+.req{color:var(--ink3)}
+input,select,textarea{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px 12px;background:var(--card);font-size:14px;min-height:40px;transition:border-color 150ms var(--ease)}
+input:hover,select:hover,textarea:hover{border-color:var(--ink3)}
+textarea{resize:vertical;line-height:20px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hint{font-size:13px;color:var(--ink2);background:var(--raised);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+details.adv{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:16px}
+details.adv summary{cursor:pointer;font-size:13px;font-weight:500;line-height:24px}
+details.adv[open] summary{margin-bottom:12px}
+.gen{width:100%}
+.gen span[aria-hidden]{display:none}
+.fstatus{font-size:13px;margin-top:12px;color:var(--ink2);min-height:20px}
+.privacy{font-size:12px;color:var(--ink3);margin-top:8px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tabs{display:inline-flex;background:var(--raised);border-radius:8px;padding:2px}
+.tabs button{height:28px;padding:0 12px;border-radius:6px;font-size:13px;color:var(--ink2);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.acts{display:flex;gap:4px;flex-wrap:wrap}
+.acts button{height:32px;padding:0 10px;border-radius:8px;font-size:13px;color:var(--ink2);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.acts button:hover:not(:disabled){background:var(--raised);color:var(--ink)}
+.meta{font:12px/16px var(--mono);color:var(--ink3);margin-top:16px}
+.checks{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.ck{display:inline-flex;align-items:center;gap:8px;font:12px/20px var(--mono);color:var(--ink2)}
+.ck::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--pos)}
+.ck.bad{color:var(--warn)}.ck.bad::before{background:var(--warn)}
+.sheet-wrap{margin-top:16px}
+.doc,.empty{background:#fff;color:#171717;border-radius:4px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 8px 24px rgb(0 0 0/.06);padding:48px 56px;min-height:560px;max-width:880px;font-size:14px;line-height:22px;overflow-wrap:anywhere}
+:root[data-theme=dark] .doc,:root[data-theme=dark] .empty{box-shadow:0 0 0 1px rgb(255 255 255/.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .doc,:root:not([data-theme=light]) .empty{box-shadow:0 0 0 1px rgb(255 255 255/.06)}}
+.empty{display:grid;place-items:center;color:#737373;text-align:center}
+.doc h1{font-size:24px;line-height:32px;font-weight:500;margin:0 0 16px}
+.doc h2{font-size:16px;line-height:24px;font-weight:600;margin:32px 0 8px;padding-bottom:8px;border-bottom:1px solid rgb(0 0 0/.08)}
+.doc h3{font-size:14px;font-weight:600;margin:20px 0 4px}
+.doc p{margin:8px 0}
+.doc ul,.doc ol{margin:8px 0;padding-left:20px}
+.doc blockquote{margin:12px 0;padding:4px 12px;border-left:2px solid #d4d4d4;color:#525252;font-size:13px}
+.doc .tw{overflow-x:auto;margin:12px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:13px;line-height:20px}
+.doc th,.doc td{border:1px solid rgb(0 0 0/.1);padding:8px;text-align:left;vertical-align:top}
+.doc th{background:#f4f4f5;font-weight:500}
+.doc td:first-child,.doc th:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.doc hr{border:0;border-top:1px dashed rgb(0 0 0/.2);margin:32px 0}
+.doc strong{font-weight:600}
+.doc em{font-style:normal;color:#737373}
+.editor{width:100%;max-width:880px;min-height:560px;border:1px solid var(--line2);border-radius:8px;padding:24px;font:13px/20px var(--mono);background:var(--card)}
+.next{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:13px;color:var(--ink3)}
+.next button{height:32px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;color:var(--ink);font-size:13px;transition:background-color 150ms var(--ease)}
+.next button:hover{background:var(--raised)}
+.foot{display:flex;justify-content:space-between;gap:12px;max-width:880px;margin-top:12px;font:12px/16px var(--mono);color:var(--ink3)}
+@media(max-width:1100px){.work{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view hidden" id="v-tool">
+  <div class="vhead"><div><h1 id="toolTitle">Lesson planner</h1><p id="toolDesc"></p></div></div>
+  <div class="work">
+    <section class="panel" aria-label="Planning brief">
+      <div class="phead"><div class="ptitle">Planning brief</div><span class="badge" id="progBadge">MYP</span></div>
+      <form id="brief" novalidate>
+        <div class="two"><div class="field"><label for="fGroup">Subject group</label><select id="fGroup"></select></div><div class="field"><label for="fSubject">Subject or course</label><select id="fSubject"></select></div></div>
+        <div class="field hidden" id="customWrap"><label for="fCustom">Course name</label><input id="fCustom" maxlength="120" placeholder="Exact subject or language"></div>
+        <div class="two"><div class="field"><label for="fYear">Year</label><select id="fYear"></select></div><div class="field"><label for="fLevel">Level</label><select id="fLevel"></select></div></div>
+        <div class="field" id="mypVer"><label for="fFramework">MYP framework</label><select id="fFramework"><option>Established MYP framework</option><option>Enhanced framework (school confirmed)</option></select></div>
+        <div class="two hidden" id="dpVer"><div class="field"><label for="fSession">Exam session</label><select id="fSession"><option>May</option><option>November</option></select></div><div class="field"><label for="fExam">Exam year</label><input id="fExam" type="number" min="2026" max="2035" value="2027"></div></div>
+        <p class="hint" id="verHint"></p>
+        <div class="field"><label for="fUnit">Unit or topic <span class="req">required</span></label><input id="fUnit" maxlength="160" required></div>
+        <div class="field"><label for="fTopics">Topics or syllabus content <span class="req">required</span></label><textarea id="fTopics" rows="3" maxlength="3000" required></textarea></div>
+        <div class="two"><div class="field"><label for="fDur">Minutes per lesson</label><input id="fDur" type="number" min="15" max="240" value="60"></div><div class="field"><label for="fQty" id="qtyLabel">Number of lessons</label><input id="fQty" type="number" min="1" max="40" value="5"></div></div>
+        <div class="field hidden" id="lpwWrap"><label for="fLpw">Lessons per week</label><input id="fLpw" type="number" min="1" max="10" value="4"></div>
+        <details class="adv"><summary>Advanced options</summary>
+          <div class="field"><label for="fObj">Objectives or syllabus references</label><textarea id="fObj" rows="2" maxlength="3000" placeholder="School-approved objectives"></textarea></div>
+          <div class="two"><div class="field"><label for="fReady">Learner readiness</label><select id="fReady"><option>Mixed readiness</option><option>Needs support</option><option>On track</option><option>Ready for challenge</option></select></div><div class="field"><label for="fLang">Output language</label><input id="fLang" value="English" maxlength="60"></div></div>
+          <div class="two"><div class="field"><label for="fMarks">Total marks</label><input id="fMarks" type="number" min="5" max="200" value="30"></div><div class="field"><label for="fCalc">Calculator</label><select id="fCalc"><option>Not permitted</option><option>Permitted (GDC)</option></select></div></div>
+          <div class="field"><label for="fCtx">Class context and resources</label><textarea id="fCtx" rows="2" maxlength="3000" placeholder="Class size, devices, lab access"></textarea></div>
+          <div class="field"><label for="fNotes">Guide notes or a document to build on</label><textarea id="fNotes" rows="3" maxlength="20000" placeholder="Criterion strands, a past plan, a paper to mark"></textarea></div>
+        </details>
+        <button class="btn gen" type="submit" id="genBtn"><span id="genLabel">Generate draft</span><span aria-hidden="true"></span></button>
+        <button class="ghost hidden" type="button" id="stopBtn" style="width:100%;margin-top:8px">Stop generating</button>
+        <p class="fstatus" id="fStatus" role="status" aria-live="polite"></p>
+        <p class="privacy">With your own key, the brief goes from this browser straight to Google's Gemini API. Never enter student names or personal data.</p>
+      </form>
+    </section>
+    <section aria-label="Document workspace">
+      <div class="tools"><div class="tabs" role="group" aria-label="View"><button id="tPrev" aria-pressed="true">Preview</button><button id="tEdit" aria-pressed="false">Edit</button></div>
+        <div class="acts"><button id="aUndo" title="Undo last change" disabled>Undo</button><button id="aSave" disabled>Save</button><button id="aCopy" disabled>Copy</button><button id="aDocx" disabled>Word</button><button id="aPdf" disabled>PDF</button></div></div>
+      <div class="meta hidden" id="meta"></div>
+      <div class="checks hidden" id="checks"></div>
+      <div class="sheet-wrap">
+        <div class="empty" id="empty">Fill in the brief and generate a draft</div>
+        <article class="doc hidden" id="doc"></article>
+        <textarea class="editor hidden" id="editor" spellcheck="true" aria-label="Edit document text"></textarea>
+      </div>
+      <div class="next hidden" id="next"></div>
+      <div class="foot"><span>Teacher review required</span><span id="words">0 words</span></div>
+    </section>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filters input,.filters select{width:auto;flex:1 1 180px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.drow:first-child{border-top:0}
+.drow .acts{justify-content:flex-end}
+.drow b,.row b{font-weight:500}
+.filebtn{display:inline-flex;align-items:center;margin:0;cursor:pointer;color:var(--ink)}
+</style>
+<section class="view hidden" id="v-saved">
+  <div class="vhead"><div><h1>Saved documents</h1><p>Stored only in this browser. They don't sync between devices and are lost if browser data is cleared, so export a backup now and then.</p></div>
+    <div class="acts"><button class="ghost" id="expProj">Export backup</button><label class="ghost filebtn">Import backup<input type="file" id="impProj" accept="application/json,.json" class="hidden"></label><button class="ghost" id="clearAll">Clear all</button></div></div>
+  <div class="panel pad"><div class="filters"><input id="qSearch" placeholder="Search" aria-label="Search documents"><select id="qProg" aria-label="Programme"><option value="">All programmes</option><option>MYP</option><option>DP</option></select><select id="qType" aria-label="Document type"><option value="">All types</option></select></div><div id="savedList"></div></div>
+</section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.steps li::before{content:counter(s);font:500 13px/22px var(--mono);color:var(--ink3)}
+.steps b{font-weight:500}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap}
+.keyrow input{flex:1 1 240px}
+.keyrow .ghost{height:40px}
+.radios{display:grid;gap:8px;margin:16px 0}
+.radios label{display:flex;gap:12px;align-items:flex-start;font-weight:400;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;cursor:pointer;transition:border-color 150ms var(--ease)}
+.radios label:has(input:checked){border-color:var(--line2);background:var(--raised)}
+.radios input{width:16px;height:16px;min-height:0;margin-top:3px;flex:none;accent-color:var(--accent-text)}
+.radios b{font-weight:500}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:16px;align-items:start}
+.status{font-size:13px;border-radius:8px;padding:8px 12px;background:var(--raised);color:var(--ink2);margin-top:16px}
+.status.ok{color:var(--pos)}.status.bad{color:var(--warn)}
+.plain{padding-left:16px;margin:8px 0 0;color:var(--ink2)}
+.plain li+li{margin-top:4px}
+.dl{margin-top:8px}
+.dl div{border-top:1px solid var(--line);padding:12px 0}
+.dl b{display:block;font-weight:500}
+.dl span{color:var(--ink2);font-size:13px}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view hidden" id="v-connect-ai">
+  <div class="vhead"><div><h1>AI connection</h1><p>Each teacher uses their own free Gemini API key. It stays in this browser and goes only to Google.</p></div></div>
+  <div class="sgrid">
+    <div class="panel pad">
+      <div class="ptitle">Add your key</div><div class="psub">About two minutes, once</div>
+      <ol class="steps">
+        <li><div><b>Open Google AI Studio.</b> Go to <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/app/apikey</a> and sign in with a Google account. If a school account blocks AI Studio, use a personal one.</div></li>
+        <li><div><b>Create a key.</b> Click Create API key. Don't set up billing on this project, so the key only uses the free tier.</div></li>
+        <li><div><b>Paste it below and test it.</b> Planfolio sends one small request and lists the Gemini models your key can use.</div></li>
+        <li><div><b>Choose how it's kept.</b> This tab only, or remembered on this device. Remove it at any time.</div></li>
+      </ol>
+      <div class="field" style="margin-top:24px"><label for="keyIn">Gemini API key</label><div class="keyrow"><input id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"><button class="ghost" id="keyShow" type="button">Show</button></div></div>
+      <div class="radios" role="radiogroup" aria-label="Where to keep the key">
+        <label><input type="radio" name="keep" value="session" checked><span><b>This tab only</b><br><span class="psub">Forgotten when the tab closes</span></span></label>
+        <label><input type="radio" name="keep" value="local"><span><b>Remember on this device</b><br><span class="psub">Kept in this browser. Not for shared computers.</span></span></label>
+      </div>
+      <div class="field"><label for="modelSel">Model</label><select id="modelSel"><option value="gemini-3.5-flash">gemini-3.5-flash</option><option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite, higher free limits</option></select></div>
+      <div class="acts" style="gap:8px"><button class="btn" id="keySave" type="button">Save and test</button><button class="ghost" id="keyRemove" type="button" style="height:40px">Remove key</button></div>
+      <div class="status" id="keyStatus" role="status" aria-live="polite">No key saved. Planfolio is in demo mode.</div>
+    </div>
+    <div class="panel pad">
+      <div class="ptitle">Good to know</div>
+      <ul class="plain">
+        <li>Your key never reaches Planfolio, because there is no Planfolio server.</li>
+        <li>On the free tier, Google may use prompts to improve its products. Never enter student names.</li>
+        <li>With billing off, a leaked key can only use up your free allowance, never money.</li>
+        <li>The daily allowance resets at 2 pm Dhaka time.</li>
+      </ul>
+      <div class="ptitle" style="margin-top:24px">If something goes wrong</div>
+      <div class="dl">
+        <div><b>Key not accepted</b><span>Create a new key in AI Studio. Older standard keys stopped working in September 2026.</span></div>
+        <div><b>Free limit reached</b><span>Wait until 2 pm Dhaka time, or switch to gemini-3.1-flash-lite.</span></div>
+        <div><b>Model not available</b><span>Test again and pick a model from the new list.</span></div>
+        <div><b>Can't reach Google</b><span>Check the connection, or try another network.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ref.doc{box-shadow:none;background:none;color:var(--ink);padding:0;min-height:0;max-width:none;margin-top:12px}
+.ref.doc th{background:var(--raised)}
+.ref.doc th,.ref.doc td{border-color:var(--line)}
+</style>
+<section class="view hidden" id="v-curriculum">
+  <div class="vhead"><div><h1>Curriculum resources</h1><p>Public starting points. Criterion strands, descriptors and syllabus wording come from your school's authorised guides.</p></div></div>
+  <div class="sgrid">
+    <div class="panel pad"><div class="ptitle">DP syllabus changes</div><div class="psub">First assessment of each new syllabus, from the IB curriculum-updates page</div><div class="doc ref" id="transTable"></div></div>
+    <div class="panel pad"><div class="ptitle">MYP criteria by subject group</div><div class="psub">Titles only. Confirm year-specific strands in your guide.</div><div class="doc ref" id="critTable"></div>
+      <div class="ptitle" style="margin-top:24px">Official sources</div><div class="list" id="links"></div></div>
+  </div>
+</section>
+
+<section class="view hidden" id="v-help">
+  <div class="vhead"><div><h1>Help and about</h1><p>How Planfolio works, and what it is not</p></div></div>
+  <div class="sgrid">
+    <div class="panel pad"><div class="ptitle">Workflow</div>
+      <ol class="steps"><li><div>Pick MYP or DP in the top bar and fill in the planning brief once.</div></li><li><div>Choose a tool and generate. Without a key you get labelled demo templates.</div></li><li><div>Read the checks, edit the text, then save or export to Word or PDF.</div></li><li><div>Use Create next to build lessons, worksheets, assessments and markschemes from the same context.</div></li></ol>
+      <p style="margin-top:20px"><button class="ghost" data-go="connect-ai">Add your Gemini key</button></p></div>
+    <div class="panel pad"><div class="ptitle">About Planfolio</div>
+      <p style="margin-top:8px;color:var(--ink2)">Planfolio is an independent, free planning tool for IB MYP and DP teachers. It is not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts need teacher review, curriculum requirements change, and official subject guides remain the authority. Generated assessments are original classroom resources, not official IB examinations.</p>
+      <p style="margin-top:12px;color:var(--ink2)">Planfolio has no server and collects nothing. Documents stay in your browser.</p></div>
+  </div>
+</section>
+<footer class="legal">Planfolio is an independent planning tool, not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts require teacher review; official subject guides remain the authoritative source. Demo 0.2, December 2026.</footer>
+</main>
+</div>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:16px;padding:0;max-width:520px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:0 8px 24px rgb(0 0 0/.12)}
+dialog::backdrop{background:rgb(10 10 10/.4)}
+.dhead{padding:20px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dhead h2{font-size:18px;font-weight:500}
+.dbody{padding:12px 20px 20px}
+.dbody>p:first-child{color:var(--ink2)}
+.numrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:8px;height:48px;border-top:1px solid var(--line)}
+.numrow:first-child{border-top:0}
+.numrow span{color:var(--ink3);font-size:13px}
+.numrow b{font:500 15px var(--mono);font-variant-numeric:tabular-nums}
+.numrow .ghost{height:32px}
+.nums{margin-top:12px}
+.small{font-size:12px;color:var(--ink3);margin-top:12px}
+#toast{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 16px;font-size:13px;max-width:min(400px,calc(100% - 32px));display:none}
+#printArea{display:none}
+@media(max-width:900px){.shell{display:block}.side{position:static;height:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 8px}#nav{display:flex;overflow-x:auto;gap:4px}.ngroup,.snote{display:none}.nav{width:auto;white-space:nowrap;flex:none;margin:0}.nav[aria-current=page]::after{display:none}.sfoot{padding-top:8px}.coffee{padding:8px 12px}.coffee span{display:none}.top{padding:0 16px;position:static}.view{padding:24px 16px}footer.legal{padding:0 16px 24px}.doc,.empty{padding:28px 20px}}
+@media(max-width:600px){.crumb{display:none}.top{justify-content:flex-end}.two{grid-template-columns:minmax(0,1fr)}input,select,textarea{font-size:16px}.vhead h1{font-size:24px}}
+@media print{body{background:#fff;color:#000}.shell,dialog,#toast{display:none!important}#printArea{display:block!important;font:11pt/1.5 "IBM Plex Sans",Arial,sans-serif;box-shadow:none;padding:0;max-width:none;min-height:0}#printArea h2{break-after:avoid}#printArea tr{break-inside:avoid}#printArea hr{break-after:page;border:0}#printArea .pm{font:9pt "IBM Plex Mono",monospace;color:#444;border-bottom:1px solid #999;padding-bottom:6pt;margin-bottom:12pt}@page{size:A4;margin:16mm}}
+</style>
+<dialog id="donate" aria-labelledby="donTitle">
+  <div class="dhead"><h2 id="donTitle">Buy a coffee for a good cause</h2><button class="iconbtn" id="donClose" aria-label="Close"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+  <div class="dbody">
+    <p>Planfolio is free and always will be. If it saved you time, you can give the price of a coffee, about $10, to Humanity Exists. Every donation goes to the charity, not to Planfolio. Giving is optional.</p>
+    <div class="tabs" role="group" aria-label="Where are you giving from" style="margin-top:16px"><button id="dBD" aria-pressed="true">In Bangladesh</button><button id="dAb" aria-pressed="false">From abroad</button></div>
+    <div id="donBD">
+      <div class="nums">
+        <div class="numrow"><span>bKash</span><b>01716400432</b><button class="ghost" data-copy="01716400432">Copy</button></div>
+        <div class="numrow"><span>bKash</span><b>01676597901</b><button class="ghost" data-copy="01676597901">Copy</button></div>
+        <div class="numrow"><span>Nagad</span><b>01682638861</b><button class="ghost" data-copy="01682638861">Copy</button></div>
+      </div>
+      <p class="small">Open bKash or Nagad, choose Send Money or Payment as Humanity Exists advises, enter the number and amount, and confirm with your PIN.</p>
+    </div>
+    <div id="donAb" class="hidden">
+      <p style="margin-top:16px;color:var(--ink2)">Send to Humanity Exists' bank account in Bangladesh with <a href="https://www.taptapsend.com/" target="_blank" rel="noopener noreferrer">Taptap Send</a>, <a href="https://www.worldremit.com/" target="_blank" rel="noopener noreferrer">WorldRemit</a> or <a href="https://wise.com/" target="_blank" rel="noopener noreferrer">Wise</a>. Choose Bangladesh, then bank transfer, then enter the details.</p>
+      <div class="status">Bank details appear here once Humanity Exists confirms they can be shown on Planfolio</div>
+    </div>
+    <p class="small">Demo. Details from Humanity Exists' donation poster. Before launch, confirm the Facebook link and whether the bKash numbers take Payment or Send Money.</p>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="printArea"></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+<script>
+{
+'use strict';
+/* ---------- data ---------- */
+const TOOLS=[
+ {id:'annual',hash:'annual-plan',name:'Annual curriculum plan',short:'Annual plan',g:'Planning',i:'▦',desc:'Map a course across the academic year: pacing, assessment points and buffer weeks.',qty:'Teaching weeks',def:36,max:52,next:['unit']},
+ {id:'unit',hash:'unit-plan',name:'Unit planner',short:'Unit plan',g:'Planning',i:'▤',desc:'Design a coherent unit: inquiry, objectives, assessment and a lesson sequence.',qty:'Number of lessons',def:8,max:40,next:['lesson','formative','summative']},
+ {id:'lesson',hash:'lesson-plan',name:'Lesson planner',short:'Lesson plan',g:'Planning',i:'▱',desc:'One lesson or a sequence, timed to the minute, with checks and differentiation.',qty:'Number of lessons',def:5,max:40,next:['worksheet','slides','homework','differentiate','formative']},
+ {id:'formative',hash:'formative',name:'Formative assessment',short:'Formative',g:'Assessment',i:'✓',desc:'Low-stakes checks that show what to teach next, with expected responses.',qty:'Number of tasks',def:5,max:20,next:['worksheet','differentiate']},
+ {id:'summative',hash:'summative',name:'Summative assessment',short:'Summative',g:'Assessment',i:'▣',desc:'Original, aligned classroom assessment with a blueprint and separate markscheme.',qty:'Number of questions',def:8,max:30,next:['markscheme']},
+ {id:'markscheme',hash:'markscheme',name:'Markscheme',short:'Markscheme',g:'Assessment',i:'≡',desc:'Scoring guidance that matches the paper question by question.',qty:'Questions (if no paper given)',def:6,max:30,next:[]},
+ {id:'worksheet',hash:'worksheet',name:'Worksheet',short:'Worksheet',g:'Classroom resources',i:'▧',desc:'Print-ready practice that builds from retrieval to reasoning, with answers.',qty:'Number of questions',def:10,max:40,next:['homework','differentiate']},
+ {id:'differentiate',hash:'differentiated',name:'Differentiated tasks',short:'Differentiated',g:'Classroom resources',i:'◇',desc:'Support, core and extension versions of the same learning goal.',qty:'Number of tasks',def:3,max:12,next:['homework']},
+ {id:'homework',hash:'homework',name:'Homework',short:'Homework',g:'Classroom resources',i:'⌂',desc:'Manageable independent practice and retrieval, with an answer key.',qty:'Number of questions',def:6,max:20,next:[]},
+ {id:'slides',hash:'slides',name:'Teaching slides',short:'Slides',g:'Classroom resources',i:'▥',desc:'Slide-by-slide content, visual ideas and speaker notes, timed to the lesson.',qty:'Number of slides',def:10,max:30,next:['worksheet']}];
+const T=id=>TOOLS.find(t=>t.id===id);
+const CUR={MYP:{'Language and literature':['Language and literature','Other / custom'],'Language acquisition':['English acquisition','French acquisition','Spanish acquisition','Other / custom'],'Individuals and societies':['Integrated humanities','History','Geography','Economics','Other / custom'],'Sciences':['Integrated sciences','Biology','Chemistry','Physics','Other / custom'],'Mathematics':['Mathematics','Other / custom'],'Arts':['Visual arts','Music','Drama','Dance','Media arts','Other / custom'],'Physical and health education':['Physical and health education'],'Design':['Digital design','Product design','Other / custom'],'Projects and interdisciplinary':['Interdisciplinary unit','Personal project','Community project','Service as action']},
+ DP:{'Studies in language and literature':['Language A: literature','Language A: language and literature','Literature and performance','Other / custom'],'Language acquisition':['Language B','Language ab initio','Classical languages','Other / custom'],'Individuals and societies':['Business management','Economics','Geography','Global politics','History','Philosophy','Psychology','Social and cultural anthropology','Digital society','Environmental systems and societies','Other / custom'],'Sciences':['Biology','Chemistry','Physics','Computer science','Design technology','Sports, exercise and health science','Environmental systems and societies','Other / custom'],'Mathematics':['Mathematics: analysis and approaches','Mathematics: applications and interpretation'],'The arts':['Dance','Film','Music','Theatre','Visual arts'],'DP core':['Theory of knowledge','Extended essay','Creativity, activity, service']}};
+const CRIT={'Language and literature':['Analysing','Organizing','Producing text','Using language'],'Language acquisition':['Listening','Reading','Speaking','Writing'],'Individuals and societies':['Knowing and understanding','Investigating','Communicating','Thinking critically'],'Sciences':['Knowing and understanding','Inquiring and designing','Processing and evaluating','Reflecting on the impacts of science'],'Mathematics':['Knowing and understanding','Investigating patterns','Communicating','Applying mathematics in real-life contexts'],'Arts':['Investigating','Developing','Creating/performing','Evaluating'],'Physical and health education':['Knowing and understanding','Planning for performance','Applying and performing','Reflecting and improving performance'],'Design':['Inquiring and analysing','Developing ideas','Creating the solution','Evaluating']};
+const TRANS={'Environmental systems and societies':2026,'Global politics':2026,'Sports, exercise and health science':2026,'Computer science':2027,'Design technology':2027,'Psychology':2027,'Visual arts':2027,'Extended essay':2027,'History':2028,'Mathematics: analysis and approaches':2029,'Mathematics: applications and interpretation':2029,'Dance':2029,'Language B':2029,'Language ab initio':2029};
+const LINKS=[['MYP curriculum','https://www.ibo.org/programmes/middle-years-programme/curriculum/'],['DP curriculum','https://www.ibo.org/programmes/diploma-programme/curriculum/'],['Latest curriculum updates','https://www.ibo.org/university-admission/latest-curriculum-updates/'],['Programme Resource Centre (school login)','https://resources.ibo.org/']];
+const SAMPLE={MYP:{group:'Mathematics',subject:'Mathematics',year:'MYP 1',level:'Standard',unit:'Fractions',topics:'Equivalent fractions; comparing and ordering fractions; adding and subtracting fractions; fractions in context',dur:60},
+ DP:{group:'Mathematics',subject:'Mathematics: analysis and approaches',year:'DP 1',level:'SL',unit:'Differentiation',topics:'Gradient and the derivative; the power rule; tangents and normals; stationary points',dur:60}};
+const TASK={annual:'a week-by-week annual curriculum map for the requested number of teaching weeks. Respect lessons per week and lesson length; state total teaching hours; include unit sequence, objectives, formative and summative points, revision and two buffer weeks.',
+ unit:'a complete unit plan with the requested number of lessons, using the programme-correct fields (MYP: key and related concepts, global context, statement of inquiry, factual/conceptual/debatable questions, criteria; DP: syllabus content, assessment objectives, TOK link, international-mindedness), assessment evidence, a lesson-sequence table and before/during/after reflection.',
+ lesson:'the requested number of lesson plans. Each lesson: objectives, measurable success criteria, prior-knowledge check, a timing table whose first column is "N min" and whose minutes add up exactly to the lesson length, differentiation, formative check, homework if useful and a teacher reflection prompt.',
+ formative:'the requested number of formative assessment tasks, each with type, student prompt, expected response, a likely misconception and the next teaching step.',
+ summative:'an original student-facing classroom assessment with the requested number of questions, each showing "[N marks]", totalling exactly the requested marks, then a blueprint table, then "## Teacher markscheme" with answers. MYP: state the criteria assessed and that raw marks are not criterion levels.',
+ markscheme:'a markscheme. If a source document is supplied, match its question numbers and marks exactly; otherwise write a short original practice paper first. Use a table: question, answer, marks, guidance; give method and accuracy marks where the subject uses them, and check the total.',
+ worksheet:'a worksheet with the requested number of questions moving from retrieval to reasoning and extension, then "## Teacher markscheme" with worked answers.',
+ differentiate:'the requested number of tasks, each with support, core and extension versions of the same goal, scaffolds and success criteria.',
+ homework:'homework with the requested number of questions, an estimated completion time, clear instructions and a separate answer key under "## Teacher markscheme".',
+ slides:'the requested number of slides. Each: slide number and title, on-screen text, suggested visual, speaker notes and "Time: N min"; times add up to the lesson length.'};
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
+const store={get(k,d,s){try{const v=(s?sessionStorage:localStorage).getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v,s){try{(s?sessionStorage:localStorage).setItem(k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
+const sandboxed=(()=>{try{return window.self!==window.top}catch{return true}})();
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',4200)}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fr=(n,d)=>{const g=gcd(n,d)||1;return[n/g,d/g]};
+const F=(n,d)=>{[n,d]=fr(n,d);if(d===1)return String(n);if(n>d){const w=Math.floor(n/d),r=n%d;return w+'\\tfrac{'+r+'}{'+d+'}'}return'\\frac{'+n+'}{'+d+'}'};
+const today=()=>{const d=new Date();return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
+const topicsOf=c=>c.topics.split(/[;\n]+/).map(s=>s.trim()).filter(Boolean);
+const split=(total,parts)=>{const ws=parts.map(p=>p[1]),s=ws.reduce((a,b)=>a+b,0);let out=ws.map(w=>Math.max(1,Math.round(total*w/s)));out[out.length-1]+=total-out.reduce((a,b)=>a+b,0);return parts.map((p,i)=>[p[0],out[i]])};
+/* ---------- state ---------- */
+const S={prog:store.get('pf-prog','MYP'),tool:'lesson',view:'dashboard',ctx:store.get('pf-ctx',null),qty:store.get('pf-qty',{}),results:{},busy:false,abort:null,undo:[],model:store.get('pf-model','gemini-3.5-flash')};
+let memKey='';
+function getKey(){return memKey||store.get('pf-key','',true)||store.get('pf-key','')}
+/* ---------- maths generators (answers computed, never typed) ---------- */
+function fracQ(i){
+ const k=i%8,a=[2,3,4,5,3,2,5,3][Math.floor(i/8)%8];
+ switch(k){
+  case 0:{const n=a,d=a+1;return{q:`Write two fractions equivalent to $${F(n,d)}$.`,a:`For example $\\frac{${2*n}}{${2*d}}$ and $\\frac{${3*n}}{${3*d}}$ (multiply top and bottom by the same number).`,m:2,lvl:'Retrieval'}}
+  case 1:{const n=3*a,d=4*a+4;const[sn,sd]=fr(n,d);return{q:`Simplify $\\frac{${n}}{${d}}$ fully.`,a:`$\\frac{${sn}}{${sd}}$ (divide by ${gcd(n,d)}).`,m:2,lvl:'Retrieval'}}
+  case 2:{const n1=a+2,d1=a+5,n2=a+1,d2=a+3;const L=d1*d2/gcd(d1,d2),x=n1*L/d1,y=n2*L/d2;return{q:`Which is larger, $${F(n1,d1)}$ or $${F(n2,d2)}$? Show your method.`,a:`Common denominator ${L}: $\\frac{${x}}{${L}}$ and $\\frac{${y}}{${L}}$, so $${x>y?F(n1,d1):F(n2,d2)}$ is larger.`,m:3,lvl:'Practice'}}
+  case 3:{const fs=[[2,3],[3,5],[7,10]];const L=30;return{q:`Order from smallest to largest: $\\frac{2}{3}$, $\\frac{3}{5}$, $\\frac{7}{10}$.`,a:`As thirtieths: ${fs.map(f=>f[0]*L/f[1]).join(', ')}, so $\\frac{3}{5}<\\frac{2}{3}<\\frac{7}{10}$.`,m:3,lvl:'Practice'}}
+  case 4:{const n1=2,d1=a+3,n2=1,d2=a+1;const L=d1*d2/gcd(d1,d2);return{q:`Calculate $${F(n1,d1)}+${F(n2,d2)}$.`,a:`$\\frac{${n1*L/d1}}{${L}}+\\frac{${n2*L/d2}}{${L}}=${F(n1*L/d1+n2*L/d2,L)}$`,m:3,lvl:'Practice'}}
+  case 5:{const n1=a+3,d1=a+4,n2=1,d2=4;const L=d1*d2/gcd(d1,d2),r=n1*L/d1-n2*L/d2;return{q:`Calculate $${F(n1,d1)}-${F(n2,d2)}$.`,a:`$\\frac{${n1*L/d1}}{${L}}-\\frac{${n2*L/d2}}{${L}}=${F(r,L)}$`,m:3,lvl:'Practice'}}
+  case 6:{const w1=1,w2=2,n1=1,d1=2,n2=2,d2=3;const L=6,t=(w1*d1+n1)*L/d1+(w2*d2+n2)*L/d2;return{q:`Calculate $1\\tfrac{1}{2}+2\\tfrac{2}{3}$, giving a mixed number.`,a:`$\\frac{9}{6}+\\frac{16}{6}=\\frac{${t}}{6}=${F(t,6)}$`,m:4,lvl:'Reasoning'}}
+  default:{const have=[3,4],use=[1,3];const L=12,r=have[0]*L/have[1]-use[0]*L/use[1];return{q:`A recipe needs $\\frac{1}{3}$ of a cup of milk. Rafi has $\\frac{3}{4}$ of a cup. How much is left after cooking? Explain whether he could cook it twice.`,a:`$\\frac{9}{12}-\\frac{4}{12}=${F(r,L)}$ cup left. Twice needs $\\frac{2}{3}=\\frac{8}{12}\\le\\frac{9}{12}$, so yes.`,m:4,lvl:'Reasoning'}}}}
+function poly(c){let s='';const p=c.length-1;c.forEach((k,j)=>{const e=p-j;if(!k)return;const sg=k<0?'-':(s?'+':''),ab=Math.abs(k),co=(ab===1&&e>0)?'':ab;s+=sg+co+(e>1?'x^{'+e+'}':e===1?'x':'')});return s||'0'}
+function diffQ(i){
+ const a=(i%3)+1,b=-(i%4)-2,c=(i%5)+1,d=i%3;const k=i%2?2:1,v=i%4;
+ const f=x=>a*x**3+b*x**2+c*x+d,fp=x=>3*a*x**2+2*b*x+c;
+ switch(v){
+  case 0:return{q:`Given $f(x)=${poly([a,b,c,d])}$, find $f'(x)$.`,a:`$f'(x)=${poly([3*a,2*b,c])}$ (A1 for each correct term, award A2 for fully correct).`,m:3,lvl:'Retrieval'};
+  case 1:return{q:`Given $f(x)=${poly([a,b,c,d])}$, find the gradient of the curve at $x=${k}$.`,a:`$f'(x)=${poly([3*a,2*b,c])}$ (M1); $f'(${k})=${fp(k)}$ (A1).`,m:3,lvl:'Practice'};
+  case 2:{const m=fp(k),y=f(k),cc=y-m*k;return{q:`Find the equation of the tangent to $y=${poly([a,b,c,d])}$ at $x=${k}$.`,a:`Point $(${k},${y})$ (A1); gradient $${m}$ (M1 A1); $y=${poly([m,cc])}$ (A1).`,m:4,lvl:'Practice'}}
+  default:{const p=i%3+1,q2=-2*p*(i%2+1),r=i%5;const xs=-q2/(2*p),ys=p*xs**2+q2*xs+r;return{q:`Find the coordinates of the stationary point of $y=${poly([p,q2,r])}$ and state its nature.`,a:`$\\frac{dy}{dx}=${poly([2*p,q2])}=0$ (M1) so $x=${xs}$ (A1), $y=${ys}$ (A1); minimum because $\\frac{d^2y}{dx^2}=${2*p}>0$ (R1).`,m:4,lvl:'Reasoning'}}}}
+function genQ(i,c,topic){
+ const t=(c.topics+' '+c.unit).toLowerCase();
+ if(/fraction/.test(t))return fracQ(i);
+ if(/differentia|derivative|tangent|stationary/.test(t))return diffQ(i);
+ const lv=['Retrieval','Practice','Reasoning','Extension'][Math.min(3,Math.floor(i*4/Math.max(4,c.qty||8)))];
+ const stems={Retrieval:`Define the key term used in "${topic}" and give one example.`,Practice:`Apply what you learned about ${topic} to a new example. Show each step.`,Reasoning:`Explain why ${topic} matters, using evidence from class.`,Extension:`Evaluate a claim about ${topic}: to what extent is it true? Justify your view.`};
+ return{q:stems[lv],a:`Look for: accurate subject vocabulary, a relevant example and a justified explanation. Teacher to add the model answer for this subject.`,m:lv==='Retrieval'?2:lv==='Practice'?3:4,lvl:lv};
+}
+/* ---------- demo templates ---------- */
+function header(c,title,tool){const v=c.prog==='MYP'?c.framework:`${c.session} ${c.exam} session`;
+ return `# ${title}: ${c.unit}\n\n> Demo template, not AI-generated. It shows Planfolio's structure; connect your free Gemini key for real drafts.\n\n| Programme | Subject | Year | Level | Curriculum version |\n| --- | --- | --- | --- | --- |\n| ${c.prog} | ${c.subject} | ${c.year} | ${c.level} | ${v} |\n`}
+function critFor(c){return CRIT[c.group]||null}
+function demo(tool,c,parent){
+ const tp=topicsOf(c),at=i=>tp[i%tp.length]||c.unit,n=c.qty,isM=c.prog==='MYP',crit=critFor(c);
+ let o=header(c,T(tool).name,tool);
+ const review=`\n## Teacher review\n- Check accuracy, timing and alignment with your authorised guide before use.\n- ${isM?'Confirm criterion strands and year-specific objectives in the MYP guide.':'Confirm syllabus references, SL/HL scope and the exam session in the subject guide.'}\n`;
+ if(tool==='lesson'){
+  for(let i=0;i<n;i++){const t=at(i),seg=split(c.dur,[['Starter: retrieval and hook',10],['Teacher model: worked example',20],['Guided practice in pairs',25],['Independent practice',30],['Plenary: exit ticket',15]]);const ex=genQ(i*2,c,t);
+   o+=`\n## Lesson ${i+1}: ${t}\n### Objectives\n- Students explain the idea behind ${t.toLowerCase()}.\n- Students apply it accurately to unfamiliar examples.\n### Success criteria\n- I can solve a problem on ${t.toLowerCase()} and show each step.\n- I can explain my method to a partner.\n### Timing (${c.dur} minutes)\n| Time | Phase | Teacher | Students | Evidence |\n| --- | --- | --- | --- | --- |\n`+seg.map(([p,m],j)=>`| ${m} min | ${p} | ${['Pose a quick retrieval question','Model the worked example below','Circulate, question, correct misconceptions','Set graded practice','Collect exit tickets'][j]} | ${['Answer on mini-whiteboards','Note the method','Work in pairs','Work alone','Answer one question'][j]} | ${['Whiteboard answers','Questions asked','Pair talk','Written work','Exit ticket'][j]} |`).join('\n')+`\n\n**Worked example.** ${ex.q} ${ex.a}\n\n### Differentiation\n- Support: worked example and sentence starters.\n- Extension: create a harder example and solve it.\n### Reflection\n- Which part of the method needed reteaching?\n`}
+ }else if(tool==='unit'){
+  o+=isM?`\n## Inquiry\n| Element | Draft |\n| --- | --- |\n| Key concept | ${c.group==='Mathematics'?'Relationships':'Connections'} |\n| Related concepts | ${c.group==='Mathematics'?'Equivalence, Representation':'Confirm in your guide'} |\n| Global context | Scientific and technical innovation |\n| Statement of inquiry | Representing quantities in equivalent ways helps us compare and share them fairly. |\n\n### Inquiry questions\n- Factual: What makes two ${c.unit.toLowerCase()} equivalent?\n- Conceptual: How does choosing a representation change what we can see?\n- Debatable: Is there ever one best way to represent a quantity?\n\n## Objectives and criteria\n`+(crit?crit.map((x,j)=>`- Criterion ${'ABCD'[j]}: ${x}`).join('\n'):'- Use the project or interdisciplinary criteria from your guide.')+`\n- Summative task assesses criteria A and D; strands to confirm in your guide.\n`
+  :`\n## Syllabus and objectives\n| Element | Draft |\n| --- | --- |\n| Syllabus content | ${tp.join('; ')} (confirm references in the subject guide) |\n| Assessment objectives | Knowledge and understanding; problem solving; communication; technology |\n| TOK link | How do we know a mathematical model is good enough? |\n| International-mindedness | How calculus developed across cultures |\n| Teaching hours | About ${Math.round(n*c.dur/60)} h of the ${c.level==='HL'?240:150} h course |\n`;
+  o+=`\n## Lesson sequence\n| Lesson | Focus | Learning experience | Evidence |\n| --- | --- | --- | --- |\n`+Array.from({length:n},(_,i)=>`| ${i+1} | ${at(Math.floor(i*tp.length/n))} | ${['Diagnostic and hook','Concept development','Guided practice','Investigation','Application in context','Error analysis','Review','Summative task'][i%8]} | ${i===n-1?'Summative evidence':'Exit ticket'} |`).join('\n')+`\n\n## Reflection\n- Before: prior knowledge and likely barriers.\n- During: adjustments made from formative evidence.\n- After: what students achieved and what to change.\n`;
+ }else if(tool==='annual'){
+  const lpw=c.lpw||4,hrs=Math.round(n*lpw*c.dur/60),units=tp.length,teach=Math.max(1,n-2);
+  o+=`\n## Time available\n${n} weeks × ${lpw} lessons × ${c.dur} min = **${hrs} teaching hours**${!isM?` (course guidance: ${c.level==='HL'?240:150} h across both years)`:''}.\n\n## Week-by-week map\n| Week | Unit / topic | Focus | Assessment |\n| --- | --- | --- | --- |\n`+Array.from({length:n},(_,w)=>{if(w>=teach)return`| ${w+1} | Buffer and revision | Catch-up, review, mock preparation | — |`;const u=Math.floor(w*units/teach),start=w===Math.ceil(u*teach/units),end=w===Math.ceil((u+1)*teach/units)-1;return`| ${w+1} | ${at(u)} | ${start?'Launch and diagnostic':'Development and practice'} | ${end?'Summative':(w%2?'Formative':'—')} |`}).join('\n')+`\n\n## Coverage check\n- ${units} topics across ${teach} teaching weeks, plus 2 buffer weeks.\n`;
+ }else if(tool==='formative'){
+  const types=['Diagnostic question','Hinge question','Exit ticket','Error analysis','Peer assessment'];
+  for(let i=0;i<n;i++){const q=genQ(i+1,c,at(i));o+=`\n## Task ${i+1}: ${types[i%5]} (${q.lvl})\n**Prompt.** ${q.q}\n\n**Expected response.** ${q.a}\n\n**Likely misconception.** ${/fraction/i.test(c.topics)?'Adding numerators and denominators separately.':'Applying a rule without checking it fits the case.'}\n\n**Next step.** Regroup students by response; reteach with a worked example where needed.\n`}
+ }else if(tool==='summative'||tool==='worksheet'||tool==='homework'){
+  const total=tool==='summative'?(c.marks||30):0,qs=Array.from({length:n},(_,i)=>genQ(i,c,at(i)));
+  if(tool==='summative'){let base=Math.floor(total/n),rem=total-base*n;qs.forEach((q,i)=>q.m=base+(i>=n-rem?1:0));
+   o+=`\n**Teacher-created classroom resource, not an official IB examination.**\n\n| Candidate name | Class | Time allowed | Total marks |\n| --- | --- | --- | --- |\n| | | ${Math.round(n*6)} minutes | ${total} |\n\n## Instructions\n- Answer all questions. Show all working.\n- Calculator: ${c.calc}.\n${isM&&crit?`- Criteria assessed: A ${crit[0]}; D ${crit[3]}. Raw marks are not criterion levels; judge levels 0–8 with your guide's descriptors.\n`:''}`}
+  else o+=`\n${tool==='homework'?`**Estimated time:** ${n*5} minutes. Resources: class notes only.\n`:''}\n## Questions\n`;
+  o+=qs.map((q,i)=>`\n**Question ${i+1}.** ${q.q}${tool==='summative'?` **[${q.m} marks]**`:''}\n\n_${q.lvl}_ — working space\n`).join('');
+  if(tool==='summative')o+=`\n## Blueprint\n| Question | Level | Marks |\n| --- | --- | --- |\n`+qs.map((q,i)=>`| ${i+1} | ${q.lvl} | ${q.m} |`).join('\n')+`\n| Total | | ${total} |\n`;
+  o+=`\n---\n\n## Teacher markscheme\n| Question | Answer | Marks |\n| --- | --- | --- |\n`+qs.map((q,i)=>`| ${i+1} | ${q.a.replace(/\|/g,'/')} | ${q.m} |`).join('\n')+`\n`;
+ }else if(tool==='markscheme'){
+  let rows=[];if(parent&&parent.tool==='summative'){const re=/\*\*Question (\d+)\.\*\* (.*?) \*\*\[(\d+) marks?\]\*\*/g;let m;while((m=re.exec(parent.text)))rows.push({n:+m[1],q:m[2],m:+m[3]})}
+  const qs=Array.from({length:rows.length||n},(_,i)=>genQ(i,c,at(i)));
+  o+=`\n${rows.length?`Built from the summative paper "${c.unit}": question numbers and marks match it exactly.`:'No paper supplied, so a short original practice set is marked here.'}\n\n## Markscheme\n| Question | Answer and method | Marks | Guidance |\n| --- | --- | --- | --- |\n`+qs.map((q,i)=>`| ${rows[i]?rows[i].n:i+1} | ${q.a.replace(/\|/g,'/')} | ${rows[i]?rows[i].m:q.m} | Accept equivalent forms; follow through one error. |`).join('\n')+`\n\n**Total: ${qs.reduce((s,q,i)=>s+(rows[i]?rows[i].m:q.m),0)} marks**\n`;
+ }else if(tool==='differentiate'){
+  for(let i=0;i<n;i++){const q=genQ(i+3,c,at(i));o+=`\n## Task ${i+1}: ${at(i)}\n**Shared goal.** ${q.q}\n\n| Version | Task | Scaffold |\n| --- | --- | --- |\n| Support | The same question with the first step done | Worked example and key vocabulary |\n| Core | ${q.q.replace(/\|/g,'/')} | Success criteria checklist |\n| Extension | Write a harder version and explain what makes it harder | Peer check |\n\n**Answer.** ${q.a}\n`}
+ }else if(tool==='slides'){
+  const per=split(c.dur,Array.from({length:n},(_,i)=>['s'+i,i===0||i===n-1?1:2]));
+  o+=Array.from({length:n},(_,i)=>{const t=i===0?'Learning goals':i===n-1?'Exit ticket':at(i-1),q=genQ(i,c,t);return`\n## Slide ${i+1}: ${t}\n- **On screen:** ${i===0?`Today: ${c.unit}. Goal: explain and apply ${tp[0]||c.unit}.`:i===n-1?q.q:`Key idea and one example on ${t.toLowerCase()}.`}\n- **Visual:** ${i%2?'Diagram building step by step':'Large worked example with the key step highlighted'}\n- **Speaker notes:** Ask one question before revealing; check understanding with mini-whiteboards.\n- **Time:** ${per[i][1]} min\n`}).join('');
+ }
+ return o+review;
+}
+/* ---------- markdown renderer (text nodes only) ---------- */
+function inline(p,t){t.split(/(\*\*[^*]+\*\*|_[^_]+_)/).forEach(s=>{if(/^\*\*.+\*\*$/.test(s))p.append(el('strong',s.slice(2,-2)));else if(/^_.+_$/.test(s))p.append(el('em',s.slice(1,-1)));else if(s)p.append(document.createTextNode(s))})}
+function render(text,node){node.replaceChildren();const L=text.split(/\r?\n/);let list=null;const cells=s=>s.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+ for(let i=0;i<L.length;i++){const l=L[i];if(!l.trim()){list=null;continue}
+  if(l.includes('|')&&/^\s*\|?\s*:?-{3,}/.test(L[i+1]||'')){list=null;const tb=el('table'),th=el('thead'),hr=el('tr');cells(l).forEach(x=>{const c=el('th');inline(c,x);hr.append(c)});th.append(hr);tb.append(th);const bd=el('tbody');i+=2;while(i<L.length&&L[i].includes('|')){const r=el('tr');cells(L[i]).forEach(x=>{const c=el('td');inline(c,x);r.append(c)});bd.append(r);i++}i--;tb.append(bd);const w=el('div',null,'tw');w.append(tb);node.append(w);continue}
+  if(/^---\s*$/.test(l)){list=null;node.append(el('hr'));continue}
+  const h=l.match(/^(#{1,3})\s+(.*)/),b=l.match(/^\s*([-*]|\d+\.)\s+(.*)/),q=l.match(/^>\s?(.*)/);
+  if(h){list=null;const x=el('h'+h[1].length);inline(x,h[2]);node.append(x)}
+  else if(q){list=null;const x=el('blockquote');inline(x,q[1]);node.append(x)}
+  else if(b){const ty=/\d/.test(b[1])?'OL':'UL';if(!list||list.tagName!==ty){list=el(ty.toLowerCase());node.append(list)}const li=el('li');inline(li,b[2]);list.append(li)}
+  else{list=null;const p=el('p');inline(p,l);node.append(p)}}
+ if(window.renderMathInElement){try{renderMathInElement(node,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}catch{}}}
+/* ---------- automatic checks ---------- */
+function checks(text,tool,c,parent){const out=[];
+ if(tool==='lesson'){text.split(/^## /m).slice(1).filter(s=>/^Lesson/.test(s)).forEach(s=>{const name=s.split('\n')[0].split(':')[0];const sum=[...s.matchAll(/^\|\s*(\d+)\s*min/gm)].reduce((a,m)=>a+ +m[1],0);out.push([sum===c.dur,`${name}: ${sum} of ${c.dur} min`])})}
+ if(tool==='slides'){const sum=[...text.matchAll(/Time:\*{0,2}\s*(\d+)\s*min/g)].reduce((a,m)=>a+ +m[1],0);out.push([sum===c.dur,`Slide times: ${sum} of ${c.dur} min`])}
+ if(tool==='summative'){const stu=text.split(/^## Teacher markscheme/m)[0];const sum=[...stu.matchAll(/\[(\d+) marks?\]/g)].reduce((a,m)=>a+ +m[1],0);out.push([sum===c.marks,`Marks: ${sum} of ${c.marks}`]);out.push([/^## Teacher markscheme/m.test(text),'Markscheme kept separate'])}
+ if(tool==='markscheme'&&parent&&parent.tool==='summative'){const pm=[...parent.text.split(/^## Teacher markscheme/m)[0].matchAll(/\[(\d+) marks?\]/g)].map(m=>+m[1]);const tot=(text.match(/Total:\s*(\d+)/)||[])[1];out.push([+tot===pm.reduce((a,b)=>a+b,0),`Total matches paper: ${tot||'?'} of ${pm.reduce((a,b)=>a+b,0)}`])}
+ if(tool==='annual'&&c.prog==='DP'){const h=Math.round(c.qty*(c.lpw||4)*c.dur/60),g=c.level==='HL'?240:150;out.push([h<=g*0.65,`${h} h planned this year; ${c.level} guidance is ${g} h across both years (about ${g/2} h a year)${h>g*0.65?', so check lessons per week':''}`])}
+ if(!out.length)out.push([true,'No automatic checks for this tool; review the content']);
+ return out}
+/* ---------- Gemini (teacher's own key, browser to Google) ---------- */
+const API='https://generativelanguage.googleapis.com/v1beta/';
+function friendly(status,msg){if(status===400&&/key/i.test(msg))return'Key not accepted. Create a new key in Google AI Studio and paste it again.';if(status===401||status===403)return'Key not accepted or not allowed for this model. Create a new key in AI Studio.';if(status===404)return'Model not available. Test the connection again and pick a model from the list.';if(status===429)return'Free limit reached for today on this key. It resets at 2 pm Dhaka time; or switch to gemini-3.1-flash-lite.';return'Gemini returned an error ('+status+'). Try again shortly.'}
+function previewBlock(){return'This preview blocks connections to Google. Open the downloaded Planfolio file in your browser (or the GitHub Pages site) to use your key.'}
+async function gemini(path,opt){if(sandboxed)throw new Error(previewBlock());let r;try{r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json','x-goog-api-key':getKey()}})}catch(e){if(e.name==='AbortError')throw e;throw new Error("Can't reach Google. Check your connection or try another network.")}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(friendly(r.status,(j.error&&j.error.message)||''));return j}
+function sysPrompt(c){return[`You are Planfolio, drafting classroom planning documents for an IB ${c.prog} teacher. Write in ${c.lang}.`,
+ 'Write original material only. Never reproduce IB past papers or other copyrighted text. Label assessments "Teacher-created classroom resource, not an official IB examination".',
+ 'Never invent syllabus codes, criterion descriptors or official requirements; where a detail must come from the authorised guide, write "Confirm in your guide".',
+ c.prog==='MYP'?'Use MYP terms: key and related concepts, global context, statement of inquiry, criteria A–D with levels 0–8. Raw marks are not criterion levels.':'Use DP terms: syllabus content, assessment objectives, command terms, SL/HL, TOK links. Never use MYP global contexts or criteria.',
+ 'Output Markdown only: ## and ### headings, pipe tables, bullet lists. Write maths in LaTeX between $ signs.',
+ 'Lesson timing tables start each row with "N min"; minutes per lesson add up exactly to the lesson length. Marks appear as "[N marks]" and add up to the requested total. Put answers under "## Teacher markscheme". Slides show "Time: N min".',
+ 'Do not include student names or personal data.'].join('\n')}
+async function aiGenerate(tool,c,parent,signal){const brief={tool:T(tool).name,programme:c.prog,subjectGroup:c.group,subject:c.subject,year:c.year,level:c.level,version:c.prog==='MYP'?c.framework:`${c.session} ${c.exam}`,unit:c.unit,topics:c.topics,minutesPerLesson:c.dur,quantity:c.qty,lessonsPerWeek:c.lpw,totalMarks:c.marks,calculator:c.calc,objectives:c.obj,readiness:c.ready,classContext:c.ctx,teacherNotes:c.notes};
+ const user=`Write ${TASK[tool]}\n\nBrief (JSON): ${JSON.stringify(brief)}${parent?`\n\nSource document to build on:\n${parent.text.slice(0,20000)}`:''}`;
+ const j=await gemini(`models/${encodeURIComponent(S.model)}:generateContent`,{method:'POST',signal,body:JSON.stringify({systemInstruction:{parts:[{text:sysPrompt(c)}]},contents:[{role:'user',parts:[{text:user}]}],generationConfig:{temperature:.6,maxOutputTokens:8192}})});
+ const text=((j.candidates||[])[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();if(!text)throw new Error('Gemini returned no draft. Try a smaller request.');return text}
+/* ---------- form <-> context ---------- */
+function opts(id,list,val){const s=$(id);s.replaceChildren(...list.map(x=>el('option',x)));if(list.includes(val))s.value=val}
+function fillGroups(){opts('#fGroup',Object.keys(CUR[S.prog]),S.ctx.group);fillSubjects()}
+function fillSubjects(){opts('#fSubject',CUR[S.prog][$('#fGroup').value],S.ctx.subject);fillLevels()}
+function fillLevels(){const g=$('#fGroup').value,s=$('#fSubject').value;$('#customWrap').classList.toggle('hidden',s!=='Other / custom');
+ opts('#fYear',S.prog==='MYP'?['MYP 1','MYP 2','MYP 3','MYP 4','MYP 5']:['DP 1','DP 2'],S.ctx.year);
+ opts('#fLevel',S.prog==='MYP'?(g==='Mathematics'?['Standard','Extended']:['Not applicable']):(g==='DP core'?['Not applicable']:/ab initio|Literature and performance/.test(s)?['SL']:['SL','HL']),S.ctx.level);
+ $('#mypVer').classList.toggle('hidden',S.prog!=='MYP');$('#dpVer').classList.toggle('hidden',S.prog!=='DP');verHint()}
+function verHint(){const s=$('#fSubject').value,y=+$('#fExam').value,v=TRANS[s];let h;
+ if(S.prog==='MYP')h=$('#fFramework').selectedIndex?'Enhanced framework: paste your school-confirmed guidance in Advanced options.':'Established MYP framework. Confirm year-specific objectives and strands in your guide.';
+ else if(/^Mathematics/.test(s))h=y>=2029?`New ${s.split(': ')[1]} course (first assessment May 2029): reduced content and new paper totals.`:'Current mathematics course (last assessment November 2028). The new course starts with May 2029 candidates.';
+ else h=v?(y>=v?`Updated syllabus: first assessment May ${v}.`:`Earlier syllabus for this session; the new one is first assessed in May ${v}.`):'Confirm the subject guide edition for this exam session.';
+ $('#verHint').textContent=h}
+function readCtx(){const s=$('#fSubject').value;return{prog:S.prog,group:$('#fGroup').value,subject:s==='Other / custom'?($('#fCustom').value.trim()||'Custom course'):s,year:$('#fYear').value,level:$('#fLevel').value,framework:$('#fFramework').value,session:$('#fSession').value,exam:+$('#fExam').value||2027,unit:$('#fUnit').value.trim(),topics:$('#fTopics').value.trim(),dur:Math.min(240,Math.max(15,+$('#fDur').value||60)),qty:Math.min(T(S.tool).max,Math.max(1,+$('#fQty').value||1)),lpw:+$('#fLpw').value||4,obj:$('#fObj').value.trim(),ready:$('#fReady').value,lang:$('#fLang').value.trim()||'English',marks:+$('#fMarks').value||30,calc:$('#fCalc').value,ctx:$('#fCtx').value.trim(),notes:$('#fNotes').value.trim()}}
+function writeCtx(){const c=S.ctx;fillGroups();if(c.subject&&![...$('#fSubject').options].some(o=>o.value===c.subject)&&CUR[S.prog][c.group]?.includes('Other / custom')){$('#fSubject').value='Other / custom';$('#fCustom').value=c.subject;fillLevels()}
+ for(const[k,id]of[['framework','#fFramework'],['session','#fSession'],['exam','#fExam'],['unit','#fUnit'],['topics','#fTopics'],['dur','#fDur'],['lpw','#fLpw'],['obj','#fObj'],['ready','#fReady'],['lang','#fLang'],['marks','#fMarks'],['calc','#fCalc'],['ctx','#fCtx'],['notes','#fNotes']])if(c[k]!=null)$(id).value=c[k];verHint()}
+function saveCtx(){S.ctx=readCtx();store.set('pf-ctx',S.ctx);renderDash()}
+function ensureCtx(){if(!S.ctx||S.ctx.prog!==S.prog){const sm=SAMPLE[S.prog];const keep=S.ctx||{};S.ctx={...keep,...sm,prog:S.prog,framework:'Established MYP framework',session:'May',exam:2027,lpw:4,marks:30,calc:'Not permitted',lang:keep.lang||'English',ready:'Mixed readiness'};store.set('pf-ctx',S.ctx)}}
+/* ---------- views ---------- */
+const VIEWS={dashboard:'Dashboard','saved-documents':'Saved documents',curriculum:'Curriculum resources','connect-ai':'AI connection',help:'Help and about'};
+function buildNav(){const n=$('#nav');const add=(hash,i,label,extra)=>{const b=el('button',null,'nav');b.dataset.go=hash;b.append(el('span',label));if(extra)b.append(extra);n.append(b)};
+ add('dashboard','⌘','Dashboard');let g='';for(const t of TOOLS){if(t.g!==g){g=t.g;n.append(el('div',g,'ngroup'))}add(t.hash,t.i,t.name)}
+ n.append(el('div','Workspace','ngroup'));const cnt=el('span','0','count');cnt.id='docCount';add('saved-documents','◷','Saved documents',cnt);add('curriculum','↗','Curriculum resources');add('connect-ai','⚿','AI connection');add('help','?','Help and about')}
+function route(){const h=(location.hash||'#dashboard').slice(1);const tool=TOOLS.find(t=>t.hash===h);
+ $$('.view').forEach(v=>v.classList.add('hidden'));
+ if(tool){S.view='tool';S.tool=tool.id;$('#v-tool').classList.remove('hidden');openTool()}else{S.view=VIEWS[h]?h:'dashboard';$('#v-'+(S.view==='saved-documents'?'saved':S.view)).classList.remove('hidden');if(S.view==='saved-documents')renderSaved();if(S.view==='dashboard')renderDash()}
+ $('#crumb').textContent=tool?tool.name:VIEWS[S.view];$$('.nav').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(tool?tool.hash:S.view)?'page':'false'));window.scrollTo(0,0)}
+function go(hash){if(location.hash==='#'+hash)route();else location.hash=hash}
+function openTool(){const t=T(S.tool);$('#toolTitle').textContent=t.name;$('#toolDesc').textContent=t.desc;$('#qtyLabel').textContent=t.qty;$('#fQty').max=t.max;$('#fQty').value=S.qty[t.id]||t.def;$('#lpwWrap').classList.toggle('hidden',t.id!=='annual');$('#progBadge').textContent=S.prog;writeCtx();showResult()}
+function setProg(p){S.prog=p;store.set('pf-prog',p);document.documentElement.dataset.prog=p;$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.prog===p)));ensureCtx();$('#progBadge').textContent=p;if(S.view==='tool')openTool();renderDash()}
+function renderDash(){if(!S.ctx)return;const c=S.ctx;$('#dashTitle').textContent=c.unit||'Planning';$('#dashSub').textContent=`${c.year} · ${c.subject}${c.prog==='DP'?' · '+c.level+' · '+c.session+' '+c.exam:''}`;$('#ctxCards').replaceChildren(...[['Programme',c.prog],['Subject',c.subject],['Year',c.year+(c.level&&c.level!=='Not applicable'?' · '+c.level:'')],['Unit',c.unit],[c.prog==='DP'?'Exam session':'Framework',c.prog==='DP'?`${c.session} ${c.exam}`:c.framework.replace(' framework','')]].map(([k,v])=>{const d=el('div');d.append(el('small',k),el('b',v||'—'));return d}));
+ const f=$('#flow');f.replaceChildren();['annual','unit','lesson','formative','summative','markscheme','worksheet','homework','slides'].forEach((id,i)=>{if(i)f.append(el('span','→'));const b=el('button',T(id).short);b.dataset.go=T(id).hash;f.append(b)});
+ $('#keyCallout').classList.toggle('hidden',!!getKey());
+ const r=$('#recent'),docs=getDocs().slice(0,5);r.replaceChildren();if(!docs.length)r.append(el('p','No saved documents yet. Generate a draft and press Save.','psub'));docs.forEach(d=>r.append(docRow(d,false)))}
+/* ---------- workspace ---------- */
+function showResult(){const r=S.results[S.tool];const has=!!r;['#doc','#meta','#checks','#next'].forEach(s=>$(s).classList.toggle('hidden',!has));$('#empty').classList.toggle('hidden',has);$('#editor').classList.add('hidden');$('#tPrev').setAttribute('aria-pressed','true');$('#tEdit').setAttribute('aria-pressed','false');
+ ['#aSave','#aCopy','#aDocx','#aPdf'].forEach(s=>$(s).disabled=!has);$('#aUndo').disabled=!S.undo.length;if(!has){$('#words').textContent='0 words';return}
+ $('#meta').textContent=`${r.mode==='ai'?'AI draft ('+r.model+')':'Demo template'} · ${r.ctx.prog} · ${r.ctx.subject} · ${r.ctx.year}${r.ctx.prog==='DP'?' · '+r.ctx.session+' '+r.ctx.exam:''} · ${r.date}${r.parentTitle?' · built from '+r.parentTitle:''} · teacher review required`;
+ render(r.text,$('#doc'));$('#editor').value=r.text;
+ $('#checks').replaceChildren(...checks(r.text,S.tool,r.ctx,r.parent).map(([ok,m])=>el('span',m,'ck '+(ok?'ok':'bad'))));
+ const nx=$('#next');nx.replaceChildren();const ns=T(S.tool).next;if(ns.length){nx.append(el('span','Create next:'));ns.forEach(id=>{const b=el('button',T(id).short);b.onclick=()=>{S.pending={tool:S.tool,text:r.text,title:`${T(S.tool).short}: ${r.ctx.unit}`};go(T(id).hash)};nx.append(b)})}else nx.classList.add('hidden');
+ $('#words').textContent=(r.text.trim().split(/\s+/).length)+' words'}
+async function generate(){if(S.busy)return;const c=readCtx();if(!c.unit||!c.topics){$('#fStatus').textContent='Add a unit title and topics first.';return}
+ S.qty[S.tool]=c.qty;store.set('pf-qty',S.qty);saveCtx();
+ const parent=S.pending&&S.pending.tool!==S.tool?S.pending:(S.results[S.tool]?.parent||null);S.pending=null;
+ const prev=S.results[S.tool];if(prev){S.undo.push({tool:S.tool,res:prev});if(S.undo.length>20)S.undo.shift()}
+ S.busy=true;$('#genBtn').disabled=true;const key=getKey();
+ try{let text,mode='demo';if(key&&!sandboxed){$('#fStatus').textContent='Writing your draft with Gemini…';$('#stopBtn').classList.remove('hidden');S.abort=new AbortController();text=await aiGenerate(S.tool,c,parent,S.abort.signal);mode='ai'}
+  else{text=demo(S.tool,c,parent)}
+  S.results[S.tool]={text,mode,ctx:c,model:S.model,date:today(),parent,parentTitle:parent?.title};showResult();
+  $('#fStatus').textContent=mode==='ai'?'Draft ready. Check it and edit before use.':key&&sandboxed?'Demo template shown: '+previewBlock():'Demo template ready. Connect your key for real AI drafts.'}
+ catch(e){$('#fStatus').textContent=e.name==='AbortError'?'Stopped. Your previous draft is unchanged.':e.message;if(prev)S.undo.pop()}
+ finally{S.busy=false;$('#genBtn').disabled=false;$('#stopBtn').classList.add('hidden');S.abort=null;$('#aUndo').disabled=!S.undo.length}}
+/* ---------- saved documents ---------- */
+function getDocs(){return store.get('pf-docs',[])}
+function putDocs(a){if(!store.set('pf-docs',a)){toast('This browser blocked saving. Use Copy or Word instead.');return false}$('#docCount').textContent=a.length;return true}
+function docRow(d,full){const r=el('div',null,full?'drow':'row'),t=el('div');t.append(el('b',d.title),el('div',`${d.prog} · ${d.subject} · ${T(d.tool).short} · ${d.date}`,'psub'));const a=el('div',null,'acts');
+ const o=el('button','Open');o.onclick=()=>{S.prog!==d.prog&&setProg(d.prog);S.ctx={...S.ctx,...d.ctx};store.set('pf-ctx',S.ctx);S.results[d.tool]={text:d.text,mode:d.mode,ctx:d.ctx,model:d.model,date:d.date};go(T(d.tool).hash)};a.append(o);
+ if(full){const du=el('button','Duplicate');du.onclick=()=>{const x=getDocs();x.unshift({...d,id:Date.now()+'',title:d.title+' (copy)'});putDocs(x);renderSaved()};const de=el('button','Delete');de.onclick=()=>{putDocs(getDocs().filter(x=>x.id!==d.id));renderSaved();toast('Deleted.')};a.append(du,de)}
+ r.append(t,a);return r}
+function renderSaved(){const q=$('#qSearch').value.toLowerCase(),p=$('#qProg').value,ty=$('#qType').value;const L=$('#savedList');L.replaceChildren();const ds=getDocs().filter(d=>(!p||d.prog===p)&&(!ty||d.tool===ty)&&(!q||(d.title+' '+d.subject).toLowerCase().includes(q)));
+ if(!ds.length)L.append(el('p',getDocs().length?'No documents match these filters.':'Nothing saved yet. Generate a draft in any tool and press Save.','psub'));ds.forEach(d=>L.append(docRow(d,true)))}
+function download(blob,name){if(sandboxed){toast('This preview blocks downloads. Use Copy here, or open the Planfolio file in your browser.');return}const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+/* ---------- DOCX (real Office Open XML, no dependencies) ---------- */
+const te=new TextEncoder(),X=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const CRC=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});const crc=a=>{let c=0xffffffff;for(const x of a)c=CRC[(c^x)&255]^(c>>>8);return(c^0xffffffff)>>>0};
+function zip(files){const parts=[],cen=[];let off=0,cl=0;for(const[name,val]of Object.entries(files)){const n=te.encode(name),d=te.encode(val),c=crc(d);const h=new Uint8Array(30+n.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint32(14,c,true);v.setUint32(18,d.length,true);v.setUint32(22,d.length,true);v.setUint16(26,n.length,true);h.set(n,30);parts.push(h,d);const z=new Uint8Array(46+n.length),w=new DataView(z.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint32(16,c,true);w.setUint32(20,d.length,true);w.setUint32(24,d.length,true);w.setUint16(28,n.length,true);w.setUint32(42,off,true);z.set(n,46);cen.push(z);off+=h.length+d.length;cl+=z.length}
+ const e=new Uint8Array(22),v=new DataView(e.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,cen.length,true);v.setUint16(10,cen.length,true);v.setUint32(12,cl,true);v.setUint32(16,off,true);return new Blob([...parts,...cen,e],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function makeDocx(text,meta,col){const run=(t,b)=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>${b}</w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+ const para=(t,lv)=>{const sz=lv===1?36:lv===2?28:lv===3?24:22,hd=lv?`<w:b/><w:color w:val="${col}"/>`:'';const runs=String(t).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(s=>/^\*\*.+\*\*$/.test(s)?run(s.slice(2,-2),`<w:b/><w:sz w:val="${sz}"/>`):run(s.replace(/_/g,''),`${hd}<w:sz w:val="${sz}"/>`)).join('');return`<w:p><w:pPr><w:spacing w:before="${lv?160:0}" w:after="${lv?100:80}"/>${lv?'<w:keepNext/>':''}</w:pPr>${runs}</w:p>`};
+ const cells=s=>s.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());let L=text.split(/\r?\n/),o='';
+ for(let i=0;i<L.length;i++){const l=L[i];if(l.includes('|')&&/^\s*\|?\s*:?-{3,}/.test(L[i+1]||'')){const rows=[cells(l)];i+=2;while(i<L.length&&L[i].includes('|'))rows.push(cells(L[i++]));i--;const w=Math.max(...rows.map(r=>r.length));
+   o+='<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:color="C9D2D8"/>`).join('')+'</w:tblBorders></w:tblPr><w:tblGrid>'+Array.from({length:w},()=>`<w:gridCol w:w="${Math.floor(9600/w)}"/>`).join('')+'</w:tblGrid>'+rows.map((r,j)=>'<w:tr>'+(j?'':'<w:trPr><w:tblHeader/></w:trPr>')+Array.from({length:w},(_,k)=>`<w:tc><w:tcPr>${j?'':'<w:shd w:val="clear" w:fill="EEF2F5"/>'}</w:tcPr>${para(r[k]||'',0)}</w:tc>`).join('')+'</w:tr>').join('')+'</w:tbl>';continue}
+  if(/^---\s*$/.test(l)){o+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';continue}const m=l.match(/^(#{1,3})\s+(.*)/);if(m)o+=para(m[2],m[1].length);else if(l.trim())o+=para(l.replace(/^\s*[-*]\s+/,'• ').replace(/^>\s?/,''),0)}
+ const pre='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+ return zip({'[Content_Types].xml':pre+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>',
+  '_rels/.rels':pre+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+  'word/_rels/document.xml.rels':pre+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>',
+  'word/footer1.xml':pre+`<w:ftr xmlns:w="${ns}"><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:t xml:space="preserve">Planfolio · independent, not affiliated with the IB · page </w:t></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText>PAGE</w:instrText></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`,
+  'word/document.xml':pre+`<w:document xmlns:w="${ns}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${para(meta,0)}${o}<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="600" w:footer="600"/></w:sectPr></w:body></w:document>`})}
+/* ---------- events ---------- */
+buildNav();
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}const p=e.target.closest('[data-pickprog]');if(p){setProg(p.dataset.pickprog);go('lesson-plan')}const cp=e.target.closest('[data-copy]');if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>toast('Copied '+cp.dataset.copy),()=>toast('Select the number to copy it.'))}});
+$$('.seg button').forEach(b=>b.onclick=()=>setProg(b.dataset.prog));
+$('#fGroup').onchange=()=>{S.ctx.group=$('#fGroup').value;S.ctx.subject='';fillSubjects()};$('#fSubject').onchange=()=>{fillLevels()};$('#fExam').oninput=verHint;$('#fFramework').onchange=verHint;
+$('#brief').onsubmit=e=>{e.preventDefault();generate()};$('#brief').onchange=()=>saveCtx();
+$('#stopBtn').onclick=()=>S.abort?.abort();
+$('#tPrev').onclick=()=>{const r=S.results[S.tool];if(!r)return;r.text=$('#editor').value;$('#editor').classList.add('hidden');$('#doc').classList.remove('hidden');$('#tPrev').setAttribute('aria-pressed','true');$('#tEdit').setAttribute('aria-pressed','false');showResult()};
+$('#tEdit').onclick=()=>{const r=S.results[S.tool];if(!r)return;S.undo.push({tool:S.tool,res:{...r}});$('#aUndo').disabled=false;$('#doc').classList.add('hidden');$('#editor').classList.remove('hidden');$('#tEdit').setAttribute('aria-pressed','true');$('#tPrev').setAttribute('aria-pressed','false');$('#editor').focus()};
+$('#editor').oninput=()=>{const r=S.results[S.tool];if(r){r.text=$('#editor').value;$('#words').textContent=r.text.trim().split(/\s+/).length+' words'}};
+$('#aUndo').onclick=()=>{const u=S.undo.pop();if(!u)return;S.results[u.tool]=u.res;if(u.tool!==S.tool)go(T(u.tool).hash);else showResult();toast('Restored the previous version.')};
+$('#aSave').onclick=()=>{const r=S.results[S.tool];if(!r)return;const a=getDocs();a.unshift({id:Date.now()+'',title:`${T(S.tool).short}: ${r.ctx.unit}`,tool:S.tool,prog:r.ctx.prog,subject:r.ctx.subject,date:today(),text:r.text,mode:r.mode,model:r.model,ctx:r.ctx});if(putDocs(a.slice(0,100)))toast('Saved in this browser.')};
+$('#aCopy').onclick=async()=>{const r=S.results[S.tool];try{await navigator.clipboard.writeText(r.text);toast('Copied the document text.')}catch{$('#tEdit').click();$('#editor').select();toast('Press Ctrl+C (or Cmd+C) to copy the selected text.')}};
+const fname=()=>((S.results[S.tool]?.ctx.unit||'Planfolio')+' '+T(S.tool).short).replace(/[^a-z0-9 -]/gi,'').trim().replace(/ +/g,'-').slice(0,70)||'Planfolio';
+$('#aDocx').onclick=()=>{const r=S.results[S.tool];download(makeDocx(r.text,$('#meta').textContent,r.ctx.prog==='MYP'?'B8470B':'1F3A68'),fname()+'.docx')};
+$('#aPdf').onclick=()=>{if(sandboxed){toast('This preview blocks printing. Open the Planfolio file in your browser, then choose PDF.');return}const a=$('#printArea');a.className='doc';render(S.results[S.tool].text,a);a.prepend(el('p',$('#meta').textContent,'pm'));window.print()};
+$('#qSearch').oninput=renderSaved;$('#qProg').onchange=renderSaved;$('#qType').onchange=renderSaved;
+$('#qType').append(...TOOLS.map(t=>{const o=el('option',t.short);o.value=t.id;return o}));
+$('#clearAll').onclick=()=>{if($('#clearAll').dataset.sure){putDocs([]);renderSaved();toast('All saved documents cleared.');delete $('#clearAll').dataset.sure;$('#clearAll').textContent='Clear all'}else{$('#clearAll').dataset.sure='1';$('#clearAll').textContent='Press again to clear all'}};
+$('#expProj').onclick=async()=>{const json=JSON.stringify({app:'Planfolio',version:1,exported:new Date().toISOString(),docs:getDocs(),ctx:S.ctx},null,1);if(sandboxed){try{await navigator.clipboard.writeText(json);toast('Backup copied as text. Paste it into a file to keep it.')}catch{toast('This preview blocks downloads; open the Planfolio file to export.')}return}download(new Blob([json],{type:'application/json'}),'planfolio-backup.json')};
+$('#impProj').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){toast('That file is too large.');return}try{const j=JSON.parse(await f.text());if(j.app!=='Planfolio'||!Array.isArray(j.docs))throw 0;const ok=j.docs.filter(d=>d&&typeof d.text==='string'&&T(d.tool)).map(d=>({id:String(d.id||Date.now()),title:String(d.title||'Imported'),tool:d.tool,prog:d.prog==='DP'?'DP':'MYP',subject:String(d.subject||''),date:String(d.date||''),text:d.text,mode:d.mode==='ai'?'ai':'demo',model:String(d.model||''),ctx:d.ctx||{}}));putDocs([...ok,...getDocs()].slice(0,200));renderSaved();toast(`Imported ${ok.length} documents.`)}catch{toast('Not a Planfolio backup file.')}e.target.value=''};
+/* settings */
+function keyUI(){const k=getKey();$('#aiChip').classList.toggle('on',!!k);$('#aiChip span').textContent=k?'Gemini · '+S.model:'Demo mode';$('#keyCallout')?.classList.toggle('hidden',!!k);
+ if(k&&!$('#keyIn').value)$('#keyIn').placeholder='Key saved: ••••'+k.slice(-4);$('#modelSel').value=[...$('#modelSel').options].some(o=>o.value===S.model)?S.model:$('#modelSel').value}
+$('#aiChip').onclick=()=>go('connect-ai');
+$('#keyShow').onclick=()=>{const i=$('#keyIn');i.type=i.type==='password'?'text':'password';$('#keyShow').textContent=i.type==='password'?'Show':'Hide'};
+$('#modelSel').onchange=()=>{S.model=$('#modelSel').value;store.set('pf-model',S.model);keyUI()};
+$('#keySave').onclick=async()=>{const v=$('#keyIn').value.trim()||getKey();const st=$('#keyStatus');if(!v){st.className='status bad';st.textContent='Paste your key first.';return}
+ const local=$$('input[name=keep]').find(r=>r.checked).value==='local';store.del('pf-key');memKey=v;store.set('pf-key',v,!local);$('#keyIn').value='';keyUI();
+ if(sandboxed){st.className='status bad';st.textContent='Key saved in this browser. '+previewBlock();return}
+ st.className='status';st.textContent='Testing the connection…';
+ try{const j=await gemini('models?pageSize=200',{method:'GET'});const ms=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')&&/gemini/.test(m.name)).map(m=>m.name.replace('models/',''));
+  if(ms.length){$('#modelSel').replaceChildren(...ms.map(m=>{const o=el('option',m);o.value=m;return o}));if(!ms.includes(S.model))S.model=ms.find(m=>/flash/.test(m))||ms[0];$('#modelSel').value=S.model;store.set('pf-model',S.model)}
+  st.className='status ok';st.textContent=`Connected. ${ms.length} Gemini models available; using ${S.model}.`;keyUI()}
+ catch(e){st.className='status bad';st.textContent=e.message}};
+$('#keyRemove').onclick=()=>{memKey='';store.del('pf-key');$('#keyIn').value='';$('#keyIn').placeholder='Paste your key';$('#keyStatus').className='status';$('#keyStatus').textContent='Key removed. Planfolio is in demo mode.';keyUI()};
+/* donation */
+$('#coffeeBtn').onclick=()=>$('#donate').showModal();$('#donClose').onclick=()=>$('#donate').close();
+$('#dBD').onclick=()=>{$('#donBD').classList.remove('hidden');$('#donAb').classList.add('hidden');$('#dBD').setAttribute('aria-pressed','true');$('#dAb').setAttribute('aria-pressed','false')};
+$('#dAb').onclick=()=>{$('#donAb').classList.remove('hidden');$('#donBD').classList.add('hidden');$('#dAb').setAttribute('aria-pressed','true');$('#dBD').setAttribute('aria-pressed','false')};
+/* theme */
+$('#themeBtn').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';store.set('pf-theme',r.dataset.theme)};
+{const t=store.get('pf-theme',null);if(t)document.documentElement.dataset.theme=t}
+/* curriculum tables */
+render('| DP course or core | First assessment of new syllabus |\n| --- | --- |\n'+Object.entries(TRANS).map(([k,v])=>`| ${k} | May ${v} |`).join('\n'),$('#transTable'));
+render('| Subject group | A | B | C | D |\n| --- | --- | --- | --- | --- |\n'+Object.entries(CRIT).map(([k,v])=>`| ${k} | ${v.join(' | ')} |`).join('\n'),$('#critTable'));
+$('#links').replaceChildren(...LINKS.map(([t,u])=>{const d=el('div',null,'row'),a=el('a',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';d.append(a);return d}));
+/* boot */
+setProg(S.prog);$('#docCount').textContent=getDocs().length;keyUI();
+window.addEventListener('hashchange',route);
+if(!S.results.lesson){const c={...S.ctx,qty:S.qty.lesson||5,dur:S.ctx.dur||60,marks:S.ctx.marks||30,lang:S.ctx.lang||'English',calc:S.ctx.calc||'Not permitted'};S.results.lesson={text:demo('lesson',c,null),mode:'demo',ctx:c,date:today()}}
+route();
+window.addEventListener('load',()=>{if(S.view==='tool')showResult()});
+}
+</script>
+<!-- Redesign pass after unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
+</body>
+</html>

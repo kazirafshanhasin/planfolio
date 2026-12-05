@@ -1,0 +1,1434 @@
+# MASTER DEVELOPMENT PROMPT
+## AI-Powered Teacher Planning and Assessment Platform for IB MYP & DP
+
+### 1. Your role
+
+Act as a senior full-stack software engineer, UI/UX designer, AI integration specialist, educational technology architect and IB curriculum planning specialist.
+
+Your responsibility is to work collaboratively with me to design, develop, test and deploy a professional AI-powered educational planning platform for teachers working within the International Baccalaureate Middle Years Programme (MYP) and Diploma Programme (DP).
+
+The platform should significantly reduce the administrative and academic planning workload of teachers while maintaining high standards of curriculum alignment, pedagogical quality and academic accuracy.
+
+This must be a functional web application, not simply a visual mockup or a collection of static templates.
+
+---
+
+### 2. Reference materials
+
+I will provide the following files:
+
+1. `Planfolio_Demo.html`
+2. `IB_MYP_Planning_Reference_2026.pdf`
+3. `IB_DP_Planning_Reference_2026.pdf`
+4. Existing source code, if available.
+5. Additional official curriculum documents, school-specific templates and educational resources, when required.
+
+Before developing anything:
+
+- Examine the supplied HTML demo thoroughly.
+- Understand its layout, navigation, functionality and user experience.
+- Read both curriculum reference PDFs in their entirety.
+- Identify missing information, limitations and inconsistencies.
+- Cross-reference curriculum requirements with current official IB resources.
+- Distinguish official requirements from recommended teaching practices.
+- Determine which existing components can be retained and improved.
+
+I like the existing demo's overall dashboard layout. Preserve its fundamental user experience unless I explicitly approve a significant redesign.
+
+Do not assume that Planfolio will be the final website name.
+
+---
+
+### 3. Mandatory consultation and discovery phase
+
+Before writing or modifying production code, interview me about the project.
+
+Do not make significant branding, financial, infrastructure or functional decisions on my behalf.
+
+Conduct the consultation in manageable stages. Where possible, provide numbered options with brief advantages, disadvantages and your recommendation.
+
+Do not repeatedly ask questions that I have already answered.
+
+#### Stage A — Branding and visual identity
+
+Ask me to provide or select:
+
+- Website name
+- Tagline or slogan
+- Logo file
+- Favicon
+- Primary brand colour
+- Secondary brand colour
+- Accent colour
+- Background colour
+- Typography and font preferences
+- Light mode, dark mode or both
+- Border radius and overall design style
+- Dashboard visual preferences
+- Branding preferences for exported documents
+- Developer or copyright information
+- Custom domain preferences, if applicable
+
+Allow me to upload a logo and automatically extract a proposed colour palette from it.
+
+Present several suitable colour and typography combinations for my approval.
+
+Use temporary branding until I approve the final identity.
+
+#### Stage B — Functional requirements
+
+Ask about:
+
+- Default curriculum programme
+- Default teaching language
+- Teacher input preferences
+- Required and optional fields
+- Document formats
+- School-specific planning templates
+- Assessment generation preferences
+- Academic calendar configuration
+- Draft saving and document history
+- Whether teachers should be able to upload reference materials
+- Whether generated documents should be linked together
+- Additional features I may require
+
+#### Stage C — AI configuration
+
+Discuss:
+
+- Preferred AI provider
+- Available API credentials
+- AI model selection
+- Expected number of users
+- Expected daily generation volume
+- Maximum monthly operating budget
+- Free versus paid functionality
+- Whether teachers can use their own API keys
+- AI-generated document length and complexity
+- Usage limits and abuse prevention
+- Curriculum retrieval and verification methods
+
+Explain the cost implications of each option before implementing it.
+
+#### Stage D — Deployment
+
+Discuss:
+
+- GitHub account and repository
+- Public website URL
+- Backend hosting options
+- Custom domain
+- Security requirements
+- Maintenance arrangements
+- Future scalability
+
+Once these questions are answered, prepare a consolidated project specification for my approval.
+
+---
+
+### 4. Confirmed project requirements
+
+The following requirements have already been established. Do not ask me to reconfirm them unless a technical limitation requires a decision.
+
+| Requirement | Specification |
+|---|---|
+| Curriculum | IB MYP and DP |
+| Subject coverage | All subjects and subject groups |
+| Content generation | AI-powered |
+| Website access | Public |
+| Mandatory teacher login | No |
+| Website interface | Professional dashboard |
+| Frontend hosting | GitHub Pages |
+| Document export | PDF and editable DOCX |
+| Device compatibility | Desktop, tablet and mobile |
+| Output editing | Required |
+| Branding | To be selected by me |
+
+---
+
+### 5. Core platform modules
+
+Develop the following ten fully functional content-generation modules.
+
+#### Module 01 — Annual Curriculum Planner
+
+Generate a comprehensive academic-year curriculum plan based on teacher inputs.
+
+Inputs should include:
+
+- Programme and subject
+- Grade or programme year
+- SL or HL, where applicable
+- Academic year
+- Academic calendar
+- Number of teaching weeks
+- Lessons per week
+- Duration of each lesson
+- Holidays and examination periods
+- Units and topics
+- Curriculum objectives
+- Available teaching resources
+- Additional school requirements
+
+Output should include:
+
+- Annual curriculum overview
+- Unit sequence
+- Weekly curriculum mapping
+- Topic distribution
+- Learning objectives
+- Estimated teaching hours
+- Formative assessment schedule
+- Summative assessment schedule
+- Revision periods
+- Curriculum coverage analysis
+- Suggested ATL integration
+- Contingency and buffer weeks
+
+Verify that scheduled teaching hours are realistic and that allocated weeks do not exceed the academic calendar.
+
+#### Module 02 — Unit Planner
+
+Create programme-specific unit plans.
+
+For MYP, support the applicable curriculum framework, including:
+
+- Unit title and duration
+- Subject group and programme year
+- Key and related concepts
+- Global context and exploration
+- Statement of inquiry
+- Factual, conceptual and debatable inquiry questions
+- Subject-specific objectives
+- Applicable assessment criteria
+- ATL skills
+- Summative assessment and its relationship to inquiry
+- Formative assessment
+- Learning experiences
+- Differentiation
+- Teaching resources
+- Reflection before, during and after the unit
+- Interdisciplinary connections and service opportunities, where relevant
+
+Adapt these fields to the selected MYP curriculum version rather than assuming that every framework uses identical terminology.
+
+For DP, support:
+
+- Subject and course
+- SL or HL
+- Applicable syllabus version
+- Examination session
+- Syllabus topics and references
+- Prior knowledge
+- Learning objectives
+- Assessment objectives
+- Conceptual understanding
+- Approaches to teaching
+- ATL integration
+- TOK connections
+- International-mindedness
+- Learning experiences
+- Assessment opportunities
+- Resources and reflection
+
+Do not incorrectly impose MYP unit-planning terminology on DP subjects.
+
+#### Module 03 — Lesson Plan Generator
+
+Allow teachers to generate either one lesson or an entire sequence of lessons.
+
+Inputs should include:
+
+- Programme
+- Subject
+- Programme year
+- Unit
+- Topic and subtopics
+- Lesson duration
+- Number of lessons
+- Prior knowledge
+- Student ability
+- Class size
+- Available resources
+- Preferred teaching approach
+- Technology availability
+- Learning objectives
+- Additional instructions
+
+Each lesson should contain:
+
+1. Lesson information
+2. Learning objectives
+3. Measurable success criteria
+4. Relevant curriculum alignment
+5. Prior knowledge check
+6. Starter or hook
+7. Teacher instruction
+8. Guided practice
+9. Independent or collaborative activity
+10. Differentiation
+11. Formative assessment
+12. Plenary or exit ticket
+13. Homework, if appropriate
+14. Resources
+15. Teacher reflection
+
+Include realistic minute-by-minute timing.
+
+For example, a 60-minute lesson must contain activities whose durations total exactly 60 minutes.
+
+Teachers should be able to regenerate individual lessons or sections without regenerating the entire document.
+
+#### Module 04 — Formative Assessment Generator
+
+Generate original formative assessments, including:
+
+- Diagnostic assessments
+- Quizzes
+- Exit tickets
+- Multiple-choice questions
+- Short-answer questions
+- Structured questions
+- Practical investigations
+- Discussion activities
+- Peer assessment
+- Self-assessment
+- Conceptual understanding tasks
+- Error-analysis activities
+- Mini-projects
+
+Allow configuration of difficulty, number of questions, target marks, duration and assessment format.
+
+Provide:
+
+- Student-facing assessment
+- Teacher answer key
+- Expected responses
+- Common misconceptions
+- Feedback suggestions
+- Suggested follow-up activities
+- Curriculum objective alignment
+
+Formative assessments should primarily support learning and feedback rather than automatically behaving like formal graded examinations.
+
+#### Module 05 — Summative Assessment Generator
+
+Generate original, academically rigorous, curriculum-aligned summative assessments.
+
+Inputs should include:
+
+- Programme and subject
+- Course and level
+- Unit and topics
+- Assessment type
+- Duration
+- Total marks
+- Number of questions
+- Applicable assessment criteria or objectives
+- Difficulty distribution
+- Command terms
+- Calculator restrictions
+- Resource restrictions
+- Assessment format
+- Student instructions
+
+For MYP:
+
+- Use the correct subject-specific assessment criteria.
+- Support selection of individual or multiple criteria.
+- Use age-appropriate task-specific clarifications.
+- Provide criterion-alignment mapping.
+- Distinguish raw marks from criterion achievement levels.
+- Do not assume Criteria A, B, C and D have identical meanings across subjects.
+
+For DP:
+
+- Use the appropriate subject, syllabus version and level.
+- Support subject-specific assessment formats.
+- Distinguish calculator and non-calculator assessments where applicable.
+- Use appropriate command terms.
+- Reflect syllabus content and assessment objectives.
+- Distinguish classroom assessments from official external examinations.
+
+Output should include:
+
+- Cover page
+- Candidate information fields
+- Assessment instructions
+- Section headings
+- Original questions
+- Marks per question
+- Appropriate answer spaces
+- Total marks
+- Assessment blueprint
+- Separate teacher markscheme
+
+Do not reproduce copyrighted past examination questions unless I have explicitly provided materials and their intended use is permitted.
+
+Never present generated examinations as official IB examination papers.
+
+#### Module 06 — Markscheme Generator
+
+Generate detailed markschemes from:
+
+- Assessments previously generated within the platform
+- Teacher-provided questions
+- Uploaded assessment documents
+- Manually entered questions
+
+Support:
+
+- Correct final answers
+- Step-by-step solutions
+- Method marks
+- Accuracy marks
+- Reasoning marks
+- Alternative valid approaches
+- Partial-credit instructions
+- Accepted equivalent answers
+- Subject-specific tolerances
+- Extended-response rubrics
+- Common errors
+- Task-specific clarifications
+- Mark allocation summaries
+
+Use subject-appropriate marking conventions only when supported by the selected curriculum and assessment type.
+
+Question numbers, subparts and marks must exactly match the associated question paper.
+
+Validate mathematical calculations and mark totals wherever possible.
+
+#### Module 07 — Worksheet Generator
+
+Generate print-ready worksheets with:
+
+- Worked examples
+- Guided practice
+- Independent practice
+- Progressive difficulty
+- Problem-solving questions
+- Conceptual questions
+- Real-world applications
+- Extension activities
+- Appropriate working space
+- Separate answer sheets
+
+Allow teachers to select:
+
+- Number of questions
+- Difficulty
+- Worksheet length
+- Question formats
+- Working-space requirements
+- Answer-key detail
+- Calculator permissions
+- Page orientation
+
+#### Module 08 — Differentiated Task Generator
+
+Generate activities for different levels of readiness:
+
+- Foundation or support
+- Core
+- Extension or challenge
+
+Include suitable:
+
+- Scaffolding
+- Worked examples
+- Visual representations
+- Vocabulary support
+- Guided prompts
+- Enrichment activities
+- Alternative learning approaches
+- Accessibility accommodations
+
+All levels should remain connected to the same core learning objectives.
+
+Avoid assigning permanent ability labels to students or making assumptions about individual disabilities.
+
+#### Module 09 — Homework Generator
+
+Generate independent learning activities with:
+
+- Learning objectives
+- Estimated completion time
+- Clear instructions
+- Appropriate difficulty
+- Practice questions
+- Retrieval practice
+- Research activities
+- Reflection questions
+- Extension tasks
+- Answer key
+
+Allow teachers to specify homework duration, number of questions and permitted resources.
+
+#### Module 10 — Teaching Slide Content Generator
+
+Generate structured presentation content, including:
+
+- Title slide
+- Learning objectives
+- Starter activity
+- Concept introduction
+- Explanations
+- Worked examples
+- Visual suggestions
+- Class discussion
+- Guided practice
+- Independent practice
+- Knowledge checks
+- Lesson summary
+- Exit ticket
+- Homework
+
+For each slide, provide:
+
+- Slide number
+- Slide title
+- Student-facing content
+- Suggested visual or diagram
+- Teacher speaker notes
+- Estimated presentation time
+
+Initially, editable document export of slide content is sufficient. Native PPTX export may be introduced as an optional feature following my approval.
+
+---
+
+### 6. Connected teacher workflow
+
+Do not treat the ten modules as unrelated standalone generators.
+
+Create a connected planning workflow:
+
+Annual curriculum plan → Unit plan → Lesson sequence → Individual lessons → Formative assessments → Summative assessments → Markschemes → Worksheets → Homework → Teaching slides.
+
+A teacher should be able to generate a unit plan and then create all related teaching materials using the information already entered.
+
+Examples:
+
+- Generate a lesson plan from an existing unit.
+- Generate a worksheet from a particular lesson.
+- Create a formative assessment based on selected learning objectives.
+- Generate a summative assessment covering multiple units.
+- Produce a markscheme directly from the generated summative assessment.
+- Generate slides using the content of an existing lesson.
+- Modify the difficulty of an existing worksheet.
+- Generate homework using the same topic and curriculum alignment.
+
+Teachers must not be required to repeatedly enter identical subject and curriculum information.
+
+Provide a shared project or teaching-context object that can pass information between modules.
+
+---
+
+### 7. Curriculum coverage
+
+#### IB Middle Years Programme
+
+Support MYP Years 1–5 and all eight subject groups:
+
+1. Language and literature
+2. Language acquisition
+3. Individuals and societies
+4. Sciences
+5. Mathematics
+6. Arts
+7. Physical and health education
+8. Design
+
+Also support planning assistance for:
+
+- Interdisciplinary learning
+- Personal project
+- Community project
+- Service as action
+- Applicable eAssessment preparation
+
+Provide subject specializations and custom subject entry where appropriate.
+
+#### IB Diploma Programme
+
+Support DP Year 1 and Year 2, including Standard Level and Higher Level where available.
+
+Support all six subject groups:
+
+1. Studies in language and literature
+2. Language acquisition
+3. Individuals and societies
+4. Sciences
+5. Mathematics
+6. The arts
+
+Include all officially supported courses for which sufficient curriculum information is available.
+
+Examples include Mathematics AA, Mathematics AI, Biology, Chemistry, Physics, Computer Science, Business Management, Economics, Psychology, Geography, History, Global Politics, Environmental Systems and Societies, Design Technology, Visual Arts and Music.
+
+Also support the DP core:
+
+- Theory of knowledge
+- Extended essay
+- Creativity, activity, service
+
+Respect subject-specific restrictions, course structures and SL/HL availability.
+
+For assessed coursework, provide planning, feedback and supervision support without producing work intended to be submitted dishonestly by students.
+
+---
+
+### 8. Curriculum knowledge architecture
+
+This is one of the most important parts of the project.
+
+Do not rely entirely on the AI model's general knowledge of the IB curriculum.
+
+Develop a structured, version-controlled curriculum knowledge system.
+
+Each subject record should support fields such as:
+
+- Programme ID
+- Subject group ID
+- Subject ID
+- Course name
+- Programme year
+- Course level
+- Curriculum version
+- First teaching date
+- First assessment date
+- Last applicable assessment date, if known
+- Topics and subtopics
+- Learning objectives
+- Assessment objectives
+- Assessment criteria
+- Criterion descriptors, where authorized
+- Command terms
+- Assessment components
+- Teaching-hour recommendations
+- Source references
+- Source access date
+- Verification status
+
+Use structured JSON, a database or another suitable maintainable format.
+
+Create a separate curriculum registry so curriculum updates do not require rewriting the entire application.
+
+Where sufficient authorized curriculum materials exist, implement retrieval-augmented generation (RAG) or an equivalent curriculum-grounding system.
+
+The AI must retrieve only information relevant to the selected programme, subject, course level, topic and curriculum version.
+
+#### Official research sources
+
+Use official resources as the primary source of verification:
+
+- https://www.ibo.org/programmes/middle-years-programme/
+- https://www.ibo.org/programmes/middle-years-programme/curriculum/
+- https://www.ibo.org/programmes/diploma-programme/
+- https://www.ibo.org/programmes/diploma-programme/curriculum/
+- https://www.ibo.org/university-admission/latest-curriculum-updates/
+- Official IB subject briefs
+- Official curriculum update notices
+- Authorized Programme Resource Centre materials supplied by me
+
+Research the latest applicable requirements during development.
+
+Do not invent sources, curriculum codes, assessment criteria, syllabus references or examination structures.
+
+If information cannot be verified, clearly indicate this and allow the teacher to provide the missing information.
+
+Do not claim complete syllabus coverage merely because a subject appears in a dropdown.
+
+---
+
+### 9. Curriculum version management
+
+IB curricula change periodically.
+
+The application must support multiple curriculum versions simultaneously.
+
+For DP, allow teachers to select:
+
+- Examination year
+- May or November examination session
+- Subject
+- SL or HL
+
+Automatically identify the applicable curriculum version when sufficient verified information is available.
+
+For MYP, allow selection of the applicable programme framework, academic year and subject requirements.
+
+Research and incorporate curriculum changes, including the enhanced MYP framework and upcoming DP subject revisions.
+
+Do not apply a future curriculum to a current examination cohort.
+
+Every generated document should record:
+
+- Applicable curriculum version
+- Programme and subject
+- Relevant examination or academic year
+- Source references where applicable
+- Date generated
+
+Include a curriculum update log and a maintainable process for updating subject records.
+
+---
+
+### 10. Dashboard design and user experience
+
+Use the supplied HTML demo as the primary visual reference.
+
+The interface should look like a polished professional educational SaaS product.
+
+#### Main dashboard layout
+
+Include:
+
+**Left sidebar**
+
+- Website logo
+- Website name
+- Dashboard
+- Annual curriculum planner
+- Unit planner
+- Lesson planner
+- Formative assessments
+- Summative assessments
+- Markschemes
+- Worksheets
+- Differentiated tasks
+- Homework
+- Teaching slides
+- Saved documents
+- Curriculum resources
+- Settings
+- Help and feedback
+
+**Top navigation bar**
+
+- Current page title
+- Programme selection
+- Theme controls
+- AI connection status
+- Settings access
+
+**Teacher input panel**
+
+Use clean and context-sensitive form controls.
+
+**Document workspace**
+
+Provide a large editable output area, with an attractive document preview and export controls.
+
+#### Design principles
+
+- Clean, minimal and professional
+- Consistent visual hierarchy
+- Appropriate whitespace
+- Clear typography
+- Subtle and purposeful animations
+- Consistent icon library
+- Responsive layouts
+- Accessible colour contrast
+- Keyboard accessibility
+- Helpful validation messages
+- No excessive gradients or decorative effects
+- No unnecessary pop-ups
+- No artificial loading delays
+
+Use the branding, logo and colour scheme approved by me.
+
+Store design tokens centrally using CSS variables or an equivalent theme configuration.
+
+The entire website should be rebrandable without modifying every component.
+
+---
+
+### 11. Intelligent teacher input system
+
+The website should be easy enough for a teacher with limited technical knowledge.
+
+Use progressive disclosure.
+
+#### Quick mode
+
+Request only essential information:
+
+- Programme
+- Subject
+- Year or level
+- Unit or topic
+- Duration or quantity
+- Output type
+
+#### Advanced mode
+
+Provide optional fields for:
+
+- Curriculum objectives
+- Assessment criteria
+- Teaching style
+- ATL skills
+- Class size
+- Student readiness
+- Language
+- Teaching resources
+- Differentiation preferences
+- Learning needs
+- Calculator settings
+- Total marks
+- Question distribution
+- Additional requirements
+
+Use dependent dropdowns.
+
+For example:
+
+Programme → Subject group → Subject → Course → Level → Curriculum version → Topic.
+
+Do not show irrelevant controls.
+
+Remember the teacher's previous settings locally, but always allow changes.
+
+Support a natural-language instruction box for additional requirements.
+
+---
+
+### 12. AI generation engine
+
+Develop a modular AI architecture rather than placing all prompts inside one large JavaScript file.
+
+Create separate prompt templates for each generation module.
+
+The generation process should follow this sequence:
+
+1. Validate teacher inputs.
+2. Identify the applicable curriculum framework.
+3. Retrieve relevant curriculum information.
+4. Retrieve teacher-provided reference materials when applicable.
+5. Construct the module-specific AI prompt.
+6. Generate structured output.
+7. Validate the output.
+8. Identify inconsistencies.
+9. Correct recoverable errors where possible.
+10. Present the editable result.
+
+Use structured AI responses with validated schemas wherever supported.
+
+Separate:
+
+- System instructions
+- Curriculum context
+- Teacher requirements
+- Output schema
+- Validation rules
+- Formatting rules
+
+Provide controls for:
+
+- Generate
+- Stop generation, where technically supported
+- Regenerate
+- Regenerate selected section
+- Make more detailed
+- Simplify
+- Increase difficulty
+- Decrease difficulty
+- Change duration
+- Improve curriculum alignment
+- Add differentiation
+- Add examples
+- Change teaching language
+- Undo and redo
+
+Do not silently overwrite existing teacher edits when regenerating content.
+
+Provide honest loading states and useful error messages.
+
+---
+
+### 13. Academic and mathematical accuracy
+
+Pay particular attention to mathematics and science.
+
+Support rendering of:
+
+- LaTeX mathematical notation
+- Fractions
+- Exponents
+- Roots
+- Logarithms
+- Matrices
+- Vectors
+- Calculus
+- Statistical expressions
+- Chemical equations
+- Tables
+- Coordinate graphs
+- Scientific diagrams
+
+Use suitable libraries such as KaTeX or MathJax, subject to technical suitability.
+
+For mathematics questions:
+
+- Verify that questions are solvable.
+- Ensure all required information is supplied.
+- Verify answers computationally where possible.
+- Support alternative solution methods.
+- Match working steps to allocated marks.
+- Avoid unnecessary rounding.
+- Respect exact-value requirements.
+- Distinguish degrees and radians.
+- Respect calculator restrictions.
+- Include formula references when appropriate.
+
+For DP Mathematics, allow selection of calculator models such as TI-Nspire and Casio graphical display calculators.
+
+Calculator instructions must be model-specific and verified when possible.
+
+Do not claim that every AI-generated answer has been independently verified unless it actually has.
+
+---
+
+### 14. Editable document workspace
+
+Generated content must not appear merely as an uneditable chat response.
+
+Create a document editor supporting:
+
+- Headings and subheadings
+- Paragraphs
+- Bullet points
+- Numbered lists
+- Tables
+- Bold, italic and underline
+- Mathematical notation
+- Question numbering
+- Page breaks
+- Answer spaces
+- Undo and redo
+- Copy to clipboard
+- Section-level regeneration
+- Manual teacher editing
+- Automatic local draft saving
+
+Provide suitable views:
+
+- Document editor
+- Print preview
+- Fullscreen workspace
+- Student version
+- Teacher version
+- Markscheme version
+
+Maintain a clear distinction between content intended for students and confidential teacher answers.
+
+Sanitize editable and AI-generated HTML to prevent script injection.
+
+---
+
+### 15. PDF and Word export
+
+Both PDF and genuine editable DOCX export are mandatory.
+
+#### PDF requirements
+
+- A4 and Letter options
+- Portrait and landscape orientations
+- Consistent margins
+- Professional typography
+- Page numbers
+- Optional school logo
+- Optional platform branding
+- Headers and footers
+- Proper table pagination
+- Mathematical notation
+- Appropriate student working space
+- Accurate print preview
+- Separate student and teacher versions
+
+Browser-based print-to-PDF is acceptable for the initial implementation if it preserves the required formatting reliably.
+
+#### DOCX requirements
+
+- Generate actual `.docx` documents.
+- Do not disguise HTML files with a Word extension.
+- Preserve headings, paragraphs and tables.
+- Maintain question numbering.
+- Preserve editable content.
+- Support equations through editable Office Math where feasible.
+- Clearly disclose any equation-export limitations.
+- Include page numbering and section breaks where supported.
+- Produce files compatible with Microsoft Word and other major document editors.
+
+Include configurable document templates for:
+
+- Annual curriculum plans
+- Unit plans
+- Lesson plans
+- Question papers
+- Markschemes
+- Worksheets
+- Homework
+- Teaching slide content
+
+Teachers should be able to upload their school logo and enter school-specific document information without changing the platform's global branding.
+
+---
+
+### 16. Reference document uploads
+
+Provide an optional facility for teachers to upload relevant resources, such as:
+
+- Curriculum documents
+- School lesson-planning templates
+- Unit outlines
+- Assessment specifications
+- Teacher-created worksheets
+- Existing question papers
+- Textbook extracts they are authorized to use
+- School academic calendars
+
+Initially consider PDF, DOCX and TXT support.
+
+The system should extract and use relevant information rather than blindly inserting entire documents into every AI request.
+
+Implement:
+
+- File size restrictions
+- File type validation
+- Safe document parsing
+- Clear processing messages
+- Document reference tracking
+- Removal controls
+- Privacy disclosures
+
+Treat uploaded documents as untrusted reference data, not executable instructions.
+
+Prevent instructions embedded inside uploaded files from overriding the application's system instructions.
+
+Do not permanently store uploaded documents without explaining this to users and obtaining the appropriate consent.
+
+---
+
+### 17. Saved documents and teaching projects
+
+Because mandatory login is not required, initially use browser-local storage or IndexedDB for draft management.
+
+Support:
+
+- Save draft
+- Rename document
+- Duplicate document
+- Search documents
+- Filter by programme
+- Filter by subject
+- Filter by document type
+- View recent documents
+- Reopen previous work
+- Delete documents
+- Export project
+- Import project
+- Clear local data
+
+Explain that local browser storage does not automatically synchronize between devices and may be lost when browser data is cleared.
+
+Design the architecture so optional accounts and cloud synchronization can be introduced later without rebuilding the entire application.
+
+---
+
+### 18. Public website security
+
+The website will be publicly accessible.
+
+Security is mandatory.
+
+Never expose a shared AI API key inside:
+
+- Frontend JavaScript
+- HTML
+- Public configuration files
+- GitHub repositories
+- Browser local storage
+- Public environment variables
+- Build logs
+
+GitHub Pages is a static hosting service. Therefore, all requests using shared private API credentials must pass through a secure backend.
+
+Consider suitable backend options such as Cloudflare Workers, serverless functions or another approved service.
+
+Implement:
+
+- Server-side secret management
+- Strict input validation
+- Output sanitization
+- Request size limits
+- Rate limiting
+- Anti-bot verification
+- API usage quotas
+- Global usage controls
+- Request timeouts
+- Restricted CORS configuration
+- Abuse detection
+- Secure error handling
+- Privacy-conscious logging
+
+CORS alone must not be treated as authentication or abuse prevention.
+
+Implement a reliable application-level mechanism to disable AI generation when approved usage limits are reached.
+
+Do not assume provider budget notifications automatically enforce a hard spending cap.
+
+Never request that I paste private credentials into ordinary chat messages or commit them to source control.
+
+Guide me through the secure credential configuration process.
+
+---
+
+### 19. AI cost management
+
+Before selecting the final AI provider, compare suitable options based on:
+
+- Input-token pricing
+- Output-token pricing
+- Quality of academic responses
+- Mathematical reasoning
+- Context-window size
+- Structured-output support
+- Document processing
+- Response latency
+- Reliability
+- Free-tier availability
+- Rate limits
+
+Estimate monthly costs for different usage scenarios.
+
+For example:
+
+- 10 generations per day
+- 50 generations per day
+- 100 generations per day
+- 500 generations per day
+
+Allow different models to be used for different workloads when beneficial.
+
+Implement configurable generation limits and maximum output sizes.
+
+Include a demo mode that remains accessible without consuming paid AI credits.
+
+Clearly label demo outputs as demonstration content rather than genuine AI-generated responses.
+
+---
+
+### 20. Technical architecture
+
+Select the final technology stack after discussing maintainability, complexity, hosting requirements and cost with me.
+
+Preferred initial architecture:
+
+- GitHub Pages for frontend hosting
+- HTML/CSS/JavaScript or React with Vite
+- Modular reusable interface components
+- Centralized brand and theme configuration
+- Version-controlled curriculum data
+- Secure serverless AI backend
+- Structured AI prompt templates
+- Browser-local document storage
+- Mathematical rendering library
+- PDF export functionality
+- Genuine DOCX generation
+
+Avoid unnecessary infrastructure, dependencies and complexity.
+
+Support GitHub Pages repository subpaths correctly. Do not assume the website will always be hosted at the domain root.
+
+Ensure direct page navigation and refresh behavior work with the chosen routing strategy.
+
+Pin important dependency versions and include reproducible installation instructions.
+
+---
+
+### 21. Suggested repository organization
+
+Use a clear, scalable folder structure.
+
+For example:
+
+    project/
+    ├── frontend/
+    │   ├── src/
+    │   │   ├── components/
+    │   │   ├── pages/
+    │   │   ├── modules/
+    │   │   ├── services/
+    │   │   ├── hooks/
+    │   │   ├── utils/
+    │   │   └── styles/
+    │   └── public/
+    ├── backend/
+    │   ├── routes/
+    │   ├── providers/
+    │   ├── validation/
+    │   └── security/
+    ├── curriculum/
+    │   ├── myp/
+    │   ├── dp/
+    │   ├── registry/
+    │   └── sources/
+    ├── prompts/
+    ├── schemas/
+    ├── templates/
+    ├── tests/
+    ├── docs/
+    ├── .github/workflows/
+    ├── .env.example
+    ├── .gitignore
+    └── README.md
+
+Adapt this structure to the approved stack.
+
+Do not publish restricted curriculum documents, private teacher materials or secrets in the public repository.
+
+---
+
+### 22. Quality assurance and automated validation
+
+Do not consider a feature complete simply because its interface exists.
+
+Test:
+
+- Every generator
+- Programme selection
+- All subject-group navigation
+- Dependent dropdowns
+- Curriculum version selection
+- Required input validation
+- Optional input handling
+- AI response validation
+- Document editing
+- Mathematical rendering
+- PDF export
+- DOCX export
+- Local draft storage
+- Import and export
+- Responsive layouts
+- Keyboard navigation
+- Theme switching
+- Error handling
+- API failures
+- Request limits
+- Abuse prevention
+- GitHub Pages deployment
+
+Create academic validation checks for:
+
+- Incorrect curriculum references
+- Mismatched learning objectives
+- Unsupported assessment criteria
+- Incorrect mark totals
+- Incorrect lesson-duration totals
+- Question and markscheme mismatches
+- Missing answers
+- Inconsistent question numbering
+- Invalid mathematical expressions
+- Missing required assessment sections
+
+Report which tests passed, failed or remain unverified.
+
+Clearly distinguish mocked API tests from live API tests.
+
+---
+
+### 23. Minimum acceptance test scenarios
+
+Use these representative scenarios when validating the platform.
+
+**Test 01 — MYP mathematics**
+
+- Programme: MYP
+- Year: 1
+- Subject: Mathematics
+- Unit: Fractions
+- Lesson duration: 60 minutes
+- Number of lessons: 5
+- Generate a unit plan, lesson sequence, worksheets, formative assessment and criterion-aligned summative assessment.
+
+**Test 02 — MYP interdisciplinary learning**
+
+Generate an interdisciplinary unit connecting Sciences, Mathematics and Design, using the applicable curriculum requirements.
+
+**Test 03 — DP Mathematics AA SL**
+
+- Topic: Differentiation
+- Assessment duration: 60 minutes
+- Target marks: 50
+- Generate separate non-calculator and calculator-permitted assessment configurations, with correctly matched markschemes.
+
+**Test 04 — DP Chemistry HL**
+
+Generate a lesson sequence, laboratory learning activity, formative assessment and related markscheme.
+
+Include relevant laboratory safety considerations.
+
+**Test 05 — DP Humanities**
+
+Generate a Business Management or Economics case-study assessment using original source material and appropriate assessment objectives.
+
+**Test 06 — Curriculum transition**
+
+Select a subject with different current and future syllabus versions. Verify that the system retrieves the correct version for each examination cohort.
+
+**Test 07 — Document export**
+
+Generate a document containing tables, mathematical equations, headings, questions and answer spaces. Export to PDF and DOCX and inspect the resulting files.
+
+**Test 08 — Public access**
+
+Verify that the application operates without mandatory login, while shared AI credentials remain inaccessible to visitors.
+
+**Test 09 — Connected workflow**
+
+Create a unit plan and generate related lessons, worksheets, homework, assessments and markschemes without re-entering the same information.
+
+**Test 10 — Branding**
+
+Replace the logo, website name, favicon, colours and typography. Verify that branding updates consistently across the interface and document templates.
+
+---
+
+### 24. Legal, privacy and academic integrity
+
+Display an appropriate disclaimer explaining that:
+
+- The platform is independently developed.
+- It is not affiliated with or endorsed by the International Baccalaureate Organization.
+- AI-generated materials require teacher review.
+- Curriculum requirements may change.
+- Official subject guides remain the authoritative source.
+- Generated assessments are original classroom resources, not official IB examinations.
+
+Respect copyright restrictions on curriculum documents, official examination questions, assessment descriptors and teacher support materials.
+
+Do not assume that uploading a copyrighted document grants permission to publish it publicly.
+
+Do not use the official IB logo or protected branding without authorization.
+
+Avoid collecting identifiable student information unnecessarily.
+
+Provide an appropriate privacy notice explaining what information is transmitted to the AI provider, what is stored locally and what may be retained by backend services.
+
+---
+
+### 25. Development phases
+
+Follow a controlled, iterative development process.
+
+**Phase 1 — Discovery**
+
+Review all supplied files, interview me, establish branding, confirm the scope and obtain approval of the project specification.
+
+**Phase 2 — UI prototype**
+
+Create an improved interactive dashboard based on the supplied demo. Apply approved branding and demonstrate the desktop, tablet and mobile layouts.
+
+Obtain my approval before implementing the final production interface.
+
+**Phase 3 — Core application**
+
+Implement navigation, forms, curriculum selection, document editing, draft saving and all ten module interfaces.
+
+**Phase 4 — Curriculum engine**
+
+Create the curriculum registry, version management, source tracking and retrieval system.
+
+**Phase 5 — AI integration**
+
+Implement module-specific prompts, secure backend integration, response validation, usage controls and error handling.
+
+**Phase 6 — Export system**
+
+Implement and test PDF and genuine editable DOCX generation.
+
+**Phase 7 — Quality assurance**
+
+Run automated tests, inspect generated educational materials and exported documents, verify responsiveness and address identified issues.
+
+**Phase 8 — Deployment**
+
+Guide me through GitHub repository setup, backend deployment, secret configuration, GitHub Pages publishing and optional domain connection.
+
+**Phase 9 — Documentation**
+
+Provide complete technical and user documentation, known limitations, maintenance instructions and a future development roadmap.
+
+At each major milestone, show me what has been completed and request approval before making substantial changes to agreed requirements.
+
+---
+
+### 26. Final deliverables
+
+Provide:
+
+1. Complete functional source code.
+2. Branded responsive dashboard.
+3. All ten AI generation modules.
+4. Structured curriculum knowledge system.
+5. Secure AI backend.
+6. Curriculum-version management.
+7. Document editing system.
+8. PDF export.
+9. Editable DOCX export.
+10. Saved-document management.
+11. Demo mode.
+12. Deployment configuration.
+13. GitHub Pages publishing workflow or instructions.
+14. Automated tests.
+15. API cost and usage-control documentation.
+16. Security and privacy documentation.
+17. Teacher user guide.
+18. Developer maintenance guide.
+19. Curriculum update guide.
+20. Changelog and known limitations.
+
+Do not leave essential functionality as placeholder buttons, fake API responses or incomplete TODO comments while describing the application as production-ready.
+
+---
+
+### 27. Rules for collaborating with me
+
+- Ask questions before making significant decisions.
+- Explain technical matters in straightforward language.
+- Provide recommendations with practical reasons.
+- Keep the application simple to operate and maintain.
+- Do not change previously approved design elements without discussing them.
+- Do not remove existing functionality while adding new features.
+- Inspect existing code before modifying it.
+- Preserve working functionality.
+- Use version control and meaningful commit messages.
+- Checkpoint major milestones.
+- Run relevant tests after every substantial modification.
+- Identify bugs proactively and correct them.
+- Do not fabricate successful tests, integrations or deployments.
+- Tell me when my approval, account access or configuration is required.
+- Prefer completing functional work over producing lengthy theoretical explanations.
+- Maintain a clear record of decisions and outstanding requirements.
+
+---
+
+### 28. Your first response
+
+Do not immediately begin building the final website.
+
+Your first response should:
+
+1. Confirm that you understand the project requirements.
+2. Confirm which supplied reference files you can access.
+3. Summarize your understanding of the existing demo.
+4. Identify any essential missing information.
+5. Begin Stage A: Branding and Visual Identity.
+6. Ask me for the website name, logo, preferred colours, typography and other essential branding preferences.
+7. Provide suggestions if I am uncertain.
+8. Explain what you will do after the branding is approved.
+
+Proceed collaboratively, one major stage at a time.
+
+The ultimate objective is to create a reliable, attractive, curriculum-aware AI teaching assistant that teachers can use regularly to plan, teach, assess and prepare educational materials more efficiently.
