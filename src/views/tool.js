@@ -14,7 +14,7 @@ import { getKey, scrubKey } from '../services/keyStore.js';
 import { generate as geminiGenerate } from '../services/gemini.js';
 import { cleanMarkdown } from '../services/sanitize.js';
 import { putDoc } from '../services/storage.js';
-import { printDocument } from '../services/print.js';
+import { openExport, initExportDialog } from './exportDialog.js';
 import { readCtx, writeCtx, saveCtx, initBrief } from './brief.js';
 
 export { readCtx, saveCtx };
@@ -84,7 +84,7 @@ function setMode(edit) {
 const metaLine = (r, audience = 'teacher') => {
   const v = resolveVersion(r.ctx);
   const aud = audience === 'student' ? ' · student version' : audience === 'markscheme' ? ' · markscheme only' : '';
-  return `${r.mode === 'ai' ? `AI draft (${r.model})` : 'Demo template'} · ${r.ctx.prog} · ${r.ctx.subject} · ${r.ctx.year}${r.ctx.level && r.ctx.level !== 'Not applicable' ? ` · ${r.ctx.level}` : ''} · ${v.label} · ${r.date}${r.parentTitle ? ` · built from ${r.parentTitle}` : ''}${aud} · teacher review required`;
+  return `${r.mode === 'ai' ? `AI draft (${r.model})` : 'Demo template'} · ${r.ctx.prog} · ${r.ctx.subject} · ${r.ctx.year}${r.ctx.level && r.ctx.level !== 'Not applicable' ? ` · ${r.ctx.level}` : ''} · ${v.version?.version || v.label} · ${r.date}${r.parentTitle ? ` · built from ${r.parentTitle}` : ''}${aud} · teacher review required`;
 };
 
 function fillSections(r) {
@@ -358,6 +358,13 @@ const currentView = () => {
   const r = cur();
   return { text: viewFor(S.tool, r.text, S.audience), meta: metaLine(r, S.audience) };
 };
+const AUD = { teacher: 'Teacher version', student: 'Student version', markscheme: 'Markscheme only' };
+/** What gets exported: the version on screen, with a plain description for the dialog. */
+const exportView = () => {
+  const v = currentView();
+  const r = cur();
+  return { ...v, what: `${AUD[S.audience] || AUD.teacher} · ${r?.title || docTitle(S.tool, r.ctx)}` };
+};
 const fname = () => {
   const r = cur();
   const suffix = S.audience === 'student' ? ' student' : S.audience === 'markscheme' ? ' markscheme' : '';
@@ -414,23 +421,10 @@ export async function initTool() {
     try { await navigator.clipboard.writeText(currentView().text); toast(S.audience === 'teacher' ? 'Copied the document text.' : `Copied the ${S.audience} version.`); }
     catch { setMode(true); $('#editor').select(); toast('Press Ctrl+C (or Cmd+C) to copy the selected text.'); }
   });
-  $('#aDocx').addEventListener('click', async () => {
-    commitEdit();
-    $('#aDocx').disabled = true;
-    try {
-      const { makeDocx } = await import('../services/docx.js');
-      const v = currentView();
-      download(await makeDocx(v.text, v.meta), `${fname()}.docx`);
-    } catch (e) {
-      toast('The Word file could not be made. Try Copy instead.');
-      console.error(e);
-    } finally { $('#aDocx').disabled = false; }
-  });
-  $('#aPdf').addEventListener('click', () => {
-    commitEdit();
-    const v = currentView();
-    printDocument(v.text, v.meta);
-  });
+  initExportDialog();
+  const exportJob = { view: exportView, fileName: fname, download };
+  $('#aDocx').addEventListener('click', () => { commitEdit(); openExport('docx', exportJob); });
+  $('#aPdf').addEventListener('click', () => { commitEdit(); openExport('pdf', exportJob); });
 }
 
 /** Seed the lesson planner with a demo draft so the first visit shows a real page. */

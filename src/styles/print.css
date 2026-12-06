@@ -1,5 +1,10 @@
+/* Print-to-PDF. Paper size and orientation come from the export settings (see services/print.js). */
 @media print {
-  @page { size: A4; margin: 16mm; }
+  @page {
+    size: A4 portrait;
+    margin: 16mm 16mm 18mm;
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Arial, "Liberation Sans", Helvetica, sans-serif; color: #555; }
+  }
   body { background: #fff; color: #000; font: 11pt/1.5 var(--font); }
   .shell, dialog, #toast, .skip { display: none !important; }
   #printArea {
@@ -12,6 +17,13 @@
   #printArea tr { break-inside: avoid; }
   #printArea thead { display: table-header-group; }
   #printArea hr { break-after: page; border: 0; margin: 0; }
-  #printArea .pm { font: 9pt var(--font); font-variant-numeric: tabular-nums; color: #444; border-bottom: 1px solid #999; padding-bottom: 6pt; margin-bottom: 12pt; }
-  #printArea .pf { font: 8pt var(--font); color: #555; border-top: 1px solid #bbb; padding-top: 6pt; margin-top: 18pt; }
+
+  /* Header row: school on the left, Planfolio logo on the right. */
+  #printArea .phead { display: flex; align-items: center; justify-content: space-between; gap: 12pt; padding-bottom: 6pt; margin-bottom: 6pt; border-bottom: 1px solid #c9cdd2; }
+  #printArea .pschool { display: flex; align-items: center; gap: 9pt; font: 9pt var(--font); color: #171717; min-width: 0; }
+  #printArea .pschool img { height: 27pt; width: auto; max-width: 135pt; object-fit: contain; }
+  #printArea .ppf { height: 16pt; width: auto; margin-left: auto; }
+
+  #printArea .pm { font: 8pt var(--font); font-variant-numeric: tabular-nums; color: #444; margin: 0 0 12pt; }
+  #printArea .pdisc { font: 8pt var(--font); color: #555; border-top: 1px solid #bbb; padding-top: 6pt; margin-top: 18pt; break-before: avoid; break-inside: avoid; }
 }

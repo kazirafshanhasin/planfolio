@@ -30,6 +30,7 @@ em, i { font-style: normal; }
 .mt-16 { margin-top: 16px; }
 .mt-20 { margin-top: 20px; }
 .mt-24 { margin-top: 24px; }
+.mb-0 { margin-bottom: 0; }
 .mb-8 { margin-bottom: 8px; }
 .gap-8 { gap: 8px; }
 .muted { color: var(--ink-2); }
