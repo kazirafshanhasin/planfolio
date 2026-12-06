@@ -2,10 +2,11 @@
 import { resolveVersion, criteriaOf, dpHours } from '../data/curriculum.js';
 import { topicsOf } from '../lib/text.js';
 import { genQ } from '../lib/maths.js';
+import { APP } from '../config.js';
 
 export { genQ, topicsOf, criteriaOf, dpHours };
 
-export const DEMO_NOTE = "> Demo template, not AI-generated. It shows Planfolio's structure; connect your free Gemini key for real drafts.";
+export const DEMO_NOTE = `> Demo template, not AI-generated. It shows ${APP.name}'s structure; connect your free Gemini key for real drafts.`;
 
 /** Title, demo notice and the curriculum stamp table every document starts with. */
 export function header(c, title) {

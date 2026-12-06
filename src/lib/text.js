@@ -1,3 +1,4 @@
+import { APP } from '../config.js';
 export const topicsOf = (c) => String(c.topics || '').split(/[;\n]+/).map((s) => s.trim()).filter(Boolean);
 
 /**
@@ -23,4 +24,4 @@ export const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeri
 export const isoDate = () => new Date().toISOString().slice(0, 10);
 export const wordCount = (t) => (String(t).trim() ? String(t).trim().split(/\s+/).length : 0);
 export const safeFileName = (s) =>
-  String(s).replace(/[^a-z0-9 -]/gi, '').trim().replace(/ +/g, '-').slice(0, 70) || 'Planfolio';
+  String(s).replace(/[^a-z0-9 -]/gi, '').trim().replace(/ +/g, '-').slice(0, 70) || APP.name;

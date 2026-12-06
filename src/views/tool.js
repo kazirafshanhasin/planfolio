@@ -16,6 +16,7 @@ import { cleanMarkdown } from '../services/sanitize.js';
 import { putDoc } from '../services/storage.js';
 import { openExport, initExportDialog } from './exportDialog.js';
 import { readCtx, writeCtx, saveCtx, initBrief } from './brief.js';
+import { APP } from '../config.js';
 
 export { readCtx, saveCtx };
 
@@ -368,7 +369,7 @@ const exportView = () => {
 const fname = () => {
   const r = cur();
   const suffix = S.audience === 'student' ? ' student' : S.audience === 'markscheme' ? ' markscheme' : '';
-  return safeFileName(`${r?.ctx.unit || 'Planfolio'} ${T(S.tool).short}${suffix}`);
+  return safeFileName(`${r?.ctx.unit || APP.name} ${T(S.tool).short}${suffix}`);
 };
 
 function download(blob, name) {

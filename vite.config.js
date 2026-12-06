@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { APP } from './src/config.js';
 
 // pdf.js needs its standard-font and character-map data to read text from some PDFs.
 // They are copied from the pinned pdfjs-dist package into the site (never fetched from a CDN)
@@ -52,9 +53,43 @@ const cspPlugin = {
   },
 };
 
+// Branding: the site name and description come from src/config.js. index.html writes %APP_NAME% and
+// %APP_DESCRIPTION%; the web app manifest is generated from the same values.
+const BASE = '/planfolio/';
+const manifest = () => JSON.stringify({
+  name: APP.name,
+  short_name: APP.name,
+  description: APP.description,
+  start_url: BASE,
+  scope: BASE,
+  display: 'standalone',
+  background_color: '#fafafa',
+  theme_color: '#fafafa',
+  icons: [
+    { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+    { src: 'apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+  ],
+}, null, 2);
+const brandPlugin = {
+  name: 'planfolio-brand',
+  transformIndexHtml: {
+    order: 'pre',
+    handler: (html) => html.replaceAll('%APP_NAME%', APP.name).replaceAll('%APP_DESCRIPTION%', APP.description),
+  },
+  generateBundle() {
+    this.emitFile({ type: 'asset', fileName: 'site.webmanifest', source: manifest() });
+  },
+  configureServer(server) {
+    server.middlewares.use(`${BASE}site.webmanifest`, (req, res) => {
+      res.setHeader('Content-Type', 'application/manifest+json');
+      res.end(manifest());
+    });
+  },
+};
+
 export default defineConfig({
-  base: '/planfolio/',
-  plugins: [cspPlugin, pdfAssets],
+  base: BASE,
+  plugins: [brandPlugin, cspPlugin, pdfAssets],
   build: {
     target: 'es2022',
     // Emit every asset (KaTeX fonts included) as a file so the CSP never needs data: fonts.

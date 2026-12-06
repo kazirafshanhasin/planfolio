@@ -6,10 +6,10 @@ import {
 } from 'docx';
 import { parseBlocks, parseInline } from '../lib/markdown.js';
 import { texToPlain } from '../lib/texplain.js';
-import { DISCLAIMER } from '../config.js';
+import { DISCLAIMER, APP } from '../config.js';
 import { PAPER, fitLogo } from './exportOptions.js';
 
-export const FONT = { ascii: 'Arial', hAnsi: 'Arial', cs: 'Arial', eastAsia: 'Arial' };
+export const FONT = { ascii: APP.font, hAnsi: APP.font, cs: APP.font, eastAsia: APP.font };
 const SIZE = { body: 21, small: 16, h1: 32, h2: 26, h3: 22 }; // half-points
 const INK = '171717', QUIET = '737373', LINE = 'C9CDD2', HEAD_FILL = 'F4F4F5';
 
@@ -98,7 +98,7 @@ function headerFor({ planfolioLogo, schoolLogo, schoolName }, textWidth) {
   let pf = null;
   if (planfolioLogo) {
     const size = fitLogo(planfolioLogo.w || 840, planfolioLogo.h || 192, 22, 120);
-    pf = { width: size.width * PX + 60, run: new ImageRun({ type: 'png', data: planfolioLogo.data, transformation: size, altText: { name: 'Planfolio', title: 'Planfolio', description: 'Planfolio' } }) };
+    pf = { width: size.width * PX + 60, run: new ImageRun({ type: 'png', data: planfolioLogo.data, transformation: size, altText: { name: APP.name, title: APP.name, description: APP.name } }) };
   }
   let used = pf ? pf.width : 0;
   if (schoolLogo) {
@@ -142,14 +142,14 @@ export async function makeDocx(text, meta, options = {}) {
   const field = (f) => new TextRun({ children: [f], font: FONT, size: SIZE.small, color: QUIET });
   const footer = new Footer({
     children: [
-      new Paragraph({ alignment: AlignmentType.CENTER, children: [quiet('Planfolio · independent, not affiliated with the IB · teacher review required · page '), field(PageNumber.CURRENT), quiet(' of '), field(PageNumber.TOTAL_PAGES)] }),
+      new Paragraph({ alignment: AlignmentType.CENTER, children: [quiet(`${APP.name} · independent, not affiliated with the IB · teacher review required · page `), field(PageNumber.CURRENT), quiet(' of '), field(PageNumber.TOTAL_PAGES)] }),
     ],
   });
 
   const doc = new Document({
-    creator: 'Planfolio',
-    title: String(meta || 'Planfolio document').slice(0, 200),
-    description: 'Created with Planfolio. Teacher review required.',
+    creator: APP.name,
+    title: String(meta || `${APP.name} document`).slice(0, 200),
+    description: `Created with ${APP.name}. Teacher review required.`,
     styles: {
       default: {
         document: { run: { font: FONT, size: SIZE.body, color: INK } },

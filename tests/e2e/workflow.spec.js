@@ -75,8 +75,10 @@ test('donation dialog opens only on request and closes with Escape', async ({ pa
   await expect(page.locator('#donate')).toContainText('Every donation goes to the charity, not to Planfolio');
   await expect(page.locator('#donNums .numrow')).toHaveCount(3);
   await page.click('#dAb');
-  await expect(page.locator('#donBank')).toContainText('once Humanity Exists confirms');
-  await expect(page.locator('#donate')).not.toContainText('0012100001135');
+  await expect(page.locator('#donBank')).toContainText('Premier Bank Limited');
+  await expect(page.locator('#donBank')).toContainText('0012100001135');
+  await expect(page.locator('#donBank button[aria-label="Copy 235274001"]')).toBeVisible();
+  await expect(page.locator('#donFb')).toBeHidden(); // no Facebook address yet
   await page.keyboard.press('Escape');
   await expect(page.locator('#donate')).toBeHidden();
 });

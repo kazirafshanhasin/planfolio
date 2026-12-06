@@ -1,7 +1,11 @@
 // Site-wide settings. Charity details live here and nowhere else.
 
+// Branding: change the name and Word font here, colours and the interface font in src/styles/tokens.css,
+// and the logo and icon files in public/ (same file names). See docs for the full checklist.
 export const APP = {
   name: 'Planfolio',
+  description: 'Free planning documents for IB MYP and DP teachers',
+  font: 'Arial', // Word exports; the interface and print use --font in tokens.css
   version: '0.1.0',
   author: { name: 'Kazi Rafshan Hasin', url: 'https://www.linkedin.com/in/iamkrafshan' },
 };
@@ -17,13 +21,13 @@ export const GEMINI = {
 export const CHARITY = {
   name: 'Humanity Exists',
   intro:
-    'Planfolio is free and always will be. If it saved you time, you can give the price of a coffee, about $10, to Humanity Exists. Every donation goes to the charity, not to Planfolio. Giving is optional.',
+    `${APP.name} is free and always will be. If it saved you time, you can give the price of a coffee, about $10, to Humanity Exists. Every donation goes to the charity, not to ${APP.name}. Giving is optional.`,
   mobile: [
     { service: 'bKash', number: '01716400432' },
     { service: 'bKash', number: '01676597901' },
     { service: 'Nagad', number: '01682638861' },
   ],
-  // OPEN: confirm with Humanity Exists whether the bKash numbers take Payment or Send Money.
+  // Owner confirmed 2026-12-06: keep the neutral wording; the charity advises Send Money or Payment.
   howToSend:
     'Open bKash or Nagad, choose Send Money or Payment as Humanity Exists advises, enter the number and amount, and confirm with your PIN.',
   abroad: {
@@ -34,8 +38,8 @@ export const CHARITY = {
     ],
     steps: 'Choose Bangladesh, then bank transfer, then enter the details.',
   },
-  // OPEN: stays false until Humanity Exists confirms the account may be shown on Planfolio.
-  showBankDetails: false,
+  // Owner confirmed 2026-12-06 that Humanity Exists agrees to show the account.
+  showBankDetails: true,
   bank: {
     bank: 'Premier Bank Limited',
     branch: 'Matuail Branch',
@@ -43,9 +47,9 @@ export const CHARITY = {
     accountName: 'Sanjana Haque',
     routing: '235274001',
   },
-  // OPEN: the exact Facebook page link. The poster's text is not a working link, so nothing is shown until confirmed.
+  // The charity's Facebook page link. Empty hides the line; add the exact https://www.facebook.com/... address to show it.
   facebookUrl: '',
 };
 
 export const DISCLAIMER =
-  'Planfolio is an independent planning tool, not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts require teacher review; official subject guides remain the authority. Assessments are teacher-created classroom resources, not official IB examinations.';
+  `${APP.name} is an independent planning tool, not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts require teacher review; official subject guides remain the authority. Assessments are teacher-created classroom resources, not official IB examinations.`;

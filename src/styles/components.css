@@ -173,7 +173,7 @@ details.adv[open] summary { margin-bottom: 12px; }
 }
 .empty { display: grid; place-items: center; color: var(--paper-ink-3); text-align: center; }
 .doc a { color: #b8470b; }
-:root[data-prog="DP"] .doc a { color: #0f7c80; }
+:root[data-prog="DP"] .doc a { color: var(--dp-teal-fixed); }
 .doc b, .doc strong { font-weight: var(--w-bold); color: inherit; }
 #printArea b, #printArea strong { font-weight: var(--w-bold); color: inherit; }
 .doc h1 { font-size: var(--fs-xl); line-height: 32px; font-weight: var(--w-bold); margin: 0 0 16px; }

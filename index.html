@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Planfolio: free planning documents for IB MYP and DP teachers">
+<meta name="description" content="%APP_NAME%: %APP_DESCRIPTION%">
 <meta name="referrer" content="no-referrer">
-<title>Planfolio</title>
+<title>%APP_NAME%</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -15,21 +15,21 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
-  <aside class="side" aria-label="Planfolio navigation">
-    <a class="brand" href="#dashboard" aria-label="Planfolio dashboard">
+  <aside class="side" aria-label="%APP_NAME% navigation">
+    <a class="brand" href="#dashboard" aria-label="%APP_NAME% dashboard">
       <picture class="logo logo-auto">
         <source srcset="/mark-dark.svg" media="(max-width: 899px) and (prefers-color-scheme: dark)">
         <source srcset="/mark-light.svg" media="(max-width: 899px)">
         <source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)">
-        <img src="/logo-light.svg" alt="Planfolio" height="28">
+        <img src="/logo-light.svg" alt="%APP_NAME%" height="28">
       </picture>
       <picture class="logo logo-light">
         <source srcset="/mark-light.svg" media="(max-width: 899px)">
-        <img src="/logo-light.svg" alt="Planfolio" height="28">
+        <img src="/logo-light.svg" alt="%APP_NAME%" height="28">
       </picture>
       <picture class="logo logo-dark">
         <source srcset="/mark-dark.svg" media="(max-width: 899px)">
-        <img src="/logo-dark.svg" alt="Planfolio" height="28">
+        <img src="/logo-dark.svg" alt="%APP_NAME%" height="28">
       </picture>
     </a>
     <nav id="nav" aria-label="Main"></nav>
@@ -41,7 +41,7 @@
 
   <main id="main" tabindex="-1">
     <header class="top">
-      <div class="crumb">Planfolio / <strong id="crumb">Dashboard</strong></div>
+      <div class="crumb">%APP_NAME% / <strong id="crumb">Dashboard</strong></div>
       <div class="tright">
         <div class="seg" role="group" aria-label="Programme">
           <button type="button" data-prog="MYP" aria-pressed="true"><span class="dot myp"></span>MYP</button>
@@ -163,7 +163,7 @@
           <ol class="steps">
             <li><div><b>Open Google AI Studio.</b> Go to <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/app/apikey</a> and sign in with a Google account. If a school account blocks AI Studio, use a personal one.</div></li>
             <li><div><b>Create a key.</b> Click Create API key. Don't set up billing on this project, so the key only uses the free tier.</div></li>
-            <li><div><b>Paste it below and click Save and test.</b> Planfolio sends one small request and lists the Gemini models your key can use.</div></li>
+            <li><div><b>Paste it below and click Save and test.</b> %APP_NAME% sends one small request and lists the Gemini models your key can use.</div></li>
             <li><div><b>Choose how it's kept.</b> This tab only, or remembered on this device. Remove key deletes it at any time.</div></li>
           </ol>
           <div class="field mt-24"><label for="keyIn">Gemini API key</label><div class="keyrow"><input id="keyIn" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key"><button class="ghost" id="keyShow" type="button">Show</button></div></div>
@@ -173,12 +173,12 @@
           </div>
           <div class="field"><label for="modelSel">Model</label><select id="modelSel"></select></div>
           <div class="acts gap-8"><button class="btn" id="keySave" type="button">Save and test</button><button class="ghost tall" id="keyRemove" type="button">Remove key</button></div>
-          <div class="status" id="keyStatus" role="status" aria-live="polite">No key saved. Planfolio is in demo mode.</div>
+          <div class="status" id="keyStatus" role="status" aria-live="polite">No key saved. %APP_NAME% is in demo mode.</div>
         </div>
         <div class="panel pad">
           <h2 class="ptitle">Good to know</h2>
           <ul class="plain">
-            <li>Your key never reaches Planfolio, because there is no Planfolio server.</li>
+            <li>Your key never reaches %APP_NAME%, because there is no %APP_NAME% server.</li>
             <li>On the free tier, Google may use prompts to improve its products. Never enter student names.</li>
             <li>With billing off, a leaked key can only use up your free allowance, never money.</li>
             <li>The daily allowance resets at 2 pm Dhaka time.</li>
@@ -207,19 +207,19 @@
 
     <!-- Help -->
     <section class="view hidden" id="v-help">
-      <div class="vhead"><div><h1>Help and about</h1><p>How Planfolio works, and what it is not</p></div></div>
+      <div class="vhead"><div><h1>Help and about</h1><p>How %APP_NAME% works, and what it is not</p></div></div>
       <div class="sgrid">
         <div class="panel pad"><h2 class="ptitle">Workflow</h2>
           <ol class="steps"><li><div>Pick MYP or DP in the top bar and fill in the planning brief once.</div></li><li><div>Choose a tool and generate. Without a key you get labelled demo templates.</div></li><li><div>Read the checks, edit the text, then save or export to Word or PDF.</div></li><li><div>Use Create next to build lessons, worksheets, assessments and markschemes from the same context.</div></li></ol>
           <p class="mt-20"><button class="ghost" type="button" data-go="connect-ai">Add your Gemini key</button></p></div>
-        <div class="panel pad"><h2 class="ptitle">About Planfolio</h2>
-          <p class="mt-8 muted">Planfolio is an independent, free planning tool for IB MYP and DP teachers. It is not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts need teacher review, curriculum requirements change, and official subject guides remain the authority. Generated assessments are teacher-created classroom resources, not official IB examinations.</p>
-          <p class="mt-12 muted">Planfolio has no server and collects nothing. Documents stay in your browser.</p>
+        <div class="panel pad"><h2 class="ptitle">About %APP_NAME%</h2>
+          <p class="mt-8 muted">%APP_NAME% is an independent, free planning tool for IB MYP and DP teachers. It is not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts need teacher review, curriculum requirements change, and official subject guides remain the authority. Generated assessments are teacher-created classroom resources, not official IB examinations.</p>
+          <p class="mt-12 muted">%APP_NAME% has no server and collects nothing. Documents stay in your browser.</p>
           <p class="mt-12 muted" data-credit></p></div>
       </div>
     </section>
 
-    <footer class="legal">Planfolio is an independent planning tool, not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts require teacher review; official subject guides remain the authority. Generated assessments are teacher-created classroom resources, not official IB examinations.<br><span data-credit></span><br><button class="coffee-link" type="button" data-coffee>Buy a coffee for a good cause: every donation goes to Humanity Exists</button></footer>
+    <footer class="legal">%APP_NAME% is an independent planning tool, not affiliated with or endorsed by the International Baccalaureate Organization. AI drafts require teacher review; official subject guides remain the authority. Generated assessments are teacher-created classroom resources, not official IB examinations.<br><span data-credit></span><br><button class="coffee-link" type="button" data-coffee>Buy a coffee for a good cause: every donation goes to Humanity Exists</button></footer>
   </main>
 </div>
 
@@ -240,7 +240,7 @@
       <li>Your planning brief, and any reference text you add, goes from this browser to Google under your own Gemini key.</li>
       <li>On the free tier, Google may use what you send to improve its products.</li>
       <li>Never enter student names or any personal data.</li>
-      <li>Planfolio has no server, so nothing passes through Planfolio.</li>
+      <li>%APP_NAME% has no server, so nothing passes through %APP_NAME%.</li>
     </ul>
     <div class="acts gap-8 mt-16 end"><button type="button" class="ghost tall" id="privCancel">Cancel</button><button type="button" class="btn" id="privOk">Continue</button></div>
   </div>
@@ -258,7 +258,7 @@
       <div class="logorow"><img id="expLogoPrev" class="hidden" alt="School logo preview"><label class="ghost filebtn" id="expLogoBtn">Add logo<input id="expLogo" type="file" class="visually-hidden" accept="image/png,image/jpeg"></label><button type="button" class="ghost hidden" id="expLogoRemove">Remove logo</button></div>
       <p class="psub mt-8">PNG or JPG up to 2 MB. Kept in this browser only.</p>
     </div>
-    <label class="check"><input type="checkbox" id="expPf"> Show the Planfolio logo in the header</label>
+    <label class="check"><input type="checkbox" id="expPf"> Show the %APP_NAME% logo in the header</label>
     <p class="psub mt-8" id="expNote"></p>
     <div class="acts gap-8 mt-20 end"><button type="button" class="ghost tall" id="expCancel">Cancel</button><button type="submit" class="btn" id="expGo">Download</button></div>
   </form>

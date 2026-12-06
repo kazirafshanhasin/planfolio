@@ -65,7 +65,7 @@ function route() {
   }
   const title = tool ? tool.name : VIEWS[S.view];
   $('#crumb').textContent = title;
-  document.title = `${title} · Planfolio`;
+  document.title = `${title} · ${APP.name}`;
   const current = tool ? tool.hash : S.view;
   $$('.nav').forEach((b) => {
     if (b.dataset.go === current) b.setAttribute('aria-current', 'page');

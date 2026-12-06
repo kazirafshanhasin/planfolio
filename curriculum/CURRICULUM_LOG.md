@@ -31,3 +31,9 @@ Status meanings used in the records:
 - Last assessment of outgoing guides is unknown except mathematics; the app shows "Confirm in your guide".
 - Added religion and society as its own course. Its relation to world religions is not confirmed.
 - Every record has an empty `resources` list, reserved for a future licensed resource library. IB past papers must not be added there.
+
+## 2026-12-06: Group 3 assessment objectives
+
+- Added to economics and business management: AO1 Knowledge and understanding, AO2 Application and analysis, AO3 Synthesis and evaluation, AO4 Use and application of appropriate skills.
+- Source: the public subject briefs (D12). Status: provisional. Neither reference PDF lists them; check the wording against the current guides.
+- Why: acceptance Test 05 asks for case-study assessments with appropriate assessment objectives. Case-study questions and the blueprint now name the objective each question assesses.

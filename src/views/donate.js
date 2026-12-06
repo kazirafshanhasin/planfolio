@@ -1,6 +1,6 @@
 // "Buy a coffee for a good cause". Opens only when the teacher asks; never blocks a feature.
 import { $, el, toast } from '../lib/dom.js';
-import { CHARITY } from '../config.js';
+import { CHARITY, APP } from '../config.js';
 
 function copyButton(value) {
   const b = el('button', 'Copy', 'ghost');
@@ -51,7 +51,7 @@ export function initDonate() {
     });
     bank.replaceChildren(nums);
   } else {
-    bank.replaceChildren(el('div', `Bank details appear here once ${CHARITY.name} confirms they can be shown on Planfolio.`, 'status'));
+    bank.replaceChildren(el('div', `Bank details appear here once ${CHARITY.name} confirms they can be shown on ${APP.name}.`, 'status'));
   }
 
   const fb = $('#donFb');

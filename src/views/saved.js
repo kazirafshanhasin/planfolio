@@ -2,6 +2,7 @@ import { $, el, toast } from '../lib/dom.js';
 import { S, prefs, emit } from '../state.js';
 import { T, TOOLS } from '../modules/index.js';
 import { allDocs, putDoc, deleteDoc, clearDocs, exportBackup, importBackup, countDocs, newId } from '../services/storage.js';
+import { APP } from '../config.js';
 
 /** Open a saved document in its tool. */
 function openDoc(d) {
@@ -106,6 +107,6 @@ export function initSaved() {
     if (!f) return;
     if (f.size > 5e6) { toast('That file is too large.'); return; }
     try { const n = await importBackup(await f.text()); emit('docs'); toast(`Imported ${n} documents.`); }
-    catch { toast('Not a Planfolio backup file.'); }
+    catch { toast(`Not a ${APP.name} backup file.`); }
   });
 }

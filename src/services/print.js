@@ -2,7 +2,7 @@
 // Paper size and orientation go in a constructed stylesheet: the page's CSP blocks inline <style>,
 // but not stylesheets built through the CSSOM.
 import { render } from '../lib/markdown.js';
-import { DISCLAIMER } from '../config.js';
+import { DISCLAIMER, APP } from '../config.js';
 import { PAPER } from './exportOptions.js';
 
 let pageSheet = null;
@@ -44,7 +44,7 @@ function headerRow({ planfolioLogoSrc, schoolLogoSrc, schoolName }) {
   if (planfolioLogoSrc) {
     const i = document.createElement('img');
     i.src = planfolioLogoSrc;
-    i.alt = 'Planfolio';
+    i.alt = APP.name;
     i.className = 'ppf';
     row.append(i);
   }

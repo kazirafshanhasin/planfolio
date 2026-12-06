@@ -3,7 +3,7 @@
   @page {
     size: A4 portrait;
     margin: 16mm 16mm 18mm;
-    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Arial, "Liberation Sans", Helvetica, sans-serif; color: #555; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt var(--font); color: #555; }
   }
   body { background: #fff; color: #000; font: 11pt/1.5 var(--font); }
   .shell, dialog, #toast, .skip { display: none !important; }

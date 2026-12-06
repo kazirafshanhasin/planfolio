@@ -3,10 +3,11 @@
 import { T, schemaFor } from './index.js';
 import { resolveVersion, criteriaOf, dpHours, sourceById } from '../data/curriculum.js';
 import { isCoursework } from './shared.js';
+import { APP } from '../config.js';
 
 export function systemRules(c) {
   return [
-    `You are Planfolio, drafting classroom planning documents for an IB ${c.prog} teacher. Write in ${c.lang || 'English'}.`,
+    `You are ${APP.name}, drafting classroom planning documents for an IB ${c.prog} teacher. Write in ${c.lang || 'English'}.`,
     'Write original material only. Never reproduce or paraphrase IB past papers, specimen papers, Questionbank items or other copyrighted text.',
     'Label every assessment "Teacher-created classroom resource, not an official IB examination".',
     'Never invent syllabus codes, criterion descriptors, strand numbers or official requirements. Where a detail must come from the authorised guide, write "Confirm in your guide".',
@@ -50,7 +51,7 @@ export function teacherBrief(tool, c) {
   return JSON.stringify({
     document: T(tool).name, programme: c.prog, subjectGroup: c.group, subject: c.subject, year: c.year, level: c.level,
     version: c.prog === 'MYP' ? c.framework : `${c.session} ${c.exam}`, unit: c.unit, topics: c.topics,
-    minutesPerLesson: c.dur, quantity: c.qty, lessonsPerWeek: c.lpw, totalMarks: c.marks, calculator: c.calc,
+    minutesPerLesson: c.dur, quantity: c.qty, quantityMeans: T(tool).qty, lessonsPerWeek: c.lpw, totalMarks: c.marks, calculator: c.calc,
     objectives: c.obj, readiness: c.ready, classContext: c.ctx,
   }, null, 1);
 }

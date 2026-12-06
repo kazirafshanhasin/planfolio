@@ -2,6 +2,10 @@
 import { openDB } from 'idb';
 import { scrubKey } from './keyStore.js';
 import { cleanText } from './sanitize.js';
+import { APP } from '../config.js';
+
+// The backup file's format name. It stays fixed when the site is renamed, so older backups still import.
+const BACKUP_APP = 'Planfolio';
 
 const DB = 'planfolio';
 const STORE = 'documents';
@@ -71,13 +75,13 @@ export async function countDocs() { return (await db()).count(STORE); }
 export async function exportBackup(ctx) {
   const docs = (await allDocs()).map(normalise);
   const safeCtx = normalise({ ctx }).ctx;
-  return scrubKey(JSON.stringify({ app: 'Planfolio', version: 2, exported: new Date().toISOString(), docs, ctx: safeCtx }, null, 1));
+  return scrubKey(JSON.stringify({ app: BACKUP_APP, version: 2, exported: new Date().toISOString(), docs, ctx: safeCtx }, null, 1));
 }
 
 /** Import a backup file's text. Returns the number of documents added. */
 export async function importBackup(json) {
   const j = JSON.parse(json);
-  if (j?.app !== 'Planfolio' || !Array.isArray(j.docs)) throw new Error('Not a Planfolio backup file.');
+  if (j?.app !== BACKUP_APP || !Array.isArray(j.docs)) throw new Error(`Not a ${APP.name} backup file.`);
   const ok = j.docs.filter((d) => d && typeof d.text === 'string' && TOOL_IDS.includes(d.tool)).slice(0, 500).map(normalise);
   const d = await db();
   const tx = d.transaction(STORE, 'readwrite');

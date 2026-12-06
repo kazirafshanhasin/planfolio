@@ -127,13 +127,17 @@ def seed_dp():
                                 notes='Practical work and the collaborative sciences project: confirm requirements in the guide.', sources=['D13'])],
            sources=('D1', 'D2', 'D13'))
 
-    # Individuals and societies with public unit titles
+    # Individuals and societies with public unit titles.
+    # Group 3 assessment objectives as named in the public subject briefs; provisional until checked in the guide.
+    g3_aos = ['AO1 Knowledge and understanding', 'AO2 Application and analysis', 'AO3 Synthesis and evaluation',
+              'AO4 Use and application of appropriate skills']
     dp('Economics', G3, [version('Guide first assessed May 2022', first_teaching='2020-08', first_assessment='May 2022',
-                                 topics=['Introduction to economics', 'Microeconomics', 'Macroeconomics', 'The global economy'], sources=['D12'])],
+                                 topics=['Introduction to economics', 'Microeconomics', 'Macroeconomics', 'The global economy'],
+                                 aos=g3_aos, sources=['D12'])],
        sources=('D1', 'D2', 'D12'))
     dp('Business management', G3, [version('Guide first assessed May 2024', first_teaching='2022-08', first_assessment='May 2024',
                                            topics=['Introduction to business management', 'Human resource management', 'Finance and accounts',
-                                                   'Marketing', 'Operations management'], sources=['D12'])],
+                                                   'Marketing', 'Operations management'], aos=g3_aos, sources=['D12'])],
        sources=('D1', 'D2', 'D12'))
     for course in ('Digital society', 'Geography', 'Philosophy', 'Social and cultural anthropology'):
         dp(course, G3, [version('Current guide', notes='Confirm the guide edition and topics for your exam session.', sources=['D12'])],

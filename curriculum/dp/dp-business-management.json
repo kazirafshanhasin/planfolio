@@ -27,7 +27,12 @@
     "Operations management"
    ],
    "topicsStatus": "provisional",
-   "assessmentObjectives": [],
+   "assessmentObjectives": [
+    "AO1 Knowledge and understanding",
+    "AO2 Application and analysis",
+    "AO3 Synthesis and evaluation",
+    "AO4 Use and application of appropriate skills"
+   ],
    "notes": "",
    "sources": [
     "D12"

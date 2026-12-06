@@ -6,6 +6,7 @@ import {
   dataUrlBytes, planfolioLogoBytes, planfolioLogoSrc,
 } from '../services/exportOptions.js';
 import { printDocument } from '../services/print.js';
+import { APP } from '../config.js';
 
 let job = null; // { kind: 'docx'|'pdf', view: () => { text, meta, what }, fileName: () => string, download }
 
@@ -65,7 +66,7 @@ async function run() {
         planfolioLogo,
       });
       download(blob, `${fileName()}.docx`);
-      toast(o.planfolioLogo && !planfolioLogo ? 'Word file downloaded, without the Planfolio logo, which did not load.' : 'Word file downloaded.');
+      toast(o.planfolioLogo && !planfolioLogo ? `Word file downloaded, without the ${APP.name} logo, which did not load.` : 'Word file downloaded.');
     } catch (e) {
       toast('The Word file could not be made. Try Copy instead.');
       console.error(e);

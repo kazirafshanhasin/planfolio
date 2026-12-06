@@ -1,6 +1,6 @@
 import { $, $$, el } from '../lib/dom.js';
 import { S, prefs, emit } from '../state.js';
-import { GEMINI } from '../config.js';
+import { GEMINI, APP } from '../config.js';
 import { getKey, saveKey, removeKey, keyPlace } from '../services/keyStore.js';
 import { listModels } from '../services/gemini.js';
 
@@ -69,7 +69,7 @@ export function initAiConnection() {
     $('#keyIn').value = '';
     $('#keyIn').placeholder = 'Paste your key';
     $('#keyStatus').className = 'status';
-    $('#keyStatus').textContent = 'Key removed. Planfolio is in demo mode.';
+    $('#keyStatus').textContent = `Key removed. ${APP.name} is in demo mode.`;
     keyUI();
     emit('key');
   });

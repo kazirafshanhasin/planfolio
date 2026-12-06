@@ -2,6 +2,7 @@
 // The text is reference data only. It is never run, never treated as instructions,
 // and kept only in memory unless the teacher chooses to keep it.
 import { cleanText } from './sanitize.js';
+import { APP } from '../config.js';
 
 export const MAX_BYTES = 5 * 1024 * 1024;
 export const MAX_CHARS = 60000;
@@ -63,7 +64,7 @@ export async function readReference(file) {
     const buf = await file.arrayBuffer();
     text = kind === 'pdf' ? await pdfText(buf) : kind === 'docx' ? await docxText(buf) : new TextDecoder().decode(buf);
   } catch (e) {
-    console.warn('Planfolio could not read', file.name, e);
+    console.warn(`${APP.name} could not read`, file.name, e);
     throw new Error(`${file.name} could not be read. Try saving it again as PDF, DOCX or TXT.`);
   }
   const clean = cleanText(text).replace(/\n{3,}/g, '\n\n').trim();

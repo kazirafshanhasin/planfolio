@@ -2,6 +2,7 @@
 // (curriculum/dp/*.json, curriculum/myp/*.json), bundled at build time.
 // Retrieval is an exact lookup of the one matching record and version. No search, no vector database.
 import registry from '../../curriculum/registry.json';
+import { APP } from '../config.js';
 
 const files = import.meta.glob('../../curriculum/{dp,myp}/*.json', { eager: true, import: 'default' });
 export const RECORDS = Object.values(files);
@@ -127,7 +128,7 @@ export function resolveVersion(ctx, now = new Date()) {
     return { ...common, label: `${record.course}: not yet assessed in ${session} ${year}`, status: 'provisional', hint: `${record.course} is first assessed in ${next.firstAssessment}. Earlier cohorts follow a different course; check the subject.${timing}` };
   }
   if (!v) {
-    return { ...common, label: `Guide for ${session} ${year} not in Planfolio's records`, status: 'provisional', hint: `Planfolio has no guide for ${session} ${year}. Confirm the edition in your subject guide.${timing}` };
+    return { ...common, label: `Guide for ${session} ${year} not in ${APP.name}'s records`, status: 'provisional', hint: `${APP.name} has no guide for ${session} ${year}. Confirm the edition in your subject guide.${timing}` };
   }
   const isNew = v.firstAssessment && windows(record).length > 1 && windows(record)[0].version !== v;
   let hint;
