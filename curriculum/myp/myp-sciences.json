@@ -1,0 +1,51 @@
+{
+ "id": "myp-sciences",
+ "programme": "MYP",
+ "group": "Sciences",
+ "course": "Sciences",
+ "courses": [
+  "Integrated sciences",
+  "Biology",
+  "Chemistry",
+  "Physics"
+ ],
+ "kind": "subject",
+ "levels": [
+  "Not applicable"
+ ],
+ "years": [
+  "MYP 1",
+  "MYP 2",
+  "MYP 3",
+  "MYP 4",
+  "MYP 5"
+ ],
+ "hoursPerYear": 50,
+ "hoursStatus": "verified",
+ "criteria": [
+  "Knowing and understanding",
+  "Inquiring and designing",
+  "Processing and evaluating",
+  "Reflecting on the impacts of science"
+ ],
+ "criteriaStatus": "verified",
+ "frameworks": [
+  {
+   "framework": "Established MYP framework",
+   "status": "verified",
+   "notes": "Default for schools not in the enhanced-planning beta."
+  },
+  {
+   "framework": "Enhanced framework (school confirmed)",
+   "status": "teacher-supplied",
+   "notes": "Beta 2024, full release planned for 2027. Use only when the school confirms adoption; paste its guidance in the brief."
+  }
+ ],
+ "notes": "",
+ "sources": [
+  "M1",
+  "M4"
+ ],
+ "checked": "2026-12-05",
+ "resources": []
+}

@@ -1,0 +1,39 @@
+{
+ "id": "dp-classical-languages",
+ "programme": "DP",
+ "group": "Language acquisition",
+ "course": "Classical languages",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Current guide",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Select Latin or Classical Greek.",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

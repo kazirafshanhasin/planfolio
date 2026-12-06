@@ -1,5 +1,6 @@
 // Shared app state and the one teaching context all ten modules read.
 import { GEMINI } from './config.js';
+import { usualExamYear } from './data/curriculum.js';
 
 export const prefs = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -36,7 +37,7 @@ export function ensureCtx() {
   if (!S.ctx || S.ctx.prog !== S.prog) {
     const keep = S.ctx || {};
     S.ctx = {
-      ...SAMPLE[S.prog], prog: S.prog, framework: 'Established MYP framework', session: 'May', exam: 2027, lpw: 4, marks: 30,
+      ...SAMPLE[S.prog], prog: S.prog, framework: 'Established MYP framework', session: 'May', exam: usualExamYear(SAMPLE[S.prog].year) || 2027, lpw: 4, marks: 30,
       calc: 'Not permitted', lang: keep.lang || 'English', ready: 'Mixed readiness', obj: '', ctx: '', notes: '',
     };
     prefs.set('pf-ctx', S.ctx);

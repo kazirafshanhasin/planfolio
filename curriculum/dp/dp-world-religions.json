@@ -1,0 +1,38 @@
+{
+ "id": "dp-world-religions",
+ "programme": "DP",
+ "group": "Individuals and societies",
+ "course": "World religions",
+ "levels": [
+  "SL"
+ ],
+ "hours": {
+  "SL": 150
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Current guide",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "SL only. The update hub lists religion and society for first assessment May 2029; confirm in the guide.",
+   "sources": [
+    "D12"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2",
+  "D12"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

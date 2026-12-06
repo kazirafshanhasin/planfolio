@@ -1,0 +1,40 @@
+{
+ "id": "dp-social-and-cultural-anthropology",
+ "programme": "DP",
+ "group": "Individuals and societies",
+ "course": "Social and cultural anthropology",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Current guide",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Confirm the guide edition and topics for your exam session.",
+   "sources": [
+    "D12"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2",
+  "D12"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

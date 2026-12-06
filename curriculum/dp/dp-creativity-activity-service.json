@@ -1,0 +1,38 @@
+{
+ "id": "dp-creativity-activity-service",
+ "programme": "DP",
+ "group": "DP core",
+ "course": "Creativity, activity, service",
+ "levels": [
+  "Not applicable"
+ ],
+ "hours": {},
+ "hoursStatus": "provisional",
+ "versions": [
+  {
+   "version": "Current guide",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [
+    "Creativity",
+    "Activity",
+    "Service"
+   ],
+   "topicsStatus": "provisional",
+   "assessmentObjectives": [],
+   "notes": "A completion requirement, not graded. Confirm learning outcomes and evidence rules in the guide.",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

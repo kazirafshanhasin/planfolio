@@ -1,0 +1,37 @@
+{
+ "id": "dp-literature-and-performance",
+ "programme": "DP",
+ "group": "Studies in language and literature",
+ "course": "Literature and performance",
+ "levels": [
+  "SL"
+ ],
+ "hours": {
+  "SL": 150
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Current guide",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "SL only; interdisciplinary (groups 1 and 6).",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

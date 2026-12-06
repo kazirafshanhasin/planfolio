@@ -1,0 +1,55 @@
+{
+ "id": "dp-design-technology",
+ "programme": "DP",
+ "group": "Sciences",
+ "course": "Design technology",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Guide assessed before May 2027",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Outgoing guide. Confirm the last assessment session in your subject guide.",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "version": "Guide first assessed May 2027",
+   "firstTeaching": "2025-08",
+   "firstAssessment": "May 2027",
+   "lastAssessment": null,
+   "status": "verified",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "",
+   "sources": [
+    "D5"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2",
+  "D5"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

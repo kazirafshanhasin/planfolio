@@ -1,0 +1,55 @@
+{
+ "id": "dp-environmental-systems-and-societies",
+ "programme": "DP",
+ "group": "Individuals and societies",
+ "course": "Environmental systems and societies",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Guide assessed before May 2026",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Outgoing guide. Confirm the last assessment session in your subject guide.",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "version": "Guide first assessed May 2026",
+   "firstTeaching": "2024-08",
+   "firstAssessment": "May 2026",
+   "lastAssessment": null,
+   "status": "verified",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Interdisciplinary: counts for group 3 or group 4.",
+   "sources": [
+    "D5"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2",
+  "D5"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

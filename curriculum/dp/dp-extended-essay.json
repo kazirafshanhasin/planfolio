@@ -1,0 +1,51 @@
+{
+ "id": "dp-extended-essay",
+ "programme": "DP",
+ "group": "DP core",
+ "course": "Extended essay",
+ "levels": [
+  "Not applicable"
+ ],
+ "hours": {},
+ "hoursStatus": "provisional",
+ "versions": [
+  {
+   "version": "Guide assessed before May 2027",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Outgoing guide.",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "version": "Guide first assessed May 2027",
+   "firstTeaching": "2025-08",
+   "firstAssessment": "May 2027",
+   "lastAssessment": null,
+   "status": "verified",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Coursework: supervision and feedback only. Confirm word limit, criteria and supervision rules in the guide.",
+   "sources": [
+    "D5"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D5",
+  "C1"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

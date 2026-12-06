@@ -9,7 +9,7 @@ import { S, prefs, ensureCtx, emit } from '../state.js';
 import { T, demoFor, runChecks, docTitle } from '../modules/index.js';
 import { buildPrompt } from '../modules/prompts.js';
 import { paperQuestions } from '../modules/shared.js';
-import { resolveVersion } from '../data/curriculum.js';
+import { resolveVersion, stampMarkdown } from '../data/curriculum.js';
 import { getKey, scrubKey } from '../services/keyStore.js';
 import { generate as geminiGenerate } from '../services/gemini.js';
 import { cleanMarkdown } from '../services/sanitize.js';
@@ -244,6 +244,7 @@ async function generate() {
     } else {
       text = demoFor(S.tool, c, parent);
     }
+    if (!/^## Curriculum record/m.test(text)) text = `${text.trimEnd()}\n${stampMarkdown(c)}`;
     if (cur()) snapshot();
     S.results[rk()] = { text, mode, ctx: c, model: S.model, date: today(), parent, parentTitle: parent?.title };
     S.audience = 'teacher';
@@ -335,7 +336,9 @@ function acceptProposal() {
   const p = S.proposal;
   const r = cur();
   if (!p || !r || p.loading) return;
-  const next = p.whole ? (r.text === p.oldText ? p.newText : null) : replaceSection(r.text, p.oldText, p.newText);
+  let next = p.whole ? (r.text === p.oldText ? p.newText : null) : replaceSection(r.text, p.oldText, p.newText);
+  // A rewritten whole document keeps its curriculum stamp.
+  if (next !== null && p.whole && !/^## Curriculum record/m.test(next)) next = `${next.trimEnd()}\n${stampMarkdown({ ...r.ctx, ...(p.ctxPatch || {}) })}`;
   if (next === null) {
     toast('That part has changed since this proposal was made, so it was not replaced. Ask for the change again.');
     S.proposal = null;
@@ -434,5 +437,5 @@ export async function initTool() {
 export function seedFirstDraft() {
   if (S.results[rk('lesson')]) return;
   const c = { ...ensureCtx(), qty: S.qty.lesson || 5 };
-  S.results[rk('lesson')] = { text: demoFor('lesson', c, null), mode: 'demo', ctx: c, date: today() };
+  S.results[rk('lesson')] = { text: `${demoFor('lesson', c, null).trimEnd()}\n${stampMarkdown(c)}`, mode: 'demo', ctx: c, date: today() };
 }

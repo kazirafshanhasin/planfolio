@@ -1,0 +1,40 @@
+{
+ "id": "dp-theory-of-knowledge",
+ "programme": "DP",
+ "group": "DP core",
+ "course": "Theory of knowledge",
+ "levels": [
+  "Not applicable"
+ ],
+ "hours": {
+  "total": 100
+ },
+ "hoursStatus": "provisional",
+ "versions": [
+  {
+   "version": "Guide first assessed May 2022",
+   "firstTeaching": "2020-08",
+   "firstAssessment": "May 2022",
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [
+    "Core theme: knowledge and the knower",
+    "Optional themes: knowledge and technology, language, politics, religion, indigenous societies",
+    "Areas of knowledge: history, the human sciences, the natural sciences, mathematics, the arts"
+   ],
+   "topicsStatus": "provisional",
+   "assessmentObjectives": [],
+   "notes": "Assessment: exhibition and essay on a prescribed title. Coursework: supervision and feedback only.",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

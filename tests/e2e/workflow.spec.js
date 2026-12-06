@@ -80,3 +80,34 @@ test('donation dialog opens only on request and closes with Escape', async ({ pa
   await page.keyboard.press('Escape');
   await expect(page.locator('#donate')).toBeHidden();
 });
+
+test('every draft carries the curriculum stamp, teacher view only', async ({ page }) => {
+  await page.goto('./');
+  await page.click('.seg button[data-prog=DP]');
+  await page.goto('./#summative');
+  await page.fill('#fExam', '2029');
+  await page.click('#genBtn');
+  await expect(page.locator('#doc')).toContainText('Curriculum record');
+  await expect(page.locator('#doc')).toContainText('Guide first assessed May 2029');
+  await expect(page.locator('#doc')).toContainText('https://www.ibo.org/');
+  await page.click('#audTabs [data-aud=student]');
+  await expect(page.locator('#doc')).not.toContainText('Curriculum record');
+});
+
+test('the version hint follows the exam session, and the curriculum page reads the records', async ({ page }) => {
+  await page.goto('./');
+  await page.click('.seg button[data-prog=DP]');
+  await page.goto('./#lesson-plan');
+  await page.fill('#fExam', '2028');
+  await page.selectOption('#fSession', 'November');
+  await expect(page.locator('#verHint')).toContainText('last assessment November 2028');
+  await page.selectOption('#fSession', 'May');
+  await page.fill('#fExam', '2029');
+  await page.locator('#fExam').dispatchEvent('input');
+  await expect(page.locator('#verHint')).toContainText('first assessment May 2029');
+  await page.goto('./#curriculum');
+  await expect(page.locator('#recordNote')).toContainText('DP course records');
+  await expect(page.locator('#transTable')).toContainText('Mathematics: analysis and approaches');
+  await expect(page.locator('#transTable')).toContainText('November 2028');
+  await expect(page.locator('#projTable')).toContainText('Personal project');
+});

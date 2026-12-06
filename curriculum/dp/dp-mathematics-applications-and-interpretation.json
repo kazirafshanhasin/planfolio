@@ -1,0 +1,71 @@
+{
+ "id": "dp-mathematics-applications-and-interpretation",
+ "programme": "DP",
+ "group": "Mathematics",
+ "course": "Mathematics: applications and interpretation",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Guide first assessed May 2021",
+   "firstTeaching": "2019-08",
+   "firstAssessment": "May 2021",
+   "lastAssessment": "November 2028",
+   "status": "verified",
+   "topics": [
+    "Number and algebra",
+    "Functions",
+    "Geometry and trigonometry",
+    "Statistics and probability",
+    "Calculus"
+   ],
+   "topicsStatus": "provisional",
+   "assessmentObjectives": [
+    "Knowledge and understanding",
+    "Problem solving",
+    "Communication and interpretation",
+    "Technology",
+    "Reasoning",
+    "Inquiry approaches"
+   ],
+   "notes": "Window: last assessment November 2028 is verified; first assessment May 2021 is from the public brief.",
+   "sources": [
+    "D6",
+    "D8"
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "version": "Guide first assessed May 2029",
+   "firstTeaching": "2027-08",
+   "firstAssessment": "May 2029",
+   "lastAssessment": null,
+   "status": "verified",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Reduced content, revised examination mark totals and exploration criteria. Topic list: confirm in the new guide.",
+   "sources": [
+    "D5",
+    "D6",
+    "D8"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D2",
+  "D6",
+  "D8"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

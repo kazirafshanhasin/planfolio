@@ -1,0 +1,55 @@
+{
+ "id": "dp-language-b",
+ "programme": "DP",
+ "group": "Language acquisition",
+ "course": "Language B",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Guide assessed before May 2029",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Outgoing guide. Confirm the last assessment session in your subject guide.",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "version": "Guide first assessed May 2029",
+   "firstTeaching": "2027-08",
+   "firstAssessment": "May 2029",
+   "lastAssessment": null,
+   "status": "verified",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Select the actual language and eligible level.",
+   "sources": [
+    "D5"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2",
+  "D5"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

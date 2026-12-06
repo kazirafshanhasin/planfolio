@@ -1,0 +1,46 @@
+{
+ "id": "dp-physics",
+ "programme": "DP",
+ "group": "Sciences",
+ "course": "Physics",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Guide first assessed May 2025",
+   "firstTeaching": "2023-08",
+   "firstAssessment": "May 2025",
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [
+    "Space, time and motion",
+    "The particulate nature of matter",
+    "Wave behaviour",
+    "Fields",
+    "Nuclear and quantum physics"
+   ],
+   "topicsStatus": "provisional",
+   "assessmentObjectives": [],
+   "notes": "Practical work and the collaborative sciences project: confirm requirements in the guide.",
+   "sources": [
+    "D13"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2",
+  "D13"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

@@ -1,0 +1,57 @@
+{
+ "id": "dp-history",
+ "programme": "DP",
+ "group": "Individuals and societies",
+ "course": "History",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Guide assessed before May 2028",
+   "firstTeaching": null,
+   "firstAssessment": null,
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "Outgoing guide. Confirm the last assessment session in your subject guide.",
+   "sources": [
+    "D1"
+   ],
+   "checked": "2026-12-05"
+  },
+  {
+   "version": "Guide first assessed May 2028",
+   "firstTeaching": "2026-08",
+   "firstAssessment": "May 2028",
+   "lastAssessment": null,
+   "status": "verified",
+   "topics": [],
+   "topicsStatus": "none",
+   "assessmentObjectives": [],
+   "notes": "",
+   "sources": [
+    "D5",
+    "D14"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2",
+  "D5",
+  "D14"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

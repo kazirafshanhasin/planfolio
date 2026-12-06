@@ -1,0 +1,45 @@
+{
+ "id": "dp-economics",
+ "programme": "DP",
+ "group": "Individuals and societies",
+ "course": "Economics",
+ "levels": [
+  "SL",
+  "HL"
+ ],
+ "hours": {
+  "SL": 150,
+  "HL": 240
+ },
+ "hoursStatus": "verified",
+ "versions": [
+  {
+   "version": "Guide first assessed May 2022",
+   "firstTeaching": "2020-08",
+   "firstAssessment": "May 2022",
+   "lastAssessment": null,
+   "status": "provisional",
+   "topics": [
+    "Introduction to economics",
+    "Microeconomics",
+    "Macroeconomics",
+    "The global economy"
+   ],
+   "topicsStatus": "provisional",
+   "assessmentObjectives": [],
+   "notes": "",
+   "sources": [
+    "D12"
+   ],
+   "checked": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "D1",
+  "D2",
+  "D12"
+ ],
+ "checked": "2026-12-05",
+ "notes": "",
+ "resources": []
+}

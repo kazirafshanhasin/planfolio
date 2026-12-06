@@ -1,7 +1,7 @@
 {
- "schema": 1,
+ "schema": 2,
  "checked": "2026-12-05",
- "note": "Public facts only. No text copied from restricted IB guides. Criterion strands, descriptors and syllabus wording come from each school's authorised guides.",
+ "note": "Index of programmes, subject groups and sources. Course facts live in one record per course in curriculum/dp and curriculum/myp. Public facts only; no text copied from restricted IB guides.",
  "programmes": {
   "MYP": {
    "years": [
@@ -15,7 +15,6 @@
     "Established MYP framework",
     "Enhanced framework (school confirmed)"
    ],
-   "hoursPerGroupPerYear": 50,
    "groups": [
     {
      "id": "myp-langlit",
@@ -23,12 +22,6 @@
      "subjects": [
       "Language and literature",
       "Other / custom"
-     ],
-     "criteria": [
-      "Analysing",
-      "Organizing",
-      "Producing text",
-      "Using language"
      ]
     },
     {
@@ -39,14 +32,7 @@
       "French acquisition",
       "Spanish acquisition",
       "Other / custom"
-     ],
-     "criteria": [
-      "Listening",
-      "Reading",
-      "Speaking",
-      "Writing"
-     ],
-     "note": "A language acquisition phase is not the same as an MYP year."
+     ]
     },
     {
      "id": "myp-ins",
@@ -57,12 +43,6 @@
       "Geography",
       "Economics",
       "Other / custom"
-     ],
-     "criteria": [
-      "Knowing and understanding",
-      "Investigating",
-      "Communicating",
-      "Thinking critically"
      ]
     },
     {
@@ -74,12 +54,6 @@
       "Chemistry",
       "Physics",
       "Other / custom"
-     ],
-     "criteria": [
-      "Knowing and understanding",
-      "Inquiring and designing",
-      "Processing and evaluating",
-      "Reflecting on the impacts of science"
      ]
     },
     {
@@ -88,16 +62,6 @@
      "subjects": [
       "Mathematics",
       "Other / custom"
-     ],
-     "levels": [
-      "Standard",
-      "Extended"
-     ],
-     "criteria": [
-      "Knowing and understanding",
-      "Investigating patterns",
-      "Communicating",
-      "Applying mathematics in real-life contexts"
      ]
     },
     {
@@ -110,12 +74,6 @@
       "Dance",
       "Media arts",
       "Other / custom"
-     ],
-     "criteria": [
-      "Investigating",
-      "Developing",
-      "Creating/performing",
-      "Evaluating"
      ]
     },
     {
@@ -123,12 +81,6 @@
      "name": "Physical and health education",
      "subjects": [
       "Physical and health education"
-     ],
-     "criteria": [
-      "Knowing and understanding",
-      "Planning for performance",
-      "Applying and performing",
-      "Reflecting and improving performance"
      ]
     },
     {
@@ -138,12 +90,6 @@
       "Digital design",
       "Product design",
       "Other / custom"
-     ],
-     "criteria": [
-      "Inquiring and analysing",
-      "Developing ideas",
-      "Creating the solution",
-      "Evaluating"
      ]
     },
     {
@@ -154,9 +100,7 @@
       "Personal project",
       "Community project",
       "Service as action"
-     ],
-     "criteria": null,
-     "note": "Use the interdisciplinary or project criteria from your guide; do not reuse ordinary subject criteria A to D."
+     ]
     }
    ]
   },
@@ -165,11 +109,6 @@
     "DP 1",
     "DP 2"
    ],
-   "hours": {
-    "SL": 150,
-    "HL": 240,
-    "Theory of knowledge": 100
-   },
    "groups": [
     {
      "id": "dp-g1",
@@ -179,9 +118,6 @@
       "Language A: language and literature",
       "Literature and performance",
       "Other / custom"
-     ],
-     "slOnly": [
-      "Literature and performance"
      ]
     },
     {
@@ -192,9 +128,6 @@
       "Language ab initio",
       "Classical languages",
       "Other / custom"
-     ],
-     "slOnly": [
-      "Language ab initio"
      ]
     },
     {
@@ -211,11 +144,9 @@
       "Psychology",
       "Social and cultural anthropology",
       "World religions",
+      "Religion and society",
       "Environmental systems and societies",
       "Other / custom"
-     ],
-     "slOnly": [
-      "World religions"
      ]
     },
     {
@@ -261,63 +192,6 @@
      ],
      "noLevel": true,
      "coursework": true
-    }
-   ],
-   "transitions": [
-    {
-     "courses": [
-      "Environmental systems and societies",
-      "Global politics",
-      "Sports, exercise and health science"
-     ],
-     "firstTeaching": "2024-08",
-     "firstAssessment": "May 2026",
-     "year": 2026,
-     "status": "verified"
-    },
-    {
-     "courses": [
-      "Computer science",
-      "Design technology",
-      "Psychology",
-      "Visual arts",
-      "Extended essay"
-     ],
-     "firstTeaching": "2025-08",
-     "firstAssessment": "May 2027",
-     "year": 2027,
-     "status": "verified"
-    },
-    {
-     "courses": [
-      "History"
-     ],
-     "firstTeaching": "2026-08",
-     "firstAssessment": "May 2028",
-     "year": 2028,
-     "status": "verified"
-    },
-    {
-     "courses": [
-      "Dance",
-      "Language ab initio",
-      "Language B",
-      "Religion and society",
-      "Mathematics: analysis and approaches",
-      "Mathematics: applications and interpretation"
-     ],
-     "firstTeaching": "2027-08",
-     "firstAssessment": "May 2029",
-     "year": 2029,
-     "status": "verified",
-     "lastAssessmentOfOutgoing": {
-      "Mathematics: analysis and approaches": "November 2028",
-      "Mathematics: applications and interpretation": "November 2028"
-     },
-     "notes": {
-      "Mathematics: analysis and approaches": "Reduced content, revised paper totals and exploration criteria. The 2029 SL papers have 75 marks rather than 80.",
-      "Mathematics: applications and interpretation": "Reduced content, revised paper totals and exploration criteria."
-     }
     }
    ]
   }

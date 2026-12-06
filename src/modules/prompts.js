@@ -1,7 +1,7 @@
 // Builds the Gemini request for any module from separate parts:
 // system rules, curriculum context, teacher brief, output format, validation rules and reference data.
 import { T, schemaFor } from './index.js';
-import { resolveVersion, criteriaOf, dpHours, transitionFor } from '../data/curriculum.js';
+import { resolveVersion, criteriaOf, dpHours, sourceById } from '../data/curriculum.js';
 import { isCoursework } from './shared.js';
 
 export function systemRules(c) {
@@ -20,19 +20,28 @@ export function systemRules(c) {
   ].join('\n');
 }
 
+/** Facts from the one matching curriculum record, each labelled with how sure Planfolio is of it. */
 export function curriculumContext(c) {
   const v = resolveVersion(c);
-  const lines = [`Programme: ${c.prog}`, `Curriculum version: ${v.label} (${v.status})`];
+  const r = v.record;
+  const lines = [`Programme: ${c.prog}`, `Curriculum version: ${v.label} (${v.status})`, `Version note: ${v.hint}`];
   if (c.prog === 'MYP') {
-    const crit = criteriaOf(c.group);
-    if (crit) lines.push(`Criteria for ${c.group}: ${crit.map((x, j) => `${'ABCD'[j]} ${x}`).join('; ')}. Strands and descriptors: confirm in the guide.`);
-    else lines.push('Use the interdisciplinary or project criteria from the guide; do not reuse subject criteria A to D.');
+    const crit = r?.kind === 'subject' ? criteriaOf(c.group) : r?.criteria;
+    if (crit && r?.kind === 'subject') lines.push(`Criteria for ${c.group}: ${crit.map((x, j) => `${'ABCD'[j]} ${x}`).join('; ')}. Strands and descriptors: confirm in the guide.`);
+    else if (crit) lines.push(`${r.course} criteria (${r.criteriaStatus}): ${crit.map((x, j) => `${'ABCD'[j]} ${x}`).join('; ')}. Do not reuse subject criteria A to D.`);
+    else lines.push('No criteria apply or they come from the school; do not reuse subject criteria A to D.');
+    if (r?.hoursPerYear) lines.push(`Teaching time: at least ${r.hoursPerYear} hours per subject group per year.`);
   } else {
     const h = dpHours(c.level, c.subject);
     if (h) lines.push(`Teaching hours guidance: ${h} h across both years.`);
-    const t = transitionFor(c.subject);
-    if (t) lines.push(`Syllabus change: new guide first assessed ${t.firstAssessment}. This cohort (${c.session} ${c.exam}) uses the ${Number(c.exam) >= t.year ? 'new' : 'outgoing'} guide.`);
+    const ver = v.version;
+    if (ver?.topics?.length) lines.push(`Topics in this guide (${ver.topicsStatus}: confirm wording and references in the guide): ${ver.topics.join('; ')}.`);
+    if (ver?.assessmentObjectives?.length) lines.push(`Assessment objectives (${ver.topicsStatus}): ${ver.assessmentObjectives.join('; ')}.`);
+    if (ver?.notes) lines.push(`Guide note: ${ver.notes}`);
   }
+  if (r?.notes) lines.push(`Course note: ${r.notes}`);
+  const srcs = (v.sources || []).map(sourceById).filter(Boolean).map((s) => s.title);
+  if (srcs.length) lines.push(`Sources: ${srcs.join('; ')}.`);
   if (isCoursework(c)) lines.push('This is coursework: give planning, supervision and feedback guidance only. Never write work a student could submit.');
   return lines.join('\n');
 }

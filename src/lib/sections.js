@@ -33,7 +33,7 @@ export function replaceSection(doc, oldText, newText) {
 }
 
 // Headings that belong to the teacher only.
-const TEACHER_ONLY = /^(Teacher markscheme|Markscheme|Blueprint|Teacher review|Teacher notes|Answers?|Answer key|Expected responses?)\b/i;
+const TEACHER_ONLY = /^(Teacher markscheme|Markscheme|Blueprint|Teacher review|Teacher notes|Answers?|Answer key|Expected responses?|Curriculum record)\b/i;
 const MARKSCHEME = /^(Teacher markscheme|Markscheme|Answers?|Answer key)\b/i;
 
 /** Which audience views a tool's document supports. */

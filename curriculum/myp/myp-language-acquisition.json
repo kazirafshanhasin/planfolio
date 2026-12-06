@@ -1,0 +1,50 @@
+{
+ "id": "myp-language-acquisition",
+ "programme": "MYP",
+ "group": "Language acquisition",
+ "course": "Language acquisition",
+ "courses": [
+  "English acquisition",
+  "French acquisition",
+  "Spanish acquisition"
+ ],
+ "kind": "subject",
+ "levels": [
+  "Not applicable"
+ ],
+ "years": [
+  "MYP 1",
+  "MYP 2",
+  "MYP 3",
+  "MYP 4",
+  "MYP 5"
+ ],
+ "hoursPerYear": 50,
+ "hoursStatus": "verified",
+ "criteria": [
+  "Listening",
+  "Reading",
+  "Speaking",
+  "Writing"
+ ],
+ "criteriaStatus": "verified",
+ "frameworks": [
+  {
+   "framework": "Established MYP framework",
+   "status": "verified",
+   "notes": "Default for schools not in the enhanced-planning beta."
+  },
+  {
+   "framework": "Enhanced framework (school confirmed)",
+   "status": "teacher-supplied",
+   "notes": "Beta 2024, full release planned for 2027. Use only when the school confirms adoption; paste its guidance in the brief."
+  }
+ ],
+ "notes": "Phases 1 to 6 are not the same as MYP years.",
+ "sources": [
+  "M1",
+  "M4"
+ ],
+ "checked": "2026-12-05",
+ "resources": []
+}
