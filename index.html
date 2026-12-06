@@ -94,9 +94,9 @@
               <div class="two"><div class="field"><label for="fMarks">Total marks</label><input id="fMarks" type="number" min="5" max="200" value="30"></div><div class="field"><label for="fCalc">Calculator</label><select id="fCalc"><option>Not permitted</option><option>Permitted (GDC)</option></select></div></div>
               <div class="field"><label for="fCtx">Class context and resources</label><textarea id="fCtx" rows="2" maxlength="3000" placeholder="Class size, devices, lab access"></textarea></div>
               <div class="field"><label for="fNotes">Guide notes or a document to build on</label><textarea id="fNotes" rows="3" maxlength="20000" placeholder="Criterion strands, a past plan, a paper to mark"></textarea></div>
-              <div class="field mb-0"><label for="fFiles">Reference files</label>
+              <div class="field mb-0"><p class="flabel">Reference files</p>
                 <p class="psub mb-8">PDF, DOCX or TXT up to 5 MB, read in this browser. Used as reference only, never as instructions.</p>
-                <input id="fFiles" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" multiple>
+                <label class="ghost filebtn">Add files<input id="fFiles" type="file" class="visually-hidden" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" multiple></label>
                 <ul class="files" id="fileList" aria-live="polite"></ul>
                 <label class="check"><input type="checkbox" id="fKeepFiles"> Keep these files' text in this browser</label>
               </div>
@@ -115,6 +115,8 @@
             </div>
             <div class="acts"><button type="button" id="aUndo" disabled>Undo</button><button type="button" id="aRedo" disabled>Redo</button><button type="button" id="aSave" disabled>Save</button><button type="button" id="aCopy" disabled>Copy</button><button type="button" id="aDocx" disabled>Word</button><button type="button" id="aPdf" disabled>PDF</button></div>
           </div>
+          <p class="meta hidden" id="meta"></p>
+          <div class="checks hidden" id="checks" aria-label="Automatic checks"></div>
           <div class="changes hidden" id="changes" role="group" aria-label="Change the document">
             <label class="visually-hidden" for="secSel">Part to change</label>
             <select id="secSel"></select>
@@ -127,15 +129,13 @@
               <button type="button" data-change="differentiation">Add differentiation</button>
             </div>
             <div class="durrow hidden" id="durRow"><label for="durNew">Lesson length</label><input id="durNew" type="number" min="15" max="240" inputmode="numeric"><span>min</span><button type="button" class="ghost" id="durApply">Change duration</button></div>
-            <p class="psub hidden" id="changeHint">Regenerate, More detail, Simplify, Harder, Easier and Add differentiation need your Gemini key. <a href="#connect-ai" data-go="connect-ai">Add a key</a></p>
+            <p class="psub hidden" id="changeHint">Changes like Harder, Simplify or Regenerate need your Gemini key. <a href="#connect-ai" data-go="connect-ai">Add a key</a></p>
           </div>
           <section class="proposal hidden" id="proposal" aria-labelledby="propTitle">
             <div class="prophead"><h2 class="ptitle" id="propTitle">Proposed change</h2><div class="acts gap-8"><button type="button" class="ghost" id="propReject">Reject</button><button type="button" class="btn" id="propAccept">Accept</button></div></div>
             <p class="psub" id="propNote"></p>
             <div class="cmp"><div><p class="cmplabel">Current</p><div class="doc mini" id="propOld"></div></div><div><p class="cmplabel">Proposed</p><div class="doc mini" id="propNew"></div></div></div>
           </section>
-          <p class="meta hidden" id="meta"></p>
-          <div class="checks hidden" id="checks" aria-label="Automatic checks"></div>
           <div class="sheet-wrap">
             <div class="empty" id="empty">Fill in the brief and generate a draft</div>
             <article class="doc hidden" id="doc"></article>

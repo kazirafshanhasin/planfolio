@@ -105,9 +105,10 @@ test('privacy notice appears before the first AI request, and Cancel sends nothi
   await expect(page.locator('#privacy')).toBeHidden(); // asked once only
 });
 
-test('AI controls are disabled without a key, with a pointer to add one', async ({ page }) => {
+test('AI controls are hidden without a key, with a pointer to add one', async ({ page }) => {
   await page.goto('./#lesson-plan');
-  await expect(page.locator('[data-change=harder]')).toBeDisabled();
+  await expect(page.locator('[data-change=harder]')).toBeHidden();
+  await expect(page.locator('#secSel')).toBeHidden();
   await expect(page.locator('#changeHint')).toContainText('need your Gemini key');
   await expect(page.locator('#durApply')).toBeEnabled();
 });

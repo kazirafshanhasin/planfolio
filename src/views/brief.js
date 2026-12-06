@@ -109,7 +109,7 @@ async function addFiles(files) {
       const ref = { id: newId(), ...(await readReference(f)) };
       S.uploads.push(ref);
       if ($('#fKeepFiles').checked) await putRef(ref);
-      $('#fStatus').textContent = `${f.name} added as reference.`;
+      $('#fStatus').textContent = `${f.name} added as reference`;
     } catch (e) {
       $('#fStatus').textContent = e.message;
     }

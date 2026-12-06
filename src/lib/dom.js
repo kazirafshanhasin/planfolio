@@ -10,10 +10,13 @@ export function el(tag, text, className) {
 }
 
 let toastTimer;
+/** One-sentence status lines are captions: no trailing full stop. Longer messages keep their punctuation. */
+export const caption = (m) => (/[.!?]\s/.test(String(m)) ? String(m) : String(m).replace(/\.$/, ''));
+
 export function toast(message) {
   const t = $('#toast');
   if (!t) return;
-  t.textContent = message;
+  t.textContent = caption(message);
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 4200);

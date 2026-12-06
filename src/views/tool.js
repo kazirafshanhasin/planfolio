@@ -130,7 +130,10 @@ export function showResult({ keepMode = false } = {}) {
   $('#changes').classList.toggle('hidden', edit || S.audience !== 'teacher');
   fillSections(r);
   const key = !!getKey();
-  $$('#changeBtns button').forEach((b) => { b.disabled = !key || S.busy; b.title = key ? '' : 'Needs your Gemini key'; });
+  $$('#changeBtns button').forEach((b) => { b.disabled = S.busy; });
+  // Without a key the AI changes are hidden, not shown greyed out; one line says how to get them.
+  $('#changeBtns').classList.toggle('hidden', !key);
+  $('#secSel').classList.toggle('hidden', !key);
   $('#changeHint').classList.toggle('hidden', key);
   const dur = durationTools.includes(S.tool);
   $('#durRow').classList.toggle('hidden', !dur);

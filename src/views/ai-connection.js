@@ -17,7 +17,7 @@ function fillModels() {
 export function keyUI() {
   const k = getKey();
   $('#aiChip').classList.toggle('on', !!k);
-  $('#aiChip span').textContent = k ? `Gemini · ${S.model}` : 'Demo mode';
+  $('#aiChip span').textContent = k ? S.model : 'Demo mode';
   $('#keyCallout')?.classList.toggle('hidden', !!k);
   if (k && !$('#keyIn').value) $('#keyIn').placeholder = `Key saved: ••••${k.slice(-4)}`;
   const place = keyPlace();
