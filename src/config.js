@@ -3,6 +3,7 @@
 export const APP = {
   name: 'Planfolio',
   version: '0.1.0',
+  author: { name: 'Kazi Rafshan Hasin', url: 'https://www.linkedin.com/in/iamkrafshan' },
 };
 
 export const GEMINI = {

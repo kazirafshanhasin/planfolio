@@ -16,6 +16,7 @@ import { initSaved, renderSaved, updateCount } from './views/saved.js';
 import { initAiConnection, keyUI } from './views/ai-connection.js';
 import { initCurriculum } from './views/curriculum.js';
 import { initDonate } from './views/donate.js';
+import { APP } from './config.js';
 
 useKatex(katex);
 
@@ -102,7 +103,19 @@ function initTheme() {
   });
 }
 
+/** "Made by" credit, filled from config so the name and link live in one place. */
+function initCredit() {
+  $$('[data-credit]').forEach((n) => {
+    const a = el('a', APP.author.name);
+    a.href = APP.author.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    n.replaceChildren(document.createTextNode('Made by '), a);
+  });
+}
+
 function boot() {
+  initCredit();
   initTheme();
   buildNav();
   initTool();

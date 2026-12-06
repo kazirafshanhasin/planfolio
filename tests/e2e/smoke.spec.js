@@ -37,10 +37,20 @@ test('logo follows the theme toggle and switches to the mark under 900px', async
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('./');
   const visibleLogo = () => page.evaluate(() => [...document.querySelectorAll('.brand img')].find((i) => i.getBoundingClientRect().width > 0).currentSrc.split('/').pop());
-  expect(await visibleLogo()).toBe('logo-light.svg');
+  // A <picture> loads its new source asynchronously, so wait for currentSrc to change.
+  await expect.poll(visibleLogo).toBe('logo-light.svg');
   await page.click('#themeBtn');
-  expect(await visibleLogo()).toBe('logo-dark.svg');
+  await expect.poll(visibleLogo).toBe('logo-dark.svg');
   await page.setViewportSize({ width: 390, height: 844 });
-  expect(await visibleLogo()).toBe('mark-dark.svg');
+  await expect.poll(visibleLogo).toBe('mark-dark.svg');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+});
+
+test('credits the maker with a LinkedIn link in the footer and on Help', async ({ page }) => {
+  await page.goto('./#help');
+  const links = page.locator('[data-credit] a');
+  await expect(links).toHaveCount(2);
+  await expect(links.first()).toHaveAttribute('href', 'https://www.linkedin.com/in/iamkrafshan');
+  await expect(links.first()).toHaveAttribute('rel', 'noopener noreferrer');
+  await expect(page.locator('#v-help [data-credit]')).toHaveText('Made by Kazi Rafshan Hasin');
 });
