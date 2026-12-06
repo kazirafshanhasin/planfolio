@@ -1,129 +1,141 @@
 // The shared workspace used by all ten modules: planning brief on the left, the document page on the right.
+// Changes to a draft are proposals the teacher accepts or rejects; nothing overwrites their edits silently.
 import { $, $$, el, toast } from '../lib/dom.js';
 import { render } from '../lib/markdown.js';
 import { today, wordCount, safeFileName } from '../lib/text.js';
+import { splitSections, replaceSection, audiencesFor, viewFor } from '../lib/sections.js';
+import { changeDuration, durationTools } from '../lib/duration.js';
 import { S, prefs, ensureCtx, emit } from '../state.js';
-import { T, demoFor, runChecks } from '../modules/index.js';
+import { T, demoFor, runChecks, docTitle } from '../modules/index.js';
 import { buildPrompt } from '../modules/prompts.js';
-import { groupNames, subjectsOf, yearsOf, levelsOf, resolveVersion } from '../data/curriculum.js';
-import { getKey } from '../services/keyStore.js';
+import { paperQuestions } from '../modules/shared.js';
+import { resolveVersion } from '../data/curriculum.js';
+import { getKey, scrubKey } from '../services/keyStore.js';
 import { generate as geminiGenerate } from '../services/gemini.js';
 import { cleanMarkdown } from '../services/sanitize.js';
 import { putDoc } from '../services/storage.js';
 import { printDocument } from '../services/print.js';
+import { readCtx, writeCtx, saveCtx, initBrief } from './brief.js';
+
+export { readCtx, saveCtx };
 
 /** Drafts are kept per programme and tool, so an MYP draft never shows under DP. */
 export const rk = (tool = S.tool, prog = S.prog) => `${prog}:${tool}`;
+const cur = () => S.results[rk()];
 
-// ---------- brief <-> context ----------
-function opts(id, list, val) {
-  const s = $(id);
-  s.replaceChildren(...list.map((x) => el('option', x)));
-  if (list.includes(val)) s.value = val;
+// ---------- drafts survive a refresh ----------
+let persistTimer;
+function persistDrafts() {
+  clearTimeout(persistTimer);
+  persistTimer = setTimeout(() => {
+    const safe = {};
+    for (const [k, r] of Object.entries(S.results)) {
+      safe[k] = { ...r, text: scrubKey(r.text), parent: r.parent ? { ...r.parent, text: scrubKey(r.parent.text).slice(0, 40000) } : null };
+    }
+    if (!prefs.set('pf-drafts', safe)) toast('This browser is full, so the draft will not survive a refresh. Press Save to keep it.');
+  }, 300);
 }
 
-function fillGroups() { opts('#fGroup', groupNames(S.prog), S.ctx.group); fillSubjects(); }
-function fillSubjects() { opts('#fSubject', subjectsOf(S.prog, $('#fGroup').value), S.ctx.subject); fillLevels(); }
-function fillLevels() {
-  const g = $('#fGroup').value, s = $('#fSubject').value;
-  $('#customWrap').classList.toggle('hidden', s !== 'Other / custom');
-  opts('#fYear', yearsOf(S.prog), S.ctx.year);
-  opts('#fLevel', levelsOf(S.prog, g, s), S.ctx.level);
-  $('#mypVer').classList.toggle('hidden', S.prog !== 'MYP');
-  $('#dpVer').classList.toggle('hidden', S.prog !== 'DP');
-  verHint();
+// ---------- undo and redo, per document ----------
+const LIMIT = 40;
+function snapshot(res = cur()) {
+  if (!res) return;
+  S.undo.push({ key: rk(), res: { ...res } });
+  if (S.undo.length > LIMIT) S.undo.shift();
+  S.redo = S.redo.filter((e) => e.key !== rk());
+}
+function step(from, to) {
+  const i = from.map((e) => e.key).lastIndexOf(rk());
+  if (i < 0) return false;
+  const [e] = from.splice(i, 1);
+  to.push({ key: rk(), res: { ...cur() } });
+  S.results[rk()] = e.res;
+  return true;
 }
 
-function verHint() {
-  const c = readCtx();
-  $('#verHint').textContent = resolveVersion(c).hint;
+// ---------- edit mode ----------
+let editBase = null; // text when Edit was opened
+const editing = () => !$('#editor').classList.contains('hidden');
+
+/** Fold any typing in the editor into the draft, as one undo step. */
+function commitEdit() {
+  const r = cur();
+  if (!r || editBase === null) return;
+  const v = $('#editor').value;
+  if (v !== editBase) { snapshot({ ...r, text: editBase }); r.text = v; persistDrafts(); }
+  editBase = v;
 }
 
-const clamp = (v, lo, hi, d) => Math.min(hi, Math.max(lo, Number.isFinite(+v) && v !== '' ? +v : d));
-
-export function readCtx() {
-  const s = $('#fSubject').value;
-  const t = T(S.tool);
-  return {
-    prog: S.prog,
-    group: $('#fGroup').value,
-    subject: s === 'Other / custom' ? $('#fCustom').value.trim() || 'Custom course' : s,
-    year: $('#fYear').value,
-    level: $('#fLevel').value,
-    framework: $('#fFramework').value,
-    session: $('#fSession').value,
-    exam: clamp($('#fExam').value, 2026, 2035, 2027),
-    unit: $('#fUnit').value.trim(),
-    topics: $('#fTopics').value.trim(),
-    dur: clamp($('#fDur').value, 15, 240, 60),
-    qty: clamp($('#fQty').value, 1, t.max, t.def),
-    lpw: clamp($('#fLpw').value, 1, 10, 4),
-    obj: $('#fObj').value.trim(),
-    ready: $('#fReady').value,
-    lang: $('#fLang').value.trim() || 'English',
-    marks: clamp($('#fMarks').value, 5, 200, 30),
-    calc: $('#fCalc').value,
-    ctx: $('#fCtx').value.trim(),
-    notes: $('#fNotes').value.trim(),
-  };
-}
-
-function writeCtx() {
-  const c = S.ctx;
-  fillGroups();
-  if (c.subject && ![...$('#fSubject').options].some((o) => o.value === c.subject) && subjectsOf(S.prog, c.group).includes('Other / custom')) {
-    $('#fSubject').value = 'Other / custom';
-    $('#fCustom').value = c.subject;
-    fillLevels();
+function setMode(edit) {
+  const r = cur();
+  if (!r) return;
+  if (edit) {
+    S.audience = 'teacher';
+    editBase = r.text;
+    $('#editor').value = r.text;
+  } else {
+    commitEdit();
+    editBase = null;
   }
-  const map = [['framework', '#fFramework'], ['session', '#fSession'], ['exam', '#fExam'], ['unit', '#fUnit'], ['topics', '#fTopics'], ['dur', '#fDur'], ['lpw', '#fLpw'], ['obj', '#fObj'], ['ready', '#fReady'], ['lang', '#fLang'], ['marks', '#fMarks'], ['calc', '#fCalc'], ['ctx', '#fCtx'], ['notes', '#fNotes']];
-  for (const [k, id] of map) if (c[k] != null) $(id).value = c[k];
-  verHint();
+  showResult({ keepMode: edit });
 }
 
-export function saveCtx() {
-  const { qty, ...shared } = readCtx();
-  S.ctx = shared;
-  prefs.set('pf-ctx', S.ctx);
-  emit('ctx');
-}
-
-// ---------- workspace ----------
-export function openTool() {
-  const t = T(S.tool);
-  ensureCtx();
-  $('#toolTitle').textContent = t.name;
-  $('#toolDesc').textContent = t.desc;
-  $('#qtyLabel').textContent = t.qty;
-  $('#fQty').max = t.max;
-  $('#fQty').value = S.qty[t.id] || t.def;
-  $('#lpwWrap').classList.toggle('hidden', t.id !== 'annual');
-  $('#progBadge').textContent = S.prog;
-  $('#fStatus').textContent = S.pending && S.pending.tool !== S.tool ? `Building on ${S.pending.title}` : '';
-  writeCtx();
-  showResult();
-}
-
-const metaLine = (r) => {
+// ---------- display ----------
+const metaLine = (r, audience = 'teacher') => {
   const v = resolveVersion(r.ctx);
-  return `${r.mode === 'ai' ? `AI draft (${r.model})` : 'Demo template'} · ${r.ctx.prog} · ${r.ctx.subject} · ${r.ctx.year}${r.ctx.level && r.ctx.level !== 'Not applicable' ? ` · ${r.ctx.level}` : ''} · ${v.label} · ${r.date}${r.parentTitle ? ` · built from ${r.parentTitle}` : ''} · teacher review required`;
+  const aud = audience === 'student' ? ' · student version' : audience === 'markscheme' ? ' · markscheme only' : '';
+  return `${r.mode === 'ai' ? `AI draft (${r.model})` : 'Demo template'} · ${r.ctx.prog} · ${r.ctx.subject} · ${r.ctx.year}${r.ctx.level && r.ctx.level !== 'Not applicable' ? ` · ${r.ctx.level}` : ''} · ${v.label} · ${r.date}${r.parentTitle ? ` · built from ${r.parentTitle}` : ''}${aud} · teacher review required`;
 };
 
-export function showResult() {
-  const r = S.results[rk()];
+function fillSections(r) {
+  const sel = $('#secSel');
+  const prev = sel.value;
+  const secs = splitSections(r.text);
+  sel.replaceChildren(el('option', 'Whole document'), ...secs.map((s) => el('option', s.title)));
+  sel.options[0].value = '-1';
+  secs.forEach((s, i) => { sel.options[i + 1].value = String(i); });
+  if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
+}
+
+export function showResult({ keepMode = false } = {}) {
+  const r = cur();
   const has = !!r;
-  ['#doc', '#meta', '#checks', '#next'].forEach((s) => $(s).classList.toggle('hidden', !has));
+  const edit = has && keepMode && editBase !== null;
+  if (!edit && editBase !== null) { commitEdit(); editBase = null; }
+  ['#meta', '#checks', '#next', '#changes'].forEach((s) => $(s).classList.toggle('hidden', !has));
   $('#empty').classList.toggle('hidden', has);
-  $('#editor').classList.add('hidden');
-  $('#tPrev').setAttribute('aria-pressed', 'true');
-  $('#tEdit').setAttribute('aria-pressed', 'false');
+  $('#doc').classList.toggle('hidden', !has || edit);
+  $('#editor').classList.toggle('hidden', !edit);
+  $('#tPrev').setAttribute('aria-pressed', String(!edit));
+  $('#tEdit').setAttribute('aria-pressed', String(edit));
   ['#aSave', '#aCopy', '#aDocx', '#aPdf', '#tEdit'].forEach((s) => { $(s).disabled = !has; });
-  $('#aUndo').disabled = !S.undo.some((u) => u.tool === rk());
-  if (!has) { $('#words').textContent = '0 words'; return; }
-  $('#meta').textContent = metaLine(r);
-  render(r.text, $('#doc'));
-  $('#editor').value = r.text;
+  $('#aUndo').disabled = !S.undo.some((e) => e.key === rk());
+  $('#aRedo').disabled = !S.redo.some((e) => e.key === rk());
+  showProposal();
+  if (!has) { $('#audTabs').classList.add('hidden'); $('#words').textContent = '0 words'; return; }
+
+  const auds = audiencesFor(S.tool, r.text);
+  if (!auds.includes(S.audience)) S.audience = 'teacher';
+  $('#audTabs').classList.toggle('hidden', auds.length < 2 || edit);
+  $$('#audTabs button').forEach((b) => {
+    b.classList.toggle('hidden', !auds.includes(b.dataset.aud));
+    b.setAttribute('aria-pressed', String(b.dataset.aud === S.audience));
+  });
+
+  $('#meta').textContent = metaLine(r, S.audience);
+  if (!edit) render(viewFor(S.tool, r.text, S.audience), $('#doc'));
   $('#checks').replaceChildren(...runChecks(S.tool, r.text, r.ctx, r.parent).map(([ok, m]) => el('span', m, `ck ${ok ? 'ok' : 'bad'}`)));
+
+  // Change controls: AI changes need a key; Change duration is exact arithmetic and works without one.
+  $('#changes').classList.toggle('hidden', edit || S.audience !== 'teacher');
+  fillSections(r);
+  const key = !!getKey();
+  $$('#changeBtns button').forEach((b) => { b.disabled = !key || S.busy; b.title = key ? '' : 'Needs your Gemini key'; });
+  $('#changeHint').classList.toggle('hidden', key);
+  const dur = durationTools.includes(S.tool);
+  $('#durRow').classList.toggle('hidden', !dur);
+  if (dur && document.activeElement !== $('#durNew')) $('#durNew').value = r.ctx.dur;
+
   const nx = $('#next');
   nx.replaceChildren();
   const ns = T(S.tool).next;
@@ -133,42 +145,95 @@ export function showResult() {
       const b = el('button', T(id).short);
       b.type = 'button';
       b.addEventListener('click', () => {
-        S.pending = { tool: S.tool, text: r.text, title: `${T(S.tool).short}: ${r.ctx.unit}` };
+        commitEdit();
+        S.pending = { tool: S.tool, text: cur().text, title: docTitle(S.tool, cur().ctx) };
         emit('go', T(id).hash);
       });
       nx.append(b);
     });
   } else nx.classList.add('hidden');
   $('#words').textContent = `${wordCount(r.text)} words`;
+  persistDrafts();
 }
 
-function pushUndo() {
-  const prev = S.results[rk()];
-  if (!prev) return;
-  S.undo.push({ tool: rk(), res: { ...prev } });
-  if (S.undo.length > 30) S.undo.shift();
-  S.redo = [];
+export function openTool() {
+  const t = T(S.tool);
+  ensureCtx();
+  editBase = null;
+  $('#toolTitle').textContent = t.name;
+  $('#toolDesc').textContent = t.desc;
+  $('#qtyLabel').textContent = t.qty;
+  $('#fQty').max = t.max;
+  $('#fQty').value = S.qty[t.id] || t.def;
+  $('#lpwWrap').classList.toggle('hidden', t.id !== 'annual');
+  $('#progBadge').textContent = S.prog;
+  $('#fStatus').textContent = S.pending && S.pending.tool !== S.tool ? `Building on ${S.pending.title}` : '';
+  if (S.proposal && S.proposal.key !== rk()) S.proposal = null;
+  writeCtx();
+  showResult();
+}
+
+// ---------- privacy notice before the first AI request ----------
+function privacyOK() {
+  if (prefs.get('pf-privacy-ack', false)) return Promise.resolve(true);
+  const d = $('#privacy');
+  return new Promise((resolve) => {
+    const done = (ok) => {
+      d.close();
+      $('#privOk').removeEventListener('click', yes);
+      $('#privCancel').removeEventListener('click', no);
+      d.removeEventListener('cancel', no);
+      if (ok) prefs.set('pf-privacy-ack', true);
+      resolve(ok);
+    };
+    const yes = () => done(true);
+    const no = (e) => { e?.preventDefault?.(); done(false); };
+    $('#privOk').addEventListener('click', yes);
+    $('#privCancel').addEventListener('click', no);
+    d.addEventListener('cancel', no);
+    d.showModal();
+    $('#privOk').focus();
+  });
+}
+
+// ---------- generate ----------
+function setBusy(on) {
+  S.busy = on;
+  $('#genBtn').disabled = on;
+  $('#stopBtn').classList.toggle('hidden', !on);
+  $$('#changeBtns button').forEach((b) => { b.disabled = on || !getKey(); });
+  if (!on) S.abort = null;
+}
+
+/** A paper to mark when the markscheme tool has no parent: an uploaded file, else pasted questions. */
+function paperFromBrief(c) {
+  const sources = [...S.uploads.map((u) => ({ title: u.name, text: u.text, id: u.id })), c.notes ? { title: 'pasted questions', text: c.notes } : null].filter(Boolean);
+  const src = sources.find((x) => paperQuestions(x.text).length);
+  return src ? { tool: 'paper', title: src.title, text: src.text, refId: src.id } : null;
 }
 
 async function generate() {
   if (S.busy) return;
+  commitEdit();
   const c = readCtx();
   if (!c.unit || !c.topics) { $('#fStatus').textContent = 'Add a unit title and topics first.'; (c.unit ? $('#fTopics') : $('#fUnit')).focus(); return; }
   S.qty[S.tool] = c.qty;
   prefs.set('pf-qty', S.qty);
   saveCtx();
-  const parent = S.pending && S.pending.tool !== S.tool ? S.pending : S.results[rk()]?.parent || null;
-  S.pending = null;
+  let parent = S.pending && S.pending.tool !== S.tool ? S.pending : cur()?.parent || null;
+  if (!parent && S.tool === 'markscheme') parent = paperFromBrief(c);
   const key = getKey();
-  S.busy = true;
-  $('#genBtn').disabled = true;
+  if (key && !(await privacyOK())) { $('#fStatus').textContent = 'Not sent. Nothing left this browser.'; return; }
+  S.pending = null;
+  S.proposal = null;
+  setBusy(true);
   try {
     let text, mode = 'demo';
     if (key) {
       $('#fStatus').textContent = `Writing your draft with ${S.model}. Long documents can take a minute.`;
-      $('#stopBtn').classList.remove('hidden');
       S.abort = new AbortController();
-      const { system, user } = buildPrompt(S.tool, c, { parent });
+      const references = S.uploads.filter((u) => u.id !== parent?.refId).map((u) => ({ name: u.name, text: u.text }));
+      const { system, user } = buildPrompt(S.tool, c, { parent, references });
       const out = await geminiGenerate({ model: S.model, system, user, signal: S.abort.signal });
       text = cleanMarkdown(out.text);
       mode = 'ai';
@@ -176,38 +241,122 @@ async function generate() {
     } else {
       text = demoFor(S.tool, c, parent);
     }
-    pushUndo();
+    if (cur()) snapshot();
     S.results[rk()] = { text, mode, ctx: c, model: S.model, date: today(), parent, parentTitle: parent?.title };
+    S.audience = 'teacher';
     showResult();
     $('#fStatus').textContent = mode === 'ai' ? 'Draft ready. Check it and edit before use.' : 'Demo template ready. Connect your key for real AI drafts.';
   } catch (e) {
     $('#fStatus').textContent = e.name === 'AbortError' ? 'Stopped. Your previous draft is unchanged.' : e.message;
   } finally {
-    S.busy = false;
-    $('#genBtn').disabled = false;
-    $('#stopBtn').classList.add('hidden');
-    S.abort = null;
-  }
-}
-
-function setTab(edit) {
-  const r = S.results[rk()];
-  if (!r) return;
-  if (edit) {
-    pushUndo();
-    $('#doc').classList.add('hidden');
-    $('#editor').classList.remove('hidden');
-    $('#editor').focus();
-  } else {
-    r.text = $('#editor').value;
+    setBusy(false);
     showResult();
   }
-  $('#tEdit').setAttribute('aria-pressed', String(edit));
-  $('#tPrev').setAttribute('aria-pressed', String(!edit));
-  $('#aUndo').disabled = !S.undo.some((u) => u.tool === rk());
 }
 
-const fname = () => safeFileName(`${S.results[rk()]?.ctx.unit || 'Planfolio'} ${T(S.tool).short}`);
+// ---------- changes as proposals ----------
+const ACTIONS = {
+  regenerate: { label: 'Regenerate', text: 'Write this part again from scratch with the same purpose, fresh examples and the same heading.' },
+  detail: { label: 'More detail', text: 'Add more detail: concrete steps, examples, expected responses and timings where relevant. Keep the same structure.' },
+  simplify: { label: 'Simplify', text: 'Simplify the language and structure so it is quicker to read and use, keeping every essential point and number.' },
+  harder: { label: 'Harder', text: 'Make the tasks harder: more reasoning, less scaffolding, less familiar contexts. Keep marks, timings and numbering valid and recalculate any totals.' },
+  easier: { label: 'Easier', text: 'Make the tasks easier: more scaffolding, smaller steps and familiar contexts, with the same learning goal. Keep marks, timings and numbering valid and recalculate any totals.' },
+  differentiation: { label: 'Add differentiation', text: 'Add differentiation: support, core and extension versions or scaffolds for the same goal, without labelling or naming students.' },
+};
+
+function showProposal() {
+  const p = S.proposal && S.proposal.key === rk() ? S.proposal : null;
+  $('#proposal').classList.toggle('hidden', !p);
+  if (!p) return;
+  $('#propTitle').textContent = p.loading ? `${p.label} · ${p.part}` : `Proposed change · ${p.label} · ${p.part}`;
+  $('#propNote').textContent = p.loading
+    ? `Writing the change with ${S.model}. Your document stays as it is until you accept.`
+    : 'Your document is unchanged until you accept. Read the proposal first.';
+  $('#propAccept').classList.toggle('hidden', !!p.loading);
+  $('#propReject').textContent = p.loading ? 'Stop' : 'Reject';
+  render(p.oldText, $('#propOld'));
+  if (p.loading) $('#propNew').replaceChildren(el('p', 'Waiting for Gemini…'));
+  else render(p.newText, $('#propNew'));
+}
+
+async function requestChange(action) {
+  commitEdit();
+  const r = cur();
+  if (!r || S.busy || !getKey()) return;
+  if (!(await privacyOK())) return;
+  const idx = Number($('#secSel').value);
+  const secs = splitSections(r.text);
+  const whole = idx < 0 || !secs[idx];
+  const target = whole ? r.text : secs[idx].text;
+  const heading = whole ? '' : target.split('\n')[0];
+  const a = ACTIONS[action];
+  S.proposal = { key: rk(), label: a.label, part: whole ? 'whole document' : secs[idx].title, oldText: target, newText: '', whole, loading: true };
+  setBusy(true);
+  showProposal();
+  $('#proposal').scrollIntoView({ block: 'nearest' });
+  try {
+    S.abort = new AbortController();
+    const instruction = `${a.text} ${whole ? 'Return the complete document.' : `Change only the part shown in the reference "part to change". Return only that part, starting with its heading line exactly: ${heading}`}`;
+    const { system, user } = buildPrompt(S.tool, r.ctx, {
+      instruction,
+      parent: whole ? null : { title: 'whole document, for context only', text: r.text },
+      references: [{ name: whole ? 'current document' : 'part to change', text: target }],
+    });
+    const out = await geminiGenerate({ model: S.model, system, user, signal: S.abort.signal });
+    let text = cleanMarkdown(out.text).trim();
+    if (!whole && heading.startsWith('## ') && !text.startsWith('## ')) text = `${heading}\n${text}`;
+    S.proposal = { ...S.proposal, newText: `${text}\n`, loading: false };
+  } catch (e) {
+    S.proposal = null;
+    toast(e.name === 'AbortError' ? 'Stopped. Your document is unchanged.' : e.message);
+  } finally {
+    setBusy(false);
+    showResult();
+  }
+}
+
+function proposeDuration() {
+  commitEdit();
+  const r = cur();
+  if (!r) return;
+  const n = Math.round(Number($('#durNew').value));
+  if (!Number.isFinite(n) || n < 15 || n > 240) { toast('Choose a lesson length from 15 to 240 minutes.'); return; }
+  if (n === r.ctx.dur) { toast(`The lesson is already ${n} minutes.`); return; }
+  const newText = changeDuration(S.tool, r.text, n);
+  S.proposal = { key: rk(), label: `Change duration to ${n} min`, part: 'whole document', oldText: r.text, newText, whole: true, ctxPatch: { dur: n } };
+  showResult();
+  $('#proposal').scrollIntoView({ block: 'nearest' });
+}
+
+function acceptProposal() {
+  const p = S.proposal;
+  const r = cur();
+  if (!p || !r || p.loading) return;
+  const next = p.whole ? (r.text === p.oldText ? p.newText : null) : replaceSection(r.text, p.oldText, p.newText);
+  if (next === null) {
+    toast('That part has changed since this proposal was made, so it was not replaced. Ask for the change again.');
+    S.proposal = null;
+    showResult();
+    return;
+  }
+  snapshot();
+  S.results[rk()] = { ...r, text: next, ctx: p.ctxPatch ? { ...r.ctx, ...p.ctxPatch } : r.ctx };
+  if (p.ctxPatch?.dur) { $('#fDur').value = p.ctxPatch.dur; saveCtx(); }
+  S.proposal = null;
+  showResult();
+  toast('Change accepted. Undo brings back the previous version.');
+}
+
+// ---------- exports ----------
+const currentView = () => {
+  const r = cur();
+  return { text: viewFor(S.tool, r.text, S.audience), meta: metaLine(r, S.audience) };
+};
+const fname = () => {
+  const r = cur();
+  const suffix = S.audience === 'student' ? ' student' : S.audience === 'markscheme' ? ' markscheme' : '';
+  return safeFileName(`${r?.ctx.unit || 'Planfolio'} ${T(S.tool).short}${suffix}`);
+};
 
 function download(blob, name) {
   const a = document.createElement('a'), u = URL.createObjectURL(blob);
@@ -216,37 +365,38 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(u), 3000);
 }
 
-export function initTool() {
-  $('#fGroup').addEventListener('change', () => { S.ctx.group = $('#fGroup').value; S.ctx.subject = ''; fillSubjects(); });
-  $('#fSubject').addEventListener('change', fillLevels);
-  $('#fExam').addEventListener('input', verHint);
-  $('#fSession').addEventListener('change', verHint);
-  $('#fFramework').addEventListener('change', verHint);
+export async function initTool() {
+  await initBrief();
   $('#brief').addEventListener('submit', (e) => { e.preventDefault(); generate(); });
-  $('#brief').addEventListener('change', saveCtx);
   $('#stopBtn').addEventListener('click', () => S.abort?.abort());
-  $('#tPrev').addEventListener('click', () => setTab(false));
-  $('#tEdit').addEventListener('click', () => setTab(true));
-  $('#editor').addEventListener('input', () => {
-    const r = S.results[rk()];
-    if (r) { r.text = $('#editor').value; $('#words').textContent = `${wordCount(r.text)} words`; }
-  });
-  $('#aUndo').addEventListener('click', () => {
-    const i = S.undo.map((u) => u.tool).lastIndexOf(rk());
-    if (i < 0) return;
-    const [u] = S.undo.splice(i, 1);
-    S.redo.push({ tool: rk(), res: S.results[rk()] });
-    S.results[rk()] = u.res;
+  $('#tPrev').addEventListener('click', () => setMode(false));
+  $('#tEdit').addEventListener('click', () => setMode(true));
+  $('#editor').addEventListener('input', () => { $('#words').textContent = `${wordCount($('#editor').value)} words`; });
+  $('#editor').addEventListener('blur', () => { commitEdit(); persistDrafts(); });
+  $$('#audTabs button').forEach((b) => b.addEventListener('click', () => { S.audience = b.dataset.aud; showResult(); }));
+
+  $('#aUndo').addEventListener('click', () => { commitEdit(); if (step(S.undo, S.redo)) { S.proposal = null; showResult({ keepMode: editing() }); if (editing()) { editBase = cur().text; $('#editor').value = editBase; } toast('Restored the previous version.'); } });
+  $('#aRedo').addEventListener('click', () => { commitEdit(); if (step(S.redo, S.undo)) { S.proposal = null; showResult({ keepMode: editing() }); if (editing()) { editBase = cur().text; $('#editor').value = editBase; } } });
+
+  $$('#changeBtns button').forEach((b) => b.addEventListener('click', () => requestChange(b.dataset.change)));
+  $('#durApply').addEventListener('click', proposeDuration);
+  $('#durNew').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); proposeDuration(); } });
+  $('#propAccept').addEventListener('click', acceptProposal);
+  $('#propReject').addEventListener('click', () => {
+    if (S.proposal?.loading) { S.abort?.abort(); return; }
+    S.proposal = null;
     showResult();
-    toast('Restored the previous version.');
   });
+
   $('#aSave').addEventListener('click', async () => {
-    const r = S.results[rk()];
+    commitEdit();
+    const r = cur();
     if (!r) return;
-    if (!$('#editor').classList.contains('hidden')) r.text = $('#editor').value;
     try {
-      const rec = await putDoc({ id: r.docId, title: `${T(S.tool).short}: ${r.ctx.unit}`, tool: S.tool, prog: r.ctx.prog, subject: r.ctx.subject, date: today(), text: r.text, mode: r.mode, model: r.model, ctx: r.ctx, parentTitle: r.parentTitle });
+      const rec = await putDoc({ id: r.docId, title: r.title || docTitle(S.tool, r.ctx), tool: S.tool, prog: r.ctx.prog, subject: r.ctx.subject, date: today(), text: r.text, mode: r.mode, model: r.model, ctx: r.ctx, parentTitle: r.parentTitle });
       r.docId = rec.id;
+      r.title = rec.title;
+      persistDrafts();
       emit('docs');
       toast('Saved in this browser.');
     } catch {
@@ -254,24 +404,26 @@ export function initTool() {
     }
   });
   $('#aCopy').addEventListener('click', async () => {
-    const r = S.results[rk()];
-    try { await navigator.clipboard.writeText(r.text); toast('Copied the document text.'); }
-    catch { setTab(true); $('#editor').select(); toast('Press Ctrl+C (or Cmd+C) to copy the selected text.'); }
+    commitEdit();
+    try { await navigator.clipboard.writeText(currentView().text); toast(S.audience === 'teacher' ? 'Copied the document text.' : `Copied the ${S.audience} version.`); }
+    catch { setMode(true); $('#editor').select(); toast('Press Ctrl+C (or Cmd+C) to copy the selected text.'); }
   });
   $('#aDocx').addEventListener('click', async () => {
-    const r = S.results[rk()];
+    commitEdit();
     $('#aDocx').disabled = true;
     try {
       const { makeDocx } = await import('../services/docx.js');
-      download(await makeDocx(r.text, metaLine(r)), `${fname()}.docx`);
+      const v = currentView();
+      download(await makeDocx(v.text, v.meta), `${fname()}.docx`);
     } catch (e) {
       toast('The Word file could not be made. Try Copy instead.');
       console.error(e);
     } finally { $('#aDocx').disabled = false; }
   });
   $('#aPdf').addEventListener('click', () => {
-    const r = S.results[rk()];
-    printDocument(r.text, metaLine(r));
+    commitEdit();
+    const v = currentView();
+    printDocument(v.text, v.meta);
   });
 }
 
@@ -281,5 +433,3 @@ export function seedFirstDraft() {
   const c = { ...ensureCtx(), qty: S.qty.lesson || 5 };
   S.results[rk('lesson')] = { text: demoFor('lesson', c, null), mode: 'demo', ctx: c, date: today() };
 }
-
-export { $$ };

@@ -1,4 +1,30 @@
 import { defineConfig } from 'vite';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+// pdf.js needs its standard-font and character-map data to read text from some PDFs.
+// They are copied from the pinned pdfjs-dist package into the site (never fetched from a CDN)
+// and loaded by the pdf.js worker only when a teacher uploads a PDF.
+const PDF_DIRS = ['standard_fonts', 'cmaps'];
+const pdfRoot = resolve('node_modules/pdfjs-dist');
+const pdfAssets = {
+  name: 'planfolio-pdfjs-assets',
+  generateBundle() {
+    for (const dir of PDF_DIRS) {
+      for (const f of readdirSync(join(pdfRoot, dir))) {
+        this.emitFile({ type: 'asset', fileName: `pdfjs/${dir}/${f}`, source: readFileSync(join(pdfRoot, dir, f)) });
+      }
+    }
+  },
+  configureServer(server) {
+    server.middlewares.use('/planfolio/pdfjs/', (req, res, next) => {
+      const [dir, file] = decodeURIComponent(req.url.split('?')[0]).replace(/^\//, '').split('/');
+      const path = join(pdfRoot, dir || '', file || '');
+      if (!PDF_DIRS.includes(dir) || !file || file.includes('..') || !existsSync(path)) return next();
+      res.end(readFileSync(path));
+    });
+  },
+};
 
 // Content Security Policy, added to the built index.html only.
 // The dev server injects <style> tags for hot reload, which a strict policy would block.
@@ -28,7 +54,7 @@ const cspPlugin = {
 
 export default defineConfig({
   base: '/planfolio/',
-  plugins: [cspPlugin],
+  plugins: [cspPlugin, pdfAssets],
   build: {
     target: 'es2022',
     // Emit every asset (KaTeX fonts included) as a file so the CSP never needs data: fonts.

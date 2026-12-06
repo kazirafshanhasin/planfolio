@@ -8,8 +8,32 @@ function openDoc(d) {
   if (S.prog !== d.prog) emit('prog', d.prog);
   S.ctx = { ...S.ctx, ...d.ctx, prog: d.prog };
   prefs.set('pf-ctx', S.ctx);
-  S.results[`${d.prog}:${d.tool}`] = { text: d.text, mode: d.mode, ctx: { ...d.ctx, prog: d.prog }, model: d.model, date: d.date, docId: d.id, parentTitle: d.parentTitle };
+  S.results[`${d.prog}:${d.tool}`] = { text: d.text, mode: d.mode, ctx: { ...d.ctx, prog: d.prog }, model: d.model, date: d.date, docId: d.id, title: d.title, parentTitle: d.parentTitle };
   emit('go', T(d.tool).hash);
+}
+
+function startRename(row, d) {
+  const box = el('div', null, 'rename');
+  const input = el('input');
+  input.value = d.title;
+  input.maxLength = 200;
+  input.setAttribute('aria-label', 'New name');
+  const ok = el('button', 'Save name', 'ghost');
+  ok.type = 'button';
+  const done = async (save) => {
+    const name = input.value.trim();
+    if (save && name && name !== d.title) { await putDoc({ ...d, title: name }); toast('Renamed.'); }
+    emit('docs');
+  };
+  ok.addEventListener('click', () => done(true));
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); done(true); }
+    if (e.key === 'Escape') { e.preventDefault(); done(false); }
+  });
+  box.append(input, ok);
+  row.firstChild.replaceWith(box);
+  input.focus();
+  input.select();
 }
 
 export function docRow(d, full) {
@@ -17,22 +41,28 @@ export function docRow(d, full) {
   const t = el('div');
   t.append(el('b', d.title), el('div', `${d.prog} · ${d.subject} · ${T(d.tool)?.short || d.tool} · ${d.date}`, 'psub'));
   const a = el('div', null, 'acts');
-  const btn = (label, fn) => { const b = el('button', label); b.type = 'button'; b.addEventListener('click', fn); a.append(b); return b; };
-  btn('Open', () => openDoc(d));
+  const btn = (label, fn, aria) => { const b = el('button', label); b.type = 'button'; if (aria) b.setAttribute('aria-label', aria); b.addEventListener('click', fn); a.append(b); return b; };
+  btn('Open', () => openDoc(d), `Open ${d.title}`);
   if (full) {
-    btn('Duplicate', async () => { await putDoc({ ...d, id: newId(), title: `${d.title} (copy)`, created: Date.now() }); emit('docs'); });
-    btn('Delete', async () => { await deleteDoc(d.id); emit('docs'); toast('Deleted.'); });
+    btn('Rename', () => startRename(r, d), `Rename ${d.title}`);
+    btn('Duplicate', async () => { await putDoc({ ...d, id: newId(), title: `${d.title} (copy)`, created: Date.now() }); emit('docs'); }, `Duplicate ${d.title}`);
+    btn('Delete', async () => { await deleteDoc(d.id); emit('docs'); toast('Deleted.'); }, `Delete ${d.title}`);
   }
   r.append(t, a);
   return r;
 }
 
 export async function renderSaved() {
-  const q = $('#qSearch').value.toLowerCase(), p = $('#qProg').value, ty = $('#qType').value;
+  const q = $('#qSearch').value.toLowerCase(), p = $('#qProg').value, ty = $('#qType').value, sj = $('#qSubj').value;
   const L = $('#savedList');
   let all = [];
   try { all = await allDocs(); } catch { L.replaceChildren(el('p', 'This browser blocks local storage, so documents cannot be saved here.', 'psub')); return; }
-  const ds = all.filter((d) => (!p || d.prog === p) && (!ty || d.tool === ty) && (!q || `${d.title} ${d.subject}`.toLowerCase().includes(q)));
+  const subjects = [...new Set(all.map((d) => d.subject).filter(Boolean))].sort();
+  $('#qSubj').replaceChildren(el('option', 'All subjects'), ...subjects.map((s) => el('option', s)));
+  $('#qSubj').options[0].value = '';
+  $('#qSubj').value = subjects.includes(sj) ? sj : '';
+  const ds = all.filter((d) => (!p || d.prog === p) && (!ty || d.tool === ty) && (!$('#qSubj').value || d.subject === $('#qSubj').value)
+    && (!q || `${d.title} ${d.subject}`.toLowerCase().includes(q)));
   L.replaceChildren();
   if (!ds.length) L.append(el('p', all.length ? 'No documents match these filters.' : 'Nothing saved yet. Generate a draft in any tool and press Save.', 'psub'));
   ds.forEach((d) => L.append(docRow(d, true)));
@@ -51,8 +81,7 @@ function download(blob, name) {
 export function initSaved() {
   $('#qType').append(...TOOLS.map((t) => { const o = el('option', t.short); o.value = t.id; return o; }));
   $('#qSearch').addEventListener('input', renderSaved);
-  $('#qProg').addEventListener('change', renderSaved);
-  $('#qType').addEventListener('change', renderSaved);
+  ['#qProg', '#qType', '#qSubj'].forEach((id) => $(id).addEventListener('change', renderSaved));
   $('#clearAll').addEventListener('click', async () => {
     const b = $('#clearAll');
     if (b.dataset.sure) {

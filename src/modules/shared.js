@@ -39,17 +39,44 @@ export function studentMarks(text) {
   return [...stu.matchAll(/\[(\d+)\s*marks?\]/gi)].map((m) => +m[1]);
 }
 
-/** Question numbers and marks from a paper: "**Question 3.** ... [4 marks]" or "3. ... [4 marks]". */
+/** "Question 2 (a)", "2a", "**2(a)**" all become "2(a)". */
+export function normLabel(s) {
+  const t = String(s).replace(/\*\*/g, '').replace(/^\s*Question\s*/i, '').replace(/\s+/g, '').replace(/[.:]$/, '');
+  const m = t.match(/^(\d+)(?:\(?([a-z]{1,2}|[ivx]{1,4})\)?)?(?:\(?([ivx]{1,4})\)?)?$/i);
+  if (!m) return t;
+  return m[1] + (m[2] ? `(${m[2].toLowerCase()})` : '') + (m[3] ? `(${m[3].toLowerCase()})` : '');
+}
+
+const Q_LINE = /^\s*(?:\*\*)?(?:Question\s+)?(\d+)[.)](?:\*\*)?\s+(.*)$/i;
+const PART_LINE = /^\s*(?:[-*]\s+)?(?:\*\*)?\(([a-z]{1,2}|[ivx]{1,4})\)(?:\*\*)?\s+(.*)$/i;
+const MARKS = /\[(\d+)\s*marks?\]/i;
+
+/**
+ * Question numbers and marks from a paper, in order. Whole questions ("**Question 3.** ... [4 marks]", "3. ... [4 marks]")
+ * and parts ("(a) ... [2 marks]" under question 2 gives "2(a)"). Only the student part is read.
+ */
 export function paperQuestions(text) {
-  const stu = String(text).split(/^## Teacher markscheme/m)[0];
+  const stu = String(text).split(/^## (?:Teacher markscheme|Markscheme)/m)[0];
   const out = [];
-  const re = /^\s*(?:\*\*)?(?:Question\s+)?(\d+)[.)](?:\*\*)?\s+(.*?)\[(\d+)\s*marks?\]/gim;
-  let m;
-  while ((m = re.exec(stu))) out.push({ n: +m[1], q: m[2].replace(/\*\*/g, '').trim(), m: +m[3] });
+  let cur = null;
+  for (const line of stu.split(/\r?\n/)) {
+    const q = line.match(Q_LINE);
+    if (q) {
+      cur = q[1];
+      const mk = q[2].match(MARKS);
+      if (mk) out.push({ n: cur, q: q[2].slice(0, mk.index).replace(/\*\*/g, '').trim(), m: +mk[1] });
+      continue;
+    }
+    const p = line.match(PART_LINE);
+    if (p && cur) {
+      const mk = p[2].match(MARKS);
+      if (mk) out.push({ n: `${cur}(${p[1].toLowerCase()})`, q: p[2].slice(0, mk.index).replace(/\*\*/g, '').trim(), m: +mk[1] });
+    }
+  }
   return out;
 }
 
-/** Markscheme rows: first table whose header starts with "Question", reading number and marks columns. */
+/** Markscheme rows from the first table whose header starts with "Question": { n: label, m: marks }. */
 export function markschemeRows(text) {
   const part = /^## (Teacher markscheme|Markscheme)/m.test(text)
     ? String(text).split(/^## (?:Teacher markscheme|Markscheme)\s*$/m).slice(1).join('\n')
@@ -63,9 +90,8 @@ export function markschemeRows(text) {
     const rows = [];
     for (let j = i + 2; j < lines.length && lines[j].includes('|'); j++) {
       const cells = lines[j].trim().replace(/^\||\|$/g, '').split('|').map((x) => x.trim());
-      const n = parseInt(cells[0], 10);
-      if (Number.isNaN(n)) continue;
-      rows.push({ n, m: mi >= 0 ? parseInt(cells[mi], 10) : NaN });
+      if (!/^\**\s*(Question\s*)?\d/i.test(cells[0])) continue; // skips "Total" rows
+      rows.push({ n: normLabel(cells[0]), m: mi >= 0 ? parseInt(cells[mi], 10) : NaN });
     }
     return rows;
   }

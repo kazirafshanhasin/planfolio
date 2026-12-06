@@ -5,14 +5,18 @@ import { cleanText } from './sanitize.js';
 
 const DB = 'planfolio';
 const STORE = 'documents';
+const REFS = 'references'; // reference files the teacher chose to keep
 let dbp = null;
 
 function db() {
   if (!dbp) {
-    dbp = openDB(DB, 1, {
-      upgrade(d) {
-        const s = d.createObjectStore(STORE, { keyPath: 'id' });
-        s.createIndex('updated', 'updated');
+    dbp = openDB(DB, 2, {
+      upgrade(d, oldVersion) {
+        if (oldVersion < 1) {
+          const s = d.createObjectStore(STORE, { keyPath: 'id' });
+          s.createIndex('updated', 'updated');
+        }
+        if (oldVersion < 2) d.createObjectStore(REFS, { keyPath: 'id' });
       },
     });
   }
@@ -81,3 +85,13 @@ export async function importBackup(json) {
   await tx.done;
   return ok.length;
 }
+
+// ---------- reference files the teacher chose to keep ----------
+export async function allRefs() { return (await db()).getAll(REFS); }
+export async function putRef(r) {
+  const rec = { id: str(r.id || newId(), 80), name: str(r.name, 120), kind: str(r.kind, 8), size: Number(r.size) || 0, text: scrubKey(cleanText(r.text || '', 60000)), truncated: !!r.truncated };
+  await (await db()).put(REFS, rec);
+  return rec;
+}
+export async function deleteRef(id) { await (await db()).delete(REFS, id); }
+export async function clearRefs() { await (await db()).clear(REFS); }

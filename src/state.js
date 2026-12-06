@@ -18,12 +18,15 @@ export const S = {
   view: 'dashboard',
   ctx: prefs.get('pf-ctx', null),
   qty: prefs.get('pf-qty', {}),
-  results: {}, // tool id -> { text, mode, ctx, model, date, parent, parentTitle, docId }
+  results: prefs.get('pf-drafts', {}) || {}, // 'MYP:lesson' -> { text, mode, ctx, model, date, parent, parentTitle, docId }
   pending: null, // parent document handed to the next module by "Create next"
   busy: false,
   abort: null,
-  undo: [],
+  undo: [], // [{ key, res }] newest last
   redo: [],
+  audience: 'teacher', // teacher, student or markscheme view
+  proposal: null, // a change waiting for Accept or Reject
+  uploads: [], // reference files: { id, name, kind, size, text, truncated }
   model: prefs.get('pf-model', GEMINI.defaultModel),
   models: prefs.get('pf-models', [GEMINI.defaultModel, GEMINI.lightModel]),
 };

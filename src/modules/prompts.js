@@ -50,7 +50,7 @@ const fence = (label, text) => `<reference source="${label.replace(/"/g, "'")}">
 
 /** Returns { system, user } for generateContent. */
 export function buildPrompt(tool, c, { parent, references = [], instruction } = {}) {
-  const m = T(tool), s = schemaFor(tool, c.prog);
+  const m = T(tool), s = schemaFor(tool, c.prog, c);
   const parts = [
     `## Task\nWrite ${m.prompt.task(c)}`,
     `## Curriculum context\n${curriculumContext(c)}`,

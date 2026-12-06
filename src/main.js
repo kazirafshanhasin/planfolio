@@ -10,7 +10,7 @@ import { useKatex } from './lib/markdown.js';
 import { $, $$, el } from './lib/dom.js';
 import { S, prefs, ensureCtx, on } from './state.js';
 import { TOOLS, byHash } from './modules/index.js';
-import { initTool, openTool, seedFirstDraft } from './views/tool.js';
+import { initTool, openTool, seedFirstDraft, showResult } from './views/tool.js';
 import { renderDash } from './views/dashboard.js';
 import { initSaved, renderSaved, updateCount } from './views/saved.js';
 import { initAiConnection, keyUI } from './views/ai-connection.js';
@@ -114,11 +114,11 @@ function initCredit() {
   });
 }
 
-function boot() {
+async function boot() {
   initCredit();
   initTheme();
   buildNav();
-  initTool();
+  await initTool();
   initSaved();
   initAiConnection();
   initCurriculum();
@@ -135,7 +135,7 @@ function boot() {
   on('go', go);
   on('prog', setProg);
   on('docs', () => { updateCount(); if (S.view === 'saved-documents') renderSaved(); if (S.view === 'dashboard') renderDash(); });
-  on('key', () => { if (S.view === 'dashboard') renderDash(); });
+  on('key', () => { if (S.view === 'dashboard') renderDash(); if (S.view === 'tool') showResult(); });
   on('ctx', () => { if (S.view === 'dashboard') renderDash(); });
 
   setProg(S.prog);

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { gcd, reduce, texFrac, add, sub } from '../../src/lib/fractions.js';
 import { texPoly, evaluate, derivative } from '../../src/lib/polynomials.js';
-import { fracQ, diffQ, genQ } from '../../src/lib/maths.js';
+import { fracQ, diffQ, diffCalcQ, genQ } from '../../src/lib/maths.js';
 import { split } from '../../src/lib/text.js';
 
 // Independent readers for the LaTeX the generators write.
@@ -100,5 +100,23 @@ describe('split', () => {
         expect(parts.every((p) => p[1] >= (total >= n ? 1 : 0))).toBe(true);
       }
     }
+  });
+});
+
+describe('calculator questions', () => {
+  it('both answers satisfy f\'(x) = m to 3 significant figures (24 questions)', () => {
+    for (let i = 0; i < 24; i++) {
+      const q = diffCalcQ(i);
+      const f = readPoly(q.q.match(/f\(x\)=([^$]+)\$/)[1]);
+      const m = +q.q.match(/gradient of the curve is \$(-?\d+)\$/)[1];
+      const d = (x) => (f(x + 1e-6) - f(x - 1e-6)) / 2e-6;
+      for (const x of q.value) expect(Math.abs(d(x) - m)).toBeLessThan(0.05 * Math.max(1, Math.abs(m)));
+      expect(q.value[0]).not.toBe(q.value[1]);
+    }
+  });
+  it('appear only when a calculator is permitted', () => {
+    const c = { topics: 'Differentiation', unit: 'Differentiation' };
+    expect(genQ(1, { ...c, calc: 'Not permitted' }).calculator).toBeUndefined();
+    expect(genQ(1, { ...c, calc: 'Permitted (GDC)' }).calculator).toBe(true);
   });
 });

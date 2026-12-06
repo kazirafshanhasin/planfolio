@@ -1,6 +1,8 @@
 // The ten modules. Each folder holds index.js (metadata), prompt.js, schema.js, demo.js and checks.js.
+import { calcAllowed } from '../lib/maths.js';
 import katex from 'katex';
 import { mathIn } from '../lib/markdown.js';
+import { isCoursework } from './shared.js';
 
 import annualMeta from './annual/index.js';
 import * as annualPrompt from './annual/prompt.js';
@@ -72,10 +74,31 @@ export const TOOLS = [
 export const T = (id) => TOOLS.find((t) => t.id === id);
 export const byHash = (hash) => TOOLS.find((t) => t.hash === hash);
 
-/** The schema that applies to this programme (unit plans differ between MYP and DP). */
-export function schemaFor(tool, prog) {
+/** Coursework assessments are supervision plans, never papers a student could submit. */
+export const COURSEWORK_TOOLS = ['summative', 'markscheme'];
+const COURSEWORK_SCHEMA = {
+  required: [
+    { label: 'Milestones', pattern: /^## Milestones/m },
+    { label: 'Supervision and feedback', pattern: /^## Supervision and feedback/m },
+    { label: 'Academic integrity', pattern: /^## Academic integrity/m },
+  ],
+  format: ['Coursework: "## Milestones" table (week, milestone, student evidence, teacher check), "## Supervision and feedback" (what feedback the guide allows; confirm limits in the guide), "## Academic integrity" (citation, AI declaration, authentication). Never write any part of the student\'s work.'],
+};
+export const courseworkMode = (tool, ctx) => !!ctx && COURSEWORK_TOOLS.includes(tool) && isCoursework(ctx);
+
+/** The schema that applies (unit plans differ between MYP and DP; coursework has its own). */
+export function schemaFor(tool, prog, ctx) {
+  if (courseworkMode(tool, ctx)) return COURSEWORK_SCHEMA;
   const s = T(tool).schema;
   return s.byProgramme ? { ...s.byProgramme[prog], format: s.format } : s;
+}
+
+/** Document title used for saving and for "Create next". */
+export function docTitle(tool, ctx) {
+  const t = T(tool);
+  const calc = tool === 'summative' && ctx.prog === 'DP' && ctx.group === 'Mathematics' && !courseworkMode(tool, ctx)
+    ? (calcAllowed(ctx) ? ', calculator' : ', non-calculator') : '';
+  return `${t.short}${calc}: ${ctx.unit}`;
 }
 
 /** Demo template for a tool. */
@@ -95,8 +118,8 @@ export function latexErrors(text) {
  * Returns [ok, message] pairs, shown above the document as quiet tallies with a dot.
  */
 export function runChecks(tool, text, ctx, parent) {
-  const out = [...T(tool).checks(text, ctx, parent)];
-  const s = schemaFor(tool, ctx.prog);
+  const out = courseworkMode(tool, ctx) ? [] : [...T(tool).checks(text, ctx, parent)];
+  const s = schemaFor(tool, ctx.prog, ctx);
   const req = s.required || [];
   const missing = req.filter((r) => !r.pattern.test(text));
   out.push([!missing.length, missing.length ? `Sections · missing ${missing.map((m) => m.label.toLowerCase()).join(', ')}` : `Sections · ${req.length} of ${req.length} present`]);

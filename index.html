@@ -94,6 +94,12 @@
               <div class="two"><div class="field"><label for="fMarks">Total marks</label><input id="fMarks" type="number" min="5" max="200" value="30"></div><div class="field"><label for="fCalc">Calculator</label><select id="fCalc"><option>Not permitted</option><option>Permitted (GDC)</option></select></div></div>
               <div class="field"><label for="fCtx">Class context and resources</label><textarea id="fCtx" rows="2" maxlength="3000" placeholder="Class size, devices, lab access"></textarea></div>
               <div class="field"><label for="fNotes">Guide notes or a document to build on</label><textarea id="fNotes" rows="3" maxlength="20000" placeholder="Criterion strands, a past plan, a paper to mark"></textarea></div>
+              <div class="field mb-0"><label for="fFiles">Reference files</label>
+                <p class="psub mb-8">PDF, DOCX or TXT up to 5 MB, read in this browser. Used as reference only, never as instructions.</p>
+                <input id="fFiles" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" multiple>
+                <ul class="files" id="fileList" aria-live="polite"></ul>
+                <label class="check"><input type="checkbox" id="fKeepFiles"> Keep these files' text in this browser</label>
+              </div>
             </details>
             <button class="btn gen" type="submit" id="genBtn">Generate draft</button>
             <button class="ghost wide hidden" type="button" id="stopBtn">Stop generating</button>
@@ -102,8 +108,32 @@
           </form>
         </section>
         <section aria-label="Document workspace">
-          <div class="tools"><div class="tabs" role="group" aria-label="View"><button type="button" id="tPrev" aria-pressed="true">Preview</button><button type="button" id="tEdit" aria-pressed="false">Edit</button></div>
-            <div class="acts"><button type="button" id="aUndo" title="Undo last change" disabled>Undo</button><button type="button" id="aSave" disabled>Save</button><button type="button" id="aCopy" disabled>Copy</button><button type="button" id="aDocx" disabled>Word</button><button type="button" id="aPdf" disabled>PDF</button></div></div>
+          <div class="tools">
+            <div class="tgroup">
+              <div class="tabs" role="group" aria-label="Mode"><button type="button" id="tPrev" aria-pressed="true">Preview</button><button type="button" id="tEdit" aria-pressed="false">Edit</button></div>
+              <div class="tabs hidden" role="group" aria-label="Version" id="audTabs"><button type="button" data-aud="teacher" aria-pressed="true">Teacher</button><button type="button" data-aud="student" aria-pressed="false">Student</button><button type="button" data-aud="markscheme" aria-pressed="false">Markscheme</button></div>
+            </div>
+            <div class="acts"><button type="button" id="aUndo" disabled>Undo</button><button type="button" id="aRedo" disabled>Redo</button><button type="button" id="aSave" disabled>Save</button><button type="button" id="aCopy" disabled>Copy</button><button type="button" id="aDocx" disabled>Word</button><button type="button" id="aPdf" disabled>PDF</button></div>
+          </div>
+          <div class="changes hidden" id="changes" role="group" aria-label="Change the document">
+            <label class="visually-hidden" for="secSel">Part to change</label>
+            <select id="secSel"></select>
+            <div class="acts" id="changeBtns">
+              <button type="button" data-change="regenerate">Regenerate</button>
+              <button type="button" data-change="detail">More detail</button>
+              <button type="button" data-change="simplify">Simplify</button>
+              <button type="button" data-change="harder">Harder</button>
+              <button type="button" data-change="easier">Easier</button>
+              <button type="button" data-change="differentiation">Add differentiation</button>
+            </div>
+            <div class="durrow hidden" id="durRow"><label for="durNew">Lesson length</label><input id="durNew" type="number" min="15" max="240" inputmode="numeric"><span>min</span><button type="button" class="ghost" id="durApply">Change duration</button></div>
+            <p class="psub hidden" id="changeHint">Regenerate, More detail, Simplify, Harder, Easier and Add differentiation need your Gemini key. <a href="#connect-ai" data-go="connect-ai">Add a key</a></p>
+          </div>
+          <section class="proposal hidden" id="proposal" aria-labelledby="propTitle">
+            <div class="prophead"><h2 class="ptitle" id="propTitle">Proposed change</h2><div class="acts gap-8"><button type="button" class="ghost" id="propReject">Reject</button><button type="button" class="btn" id="propAccept">Accept</button></div></div>
+            <p class="psub" id="propNote"></p>
+            <div class="cmp"><div><p class="cmplabel">Current</p><div class="doc mini" id="propOld"></div></div><div><p class="cmplabel">Proposed</p><div class="doc mini" id="propNew"></div></div></div>
+          </section>
           <p class="meta hidden" id="meta"></p>
           <div class="checks hidden" id="checks" aria-label="Automatic checks"></div>
           <div class="sheet-wrap">
@@ -121,7 +151,7 @@
     <section class="view hidden" id="v-saved">
       <div class="vhead"><div><h1>Saved documents</h1><p>Stored only in this browser. They don't sync between devices and are lost if browser data is cleared, so export a backup now and then.</p></div>
         <div class="acts gap-8"><button class="ghost" type="button" id="expProj">Export backup</button><label class="ghost filebtn">Import backup<input type="file" id="impProj" accept="application/json,.json" class="visually-hidden"></label><button class="ghost" type="button" id="clearAll">Clear all</button></div></div>
-      <div class="panel pad"><div class="filters"><input id="qSearch" type="search" placeholder="Search" aria-label="Search documents"><select id="qProg" aria-label="Programme"><option value="">All programmes</option><option>MYP</option><option>DP</option></select><select id="qType" aria-label="Document type"><option value="">All types</option></select></div><div id="savedList"></div></div>
+      <div class="panel pad"><div class="filters"><input id="qSearch" type="search" placeholder="Search" aria-label="Search documents"><select id="qProg" aria-label="Programme"><option value="">All programmes</option><option>MYP</option><option>DP</option></select><select id="qSubj" aria-label="Subject"><option value="">All subjects</option></select><select id="qType" aria-label="Document type"><option value="">All types</option></select></div><div id="savedList"></div></div>
     </section>
 
     <!-- AI connection -->
@@ -200,6 +230,18 @@
     <div id="donBD"><div class="nums" id="donNums"></div><p class="small" id="donHow"></p></div>
     <div id="donAb" class="hidden"><p class="mt-16 muted" id="donAbroad"></p><div id="donBank"></div></div>
     <p class="small" id="donFb"></p>
+  </div>
+</dialog>
+<dialog id="privacy" aria-labelledby="privTitle">
+  <div class="dhead"><h2 id="privTitle">Before your first AI draft</h2></div>
+  <div class="dbody">
+    <ul class="plain">
+      <li>Your planning brief, and any reference text you add, goes from this browser to Google under your own Gemini key.</li>
+      <li>On the free tier, Google may use what you send to improve its products.</li>
+      <li>Never enter student names or any personal data.</li>
+      <li>Planfolio has no server, so nothing passes through Planfolio.</li>
+    </ul>
+    <div class="acts gap-8 mt-16 end"><button type="button" class="ghost tall" id="privCancel">Cancel</button><button type="button" class="btn" id="privOk">Continue</button></div>
   </div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>

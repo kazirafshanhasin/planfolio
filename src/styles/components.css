@@ -287,3 +287,39 @@ dialog::backdrop { background: rgb(10 10 10 / 0.4); }
   .vhead h1 { font-size: var(--fs-xl); }
   .chip span { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* ---------- editing controls ---------- */
+.tgroup { display: flex; gap: 8px; flex-wrap: wrap; }
+.changes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.changes select { width: auto; min-width: 0; max-width: 260px; min-height: 32px; height: 32px; padding: 4px 8px; font-size: var(--fs-sm); }
+.changes > .psub { flex-basis: 100%; }
+.durrow { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--ink-2); }
+.durrow label { margin: 0; }
+.durrow input { width: 72px; min-height: 32px; height: 32px; padding: 4px 8px; }
+.durrow .ghost { height: 32px; }
+.proposal { margin-top: 16px; background: var(--card); border: 1px solid var(--line-2); border-radius: var(--r-card); padding: 16px; max-width: 880px; }
+.prophead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.proposal .btn { height: 36px; }
+.cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.cmplabel { font-size: var(--fs-xs); color: var(--ink-2); margin-bottom: 4px; }
+.doc.mini { padding: 16px 20px; min-height: 0; max-height: 420px; overflow: auto; font-size: var(--fs-sm); line-height: 20px; box-shadow: 0 0 0 1px var(--line-2); }
+.doc.mini h2 { margin-top: 0; font-size: var(--fs-base); }
+.end { justify-content: flex-end; }
+.mb-0 { margin-bottom: 0; }
+
+/* ---------- uploads ---------- */
+.files { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }
+.files li { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--raised); border-radius: var(--r-control); padding: 4px 4px 4px 12px; font-size: var(--fs-sm); color: var(--ink); }
+.files li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files li small { color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.files li button { height: 28px; padding: 0 8px; border-radius: var(--r-inner); font-size: var(--fs-xs); color: var(--ink-2); }
+.files li button:hover { background: var(--card); color: var(--ink); }
+input[type="file"] { min-height: 0; padding: 6px; font-size: var(--fs-sm); }
+label.check { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; color: var(--ink); }
+label.check input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--accent-text); }
+
+/* ---------- saved documents: rename ---------- */
+.rename { display: flex; gap: 8px; align-items: center; }
+.rename input { min-height: 32px; height: 32px; padding: 4px 8px; }
+
+@media (max-width: 760px) { .cmp { grid-template-columns: minmax(0, 1fr); } .changes select { max-width: 100%; flex: 1 1 100%; } }

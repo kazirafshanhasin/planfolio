@@ -1,6 +1,7 @@
 // Demo question generators. Every answer is computed from the question's numbers, never typed.
 import { gcd, lcm, reduce, texFrac as F } from './fractions.js';
 import { texPoly, evaluate, derivative } from './polynomials.js';
+import { caseQ } from './cases.js';
 
 /** Fractions question i (MYP 1 style). Returns { q, a, m, lvl, value } where value is the exact answer if numeric. */
 export function fracQ(i) {
@@ -91,7 +92,8 @@ const LEVELS = ['Retrieval', 'Practice', 'Reasoning', 'Extension'];
 export function genQ(i, c, topic) {
   const t = `${c.topics || ''} ${c.unit || ''}`.toLowerCase();
   if (/fraction/.test(t)) return fracQ(i);
-  if (/differentia|derivative|tangent|stationary/.test(t)) return diffQ(i);
+  if (/differentia|derivative|tangent|stationary/.test(t)) return calcAllowed(c) && i % 2 === 1 ? diffCalcQ(i) : diffQ(i);
+  if (c.prog === 'DP' && /Business management|Economics/.test(c.subject || '')) return caseQ(i, c.subject);
   const lv = LEVELS[Math.min(3, Math.floor((i * 4) / Math.max(4, c.qty || 8)))];
   const stems = {
     Retrieval: `Define the key term used in "${topic}" and give one example.`,
@@ -104,5 +106,27 @@ export function genQ(i, c, topic) {
     a: 'Look for: accurate subject vocabulary, a relevant example and a justified explanation. Teacher to add the model answer for this subject.',
     m: lv === 'Retrieval' ? 2 : lv === 'Practice' ? 3 : 4,
     lvl: lv,
+  };
+}
+
+const sf3 = (x) => Number(x.toPrecision(3));
+
+/** True only for "Permitted (GDC)"; "Not permitted" must never count. */
+export const calcAllowed = (c) => /^permitted/i.test(String(c?.calc || '').trim());
+
+/**
+ * Calculator-permitted differentiation question: solve f'(x) = m with technology.
+ * f'(x) = 3a x^2 + 2b x + c, and m = c + 5 keeps the discriminant positive, so there are always two answers.
+ */
+export function diffCalcQ(i) {
+  const a = (i % 3) + 1, b = -(i % 4) - 2, c = (i % 5) + 1, d = i % 3;
+  const f = [a, b, c, d], fp = derivative(f), m = c + 5;
+  const A = 3 * a, B = 2 * b, C = c - m;
+  const disc = B * B - 4 * A * C;
+  const roots = [(-B - Math.sqrt(disc)) / (2 * A), (-B + Math.sqrt(disc)) / (2 * A)].map(sf3);
+  return {
+    q: `Given $f(x)=${texPoly(f)}$, use your graphic display calculator to find the values of $x$ where the gradient of the curve is $${m}$. Give your answers to 3 significant figures.`,
+    a: `$f'(x)=${texPoly(fp)}=${m}$ (M1), so $${texPoly([A, B, C])}=0$ (A1); $x=${roots[0]}$ or $x=${roots[1]}$ (A1 A1).`,
+    m: 4, lvl: 'Practice', value: roots, calculator: true,
   };
 }
