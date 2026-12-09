@@ -1,12 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { newTerm, jobsFor, demoText, promptFor, splitLessons, withStamp } from '../../src/term/jobs.js';
 import { runChecks } from '../../src/modules/index.js';
+import { BRIEF } from './fixtures/term.js';
 
-export const BRIEF = {
-  prog: 'MYP', group: 'Mathematics', subject: 'Mathematics', year: 'MYP 1', level: 'Standard', framework: 'Established MYP framework',
-  session: 'May', exam: 2027, unit: 'Fractions', topics: 'Equivalent fractions; comparing and ordering; adding and subtracting; fractions in context',
-  lang: 'English', calc: 'Not permitted', marks: 30, start: '2027-01-10', end: '2027-04-01', week: 'sun-thu', perWeek: 4, hours: 40, classSize: 24,
-};
 const doc = (t, id) => t.docs.find((d) => d.id === id);
 
 describe('a new term', () => {

@@ -12,7 +12,7 @@ export function friendly(status, msg = '') {
   if (status === 400 && /api key|api_key|key not valid|invalid.*key/i.test(msg)) return new GeminiError('Key not accepted. Create a new key in Google AI Studio and paste it again. Standard keys stopped working in September 2026.', 'key', status);
   if (status === 401 || status === 403) return new GeminiError('Key not accepted. Create a new key in Google AI Studio and paste it again. Standard keys stopped working in September 2026.', 'key', status);
   if (status === 404) return new GeminiError('Model not available. Test the connection again and pick a model from the list.', 'model', status);
-  if (status === 429) return new GeminiError(`Free limit reached on this key. It resets at 2 pm Dhaka time, or switch to ${GEMINI.lightModel}.`, 'limit', status);
+  if (status === 429) return new GeminiError(`Free limit reached on this key. It resets at 2 pm Dhaka time, or switch to ${GEMINI.lightModel}.`, /per ?day|daily/i.test(msg) ? 'limit-daily' : 'limit', status);
   return new GeminiError(`Gemini returned an error (${status}). Try again shortly.`, 'other', status);
 }
 
