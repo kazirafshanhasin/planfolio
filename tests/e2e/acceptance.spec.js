@@ -284,8 +284,11 @@ test.describe('acceptance', () => {
       const i = document.createElement('i'); i.style.color = `var(${n})`; document.body.append(i);
       const c = getComputedStyle(i).color; i.remove(); return c;
     }, name);
-    expect(await page.locator('#genBtn').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await tokenColour('--myp'));
+    expect(await page.locator('#genBtn').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await tokenColour('--brand-strong'));
     expect(await page.locator('.seg [data-prog="MYP"] .dot').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await tokenColour('--myp'));
+    await page.click('.seg [data-prog="DP"]');
+    expect(await page.locator('.seg [data-prog="DP"] .dot').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await tokenColour('--dp'));
+    await page.click('.seg [data-prog="MYP"]');
     // Typography: the interface font is the one Word exports use
     const first = new RegExp(`^"?${APP.font}"?,`);
     for (const sel of ['body', '#doc', '#genBtn']) {

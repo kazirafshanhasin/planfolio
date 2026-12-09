@@ -34,20 +34,25 @@
   --line: light-dark(rgb(23 23 23 / 0.09), rgb(237 237 237 / 0.09));
   --line-2: light-dark(rgb(23 23 23 / 0.16), rgb(237 237 237 / 0.16));
 
-  /* Checks only */
-  --positive: light-dark(#16a34a, #4cc38a);
+  /* Brand: the logo's green. --brand marks the site itself (selection, status dots, focus, finished bars);
+     --brand-strong carries white text (buttons); --brand-text is green text on cards. */
+  --brand: #3a8a6c;
+  --brand-strong: #2e7558;
+  --brand-text: light-dark(#2e7558, #7fd1ab);
+  --brand-tint: light-dark(#eaf4ef, rgb(127 209 171 / 0.14));
+
+  /* Checks: passed in brand green, problems in amber */
+  --positive: light-dark(#2e7558, #7fd1ab);
   --warning: light-dark(#b45309, #e5a14c);
 
-  /* Programme colours (both always available, for the MYP and DP dots) */
+  /* Programme colours: orange for MYP, sky blue for DP. Banners carry dark text in both modes. */
   --myp: #f26b1d;
-  --myp-ink: #171717;
-  --myp-deep: #b8470b;
-  --myp-text: light-dark(#b8470b, #ff9f66);
-  --dp: light-dark(#1f3a68, #8fb3ea);
-  --dp-ink: light-dark(#ffffff, #0d1a2e);
-  --dp-navy: #1f3a68;
-  --dp-teal: light-dark(#0f7c80, #5cc8cc);
-  --dp-teal-fixed: #0f7c80;
+  --myp-tint: light-dark(#fff1e6, #3a2214);
+  --myp-text: light-dark(#c2410c, #ff9f66);
+  --dp: #38bdf8;
+  --dp-tint: light-dark(#e0f2fe, #0c2a3c);
+  --dp-text: light-dark(#0369a1, #7dd3fc);
+  --on-programme: #171717;
 
   /* The generated document is always a white page, in both modes */
   --paper: #ffffff;
@@ -56,6 +61,7 @@
   --paper-ink-3: #737373;
   --paper-line: rgb(0 0 0 / 0.1);
   --paper-head: #f4f4f5;
+  --paper-link: #2e7558;
 
   /* Shape and space (4px grid) */
   --r-control: 8px;
@@ -82,11 +88,13 @@
 /* One programme accent at a time */
 :root[data-prog="MYP"] {
   --accent: var(--myp);
-  --accent-ink: var(--myp-ink);
+  --accent-ink: var(--on-programme);
+  --accent-tint: var(--myp-tint);
   --accent-text: var(--myp-text);
 }
 :root[data-prog="DP"] {
   --accent: var(--dp);
-  --accent-ink: var(--dp-ink);
-  --accent-text: var(--dp-teal);
+  --accent-ink: var(--on-programme);
+  --accent-tint: var(--dp-tint);
+  --accent-text: var(--dp-text);
 }

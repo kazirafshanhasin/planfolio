@@ -11,8 +11,8 @@ body {
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; border: 0; background: none; }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
-:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-a { color: var(--accent-text); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+a { color: var(--brand-text); text-underline-offset: 2px; }
 h1, h2, h3, p { margin: 0; }
 /* Interface emphasis comes from colour; bold (700) is kept for the document page */
 b, strong { font-weight: var(--w-regular); color: var(--ink); }

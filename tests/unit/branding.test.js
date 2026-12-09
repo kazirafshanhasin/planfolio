@@ -28,8 +28,8 @@ describe('branding lives in one place', () => {
     expect(hits.map(([p, n, l]) => `${p}:${n} ${l.trim()}`)).toEqual([]);
   });
 
-  it('programme colours are defined only in tokens.css', () => {
-    for (const hex of ['#f26b1d', '#1f3a68', '#0f7c80']) {
+  it('brand and programme colours are defined only in tokens.css', () => {
+    for (const hex of ['#f26b1d', '#38bdf8', '#3a8a6c', '#2e7558']) {
       const where = SRC.filter((p) => code(p).toLowerCase().includes(hex));
       expect(where, hex).toEqual([join('src', 'styles', 'tokens.css')]);
     }
@@ -40,8 +40,14 @@ describe('branding lives in one place', () => {
     expect(where.sort()).toEqual([join('src', 'config.js'), join('src', 'styles', 'tokens.css')].sort());
   });
 
-  it('the logo green #3A8A6C is not an interface colour', () => {
-    expect(SRC.filter((p) => /#3a8a6c/i.test(code(p)))).toEqual([]);
+  it('the logo green is the brand colour, defined once', () => {
+    const tokens = code(join('src', 'styles', 'tokens.css'));
+    expect(tokens).toMatch(/--brand:\s*#3a8a6c;/i);
+    expect(tokens.match(/#3a8a6c/gi)).toHaveLength(1);
+  });
+
+  it('the retired DP navy and teal are gone', () => {
+    expect(SRC.filter((p) => /#1f3a68|#0f7c80|dp-navy|dp-teal/i.test(code(p)))).toEqual([]);
   });
 
   it('config.js builds the disclaimer and donation text from the name', () => {
@@ -82,5 +88,37 @@ describe('a rebrand reaches the Word template', () => {
     }
     vi.doUnmock('../../src/config.js');
     vi.resetModules();
+  });
+});
+
+describe('colour contrast (WCAG AA, 4.5:1 for text)', () => {
+  const lum = (hex) => {
+    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const tokens = readFileSync(join('src', 'styles', 'tokens.css'), 'utf8');
+  /** [light, dark] values of a token written as light-dark(a, b), or [a, a]. */
+  const tok = (name) => {
+    const m = tokens.match(new RegExp(`--${name}:\\s*([^;]+);`));
+    const v = m[1].trim();
+    const ld = v.match(/light-dark\((#[0-9a-f]{6}),\s*(#[0-9a-f]{6})\)/i);
+    return ld ? [ld[1], ld[2]] : [v, v];
+  };
+  const [cardL, cardD] = tok('card');
+  it('white button text on the deeper green', () => expect(ratio('#ffffff', tok('brand-strong')[0])).toBeGreaterThanOrEqual(4.5));
+  it('dark text on the MYP and DP banners', () => {
+    expect(ratio('#171717', tok('myp')[0])).toBeGreaterThanOrEqual(4.5);
+    expect(ratio('#171717', tok('dp')[0])).toBeGreaterThanOrEqual(4.5);
+  });
+  it('programme and link text on cards and tints, light and dark', () => {
+    for (const name of ['myp-text', 'dp-text', 'brand-text']) {
+      expect(ratio(tok(name)[0], cardL), name).toBeGreaterThanOrEqual(4.5);
+      expect(ratio(tok(name)[1], cardD), name).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(ratio(tok('myp-text')[0], tok('myp-tint')[0])).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(tok('dp-text')[0], tok('dp-tint')[0])).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(tok('myp-text')[1], tok('myp-tint')[1])).toBeGreaterThanOrEqual(4.5);
+    expect(ratio(tok('dp-text')[1], tok('dp-tint')[1])).toBeGreaterThanOrEqual(4.5);
   });
 });
