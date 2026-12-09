@@ -51,7 +51,7 @@ export function teacherBrief(tool, c) {
   return JSON.stringify({
     document: T(tool).name, programme: c.prog, subjectGroup: c.group, subject: c.subject, year: c.year, level: c.level,
     version: c.prog === 'MYP' ? c.framework : `${c.session} ${c.exam}`, unit: c.unit, topics: c.topics,
-    minutesPerLesson: c.dur, quantity: c.qty, quantityMeans: T(tool).qty, lessonsPerWeek: c.lpw, totalMarks: c.marks, calculator: c.calc,
+    minutesPerLesson: c.dur, quantity: c.qty, quantityMeans: T(tool).qty, lessonsPerWeek: c.lpw, classSize: c.classSize || undefined, totalMarks: c.marks, calculator: c.calc,
     objectives: c.obj, readiness: c.ready, classContext: c.ctx,
   }, null, 1);
 }
