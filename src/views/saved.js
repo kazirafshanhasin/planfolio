@@ -106,7 +106,7 @@ export function initSaved() {
     e.target.value = '';
     if (!f) return;
     if (f.size > 5e6) { toast('That file is too large.'); return; }
-    try { const n = await importBackup(await f.text()); emit('docs'); toast(`Imported ${n} documents.`); }
+    try { const n = await importBackup(await f.text()); emit('docs'); emit('terms'); toast(`Imported ${n.docs} documents${n.terms ? ` and ${n.terms} term sets` : ''}.`); }
     catch { toast(`Not a ${APP.name} backup file.`); }
   });
 }

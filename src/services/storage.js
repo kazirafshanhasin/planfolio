@@ -10,17 +10,19 @@ const BACKUP_APP = 'Planfolio';
 const DB = 'planfolio';
 const STORE = 'documents';
 const REFS = 'references'; // reference files the teacher chose to keep
+const TERMS = 'terms'; // term sets: a whole term's documents
 let dbp = null;
 
 function db() {
   if (!dbp) {
-    dbp = openDB(DB, 2, {
+    dbp = openDB(DB, 3, {
       upgrade(d, oldVersion) {
         if (oldVersion < 1) {
           const s = d.createObjectStore(STORE, { keyPath: 'id' });
           s.createIndex('updated', 'updated');
         }
         if (oldVersion < 2) d.createObjectStore(REFS, { keyPath: 'id' });
+        if (oldVersion < 3) d.createObjectStore(TERMS, { keyPath: 'id' });
       },
     });
   }
@@ -55,6 +57,48 @@ export function normalise(d) {
   };
 }
 
+const DOC_STATUS = ['waiting', 'done', 'failed'];
+const TERM_KINDS = ['unit', 'lesson', 'formative', 'summative'];
+const cleanFields = (o) => {
+  const out = {};
+  for (const [k, v] of Object.entries(o && typeof o === 'object' ? o : {})) {
+    if (/key/i.test(k)) continue;
+    out[k] = typeof v === 'number' || typeof v === 'boolean' ? v : v && typeof v === 'object' ? cleanFields(v) : scrubKey(str(v, 20000));
+  }
+  return out;
+};
+
+/**
+ * Shape and clean a term. The key is scrubbed from every text field. A document that was being drafted when the
+ * tab closed comes back waiting, and a term that was drafting comes back paused, ready for Continue drafting.
+ */
+export function normaliseTerm(t) {
+  const docs = (Array.isArray(t?.docs) ? t.docs : []).filter((d) => d && TERM_KINDS.includes(d.kind)).slice(0, 600).map((d) => ({
+    id: str(d.id, 80),
+    kind: d.kind,
+    n: Number(d.n) || 0,
+    date: str(d.date, 10),
+    title: scrubKey(str(d.title || 'Untitled', 200)),
+    text: scrubKey(cleanText(d.text || '')),
+    status: DOC_STATUS.includes(d.status) ? d.status : 'waiting',
+    edited: d.edited === true,
+    lesson: d.lesson ? cleanFields(d.lesson) : undefined,
+    ctx: cleanFields(d.ctx),
+  }));
+  return {
+    id: str(t?.id || `term-${newId()}`, 80),
+    title: scrubKey(str(t?.title || 'Untitled term', 200)),
+    prog: t?.prog === 'DP' ? 'DP' : 'MYP',
+    brief: cleanFields(t?.brief),
+    calendar: t?.calendar && typeof t.calendar === 'object' ? JSON.parse(scrubKey(JSON.stringify(t.calendar))) : { lessons: [], weeks: 0, minutes: 0, totalMinutes: 0 },
+    docs,
+    status: ['done', 'paused', 'stopped'].includes(t?.status) ? t.status : 'paused',
+    note: scrubKey(str(t?.note, 300)),
+    created: str(t?.created, 40),
+    updated: str(t?.updated, 40),
+  };
+}
+
 export const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 export async function allDocs() {
@@ -75,20 +119,40 @@ export async function countDocs() { return (await db()).count(STORE); }
 export async function exportBackup(ctx) {
   const docs = (await allDocs()).map(normalise);
   const safeCtx = normalise({ ctx }).ctx;
-  return scrubKey(JSON.stringify({ app: BACKUP_APP, version: 2, exported: new Date().toISOString(), docs, ctx: safeCtx }, null, 1));
+  const terms = (await allTerms()).map(normaliseTerm);
+  return scrubKey(JSON.stringify({ app: BACKUP_APP, version: 3, exported: new Date().toISOString(), docs, terms, ctx: safeCtx }, null, 1));
 }
 
-/** Import a backup file's text. Returns the number of documents added. */
-export async function importBackup(json) {
-  const j = JSON.parse(json);
+/** Read and clean a backup file's text: { docs, terms }. Version 2 files have no terms. */
+export function parseBackup(json) {
+  let j;
+  try { j = JSON.parse(json); } catch { j = null; }
   if (j?.app !== BACKUP_APP || !Array.isArray(j.docs)) throw new Error(`Not a ${APP.name} backup file.`);
-  const ok = j.docs.filter((d) => d && typeof d.text === 'string' && TOOL_IDS.includes(d.tool)).slice(0, 500).map(normalise);
-  const d = await db();
-  const tx = d.transaction(STORE, 'readwrite');
-  for (const rec of ok) await tx.store.put(rec);
-  await tx.done;
-  return ok.length;
+  const docs = j.docs.filter((d) => d && typeof d.text === 'string' && TOOL_IDS.includes(d.tool)).slice(0, 500).map(normalise);
+  const terms = (Array.isArray(j.terms) ? j.terms : []).filter((t) => t && Array.isArray(t.docs)).slice(0, 100).map(normaliseTerm);
+  return { docs, terms };
 }
+
+/** Import a backup file's text. Returns how many documents and terms were added. */
+export async function importBackup(json) {
+  const { docs, terms } = parseBackup(json);
+  const d = await db();
+  const tx = d.transaction([STORE, TERMS], 'readwrite');
+  for (const rec of docs) await tx.objectStore(STORE).put(rec);
+  for (const t of terms) await tx.objectStore(TERMS).put(t);
+  await tx.done;
+  return { docs: docs.length, terms: terms.length };
+}
+
+// ---------- term sets ----------
+export async function allTerms() { return ((await db()).getAll(TERMS)).then((ts) => ts.sort((a, b) => String(b.updated).localeCompare(String(a.updated)))); }
+export async function getTerm(id) { const t = await (await db()).get(TERMS, id); return t ? normaliseTerm(t) : null; }
+export async function putTerm(t) {
+  const rec = normaliseTerm({ ...t, updated: new Date().toISOString() });
+  await (await db()).put(TERMS, rec);
+  return rec;
+}
+export async function deleteTerm(id) { await (await db()).delete(TERMS, id); }
 
 // ---------- reference files the teacher chose to keep ----------
 export async function allRefs() { return (await db()).getAll(REFS); }
