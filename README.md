@@ -1,11 +1,14 @@
 # Planfolio
 
-Free planning documents for IB MYP and DP teachers: annual plans, unit plans, lessons, formative and summative assessments, markschemes, worksheets, differentiated tasks, homework and slide content.
+Free planning documents for IB MYP and DP teachers. One short form drafts a whole term for a unit: a landscape unit planner, a dated portrait lesson plan for every lesson, formative assessments and a summative assessment, each with its markscheme. Teachers review and edit each document, then download everything as Word files.
+
+Single documents are under More tools: annual plans, unit plans, lessons, formative and summative assessments, markschemes, worksheets, differentiated tasks, homework and slide content.
 
 - Live site: https://kazirafshanhasin.github.io/planfolio/
 - No login, no server, no cost. Documents stay in the teacher's browser.
 - AI drafts use each teacher's own free Gemini API key, sent from the browser straight to Google.
 - Without a key, every tool produces a clearly labelled demo template.
+- Term sets follow a Sunday–Thursday or Monday–Friday school week, pause at Gemini's free limit and continue later without losing finished documents.
 
 Planfolio is an independent tool, not affiliated with or endorsed by the International Baccalaureate Organization.
 
