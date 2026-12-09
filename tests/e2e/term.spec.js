@@ -175,3 +175,30 @@ test('new screens fit 390px and work from the keyboard', async ({ page }) => {
   await expect(page).toHaveURL(/lesson-1$/);
   for (const h of ['terms', 'more-tools']) { await page.goto(`./#${h}`); expect(await sideways(), h).toBe(0); }
 });
+
+test('switching programme on the form keeps what the teacher typed', async ({ page }) => {
+  await page.goto('./#new-term');
+  await page.fill('#tUnit', 'Typed unit');
+  await page.fill('#tTopics', 'Typed topic one; typed topic two');
+  await page.fill('#tHours', '33');
+  await page.click('.seg [data-prog="DP"]');
+  await expect(page.locator('#tUnit')).toHaveValue('Typed unit');
+  await expect(page.locator('#tTopics')).toHaveValue('Typed topic one; typed topic two');
+  await expect(page.locator('#tHours')).toHaveValue('33');
+  await expect(page.locator('#tYear option').first()).toHaveText('DP 1');
+});
+
+test('deleting a term while it drafts removes it for good', async ({ page }) => {
+  let n = 0;
+  await withGemini(page, async (body) => { n++; if (n >= 2) await new Promise((r) => setTimeout(r, 1500)); return batchReply(body); });
+  await fillTerm(page, { ...FRACTIONS, end: '2027-01-28' });
+  await page.click('#tMake');
+  await expect(page.locator('#tbStop')).toBeVisible();
+  await page.goto('./#terms');
+  page.once('dialog', (d) => d.accept());
+  await page.click('button[aria-label="Delete Fractions"]');
+  await expect(page.locator('#termList .trow')).toHaveCount(0);
+  await page.waitForTimeout(2500); // the request that was running finishes
+  await page.reload();
+  await expect(page.locator('#termList .trow')).toHaveCount(0);
+});

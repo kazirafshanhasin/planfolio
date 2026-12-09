@@ -17,6 +17,7 @@ const BRIEF_KEY = 'pf-term-brief';
 const WEEK = { 'sun-thu': 'Sunday to Thursday', 'mon-fri': 'Monday to Friday' };
 const live = new Map(); // termId -> the term object being shown or drafted
 const running = new Map(); // termId -> AbortController
+const deleted = new Set(); // terms deleted this session: a draft still finishing must not save them again
 let shown = null; // termId on screen
 let waitNote = '';
 let privacyCheck = async () => true;
@@ -47,6 +48,14 @@ function nextDay(from, week) {
   const first = week === 'sun-thu' ? 0 : 1;
   while (d.getUTCDay() !== first) d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);
+}
+
+/** After a programme switch: new subject, year and level lists, and nothing the teacher typed is lost. */
+export function refreshTermSelects() {
+  const typed = readTermForm();
+  fillSelects({ ...saved(), prog: S.prog, group: undefined, subject: undefined, year: undefined, level: undefined, exam: undefined });
+  calcLine();
+  return typed;
 }
 
 /** Fill the form from the last term (or the shared brief), with sensible dates the first time. */
@@ -142,7 +151,7 @@ async function startDrafting(t) {
   const res = await runQueue(t, {
     mode: t.mode,
     generate: (req) => generate({ model: t.model || S.model, ...req }),
-    save: (x) => putTerm(x).catch(() => null),
+    save: (x) => (deleted.has(x.id) ? null : putTerm(x).catch(() => null)),
     signal: ac.signal,
     onProgress: (x, info) => {
       waitNote = info?.waiting ? `Waiting for Gemini's free limit, about ${Math.round(info.waiting / 1000)} seconds` : '';
@@ -322,7 +331,7 @@ export async function openTermDoc(id, docId) {
 async function keepEdit({ termId, docId, text }) {
   const t = await load(termId);
   const d = t?.docs.find((x) => x.id === docId);
-  if (!d) return;
+  if (!d || deleted.has(termId)) return;
   const body = stripStamp(text);
   if (!body || /^# .*\n+_Not drafted yet/.test(body) || body === String(d.text).trim()) return;
   d.text = body;
@@ -358,6 +367,7 @@ export async function renderTerms() {
       }),
       btn('Delete', 'Delete', async () => {
         if (!window.confirm(`Delete the term set "${t.title}" from this browser?`)) return;
+        deleted.add(t.id);
         running.get(t.id)?.abort();
         live.delete(t.id);
         await deleteTerm(t.id); emit('terms'); renderTerms();

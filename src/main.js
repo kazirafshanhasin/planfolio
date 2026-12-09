@@ -11,7 +11,7 @@ import { $, $$, el } from './lib/dom.js';
 import { S, prefs, ensureCtx, on } from './state.js';
 import { TOOLS, byHash } from './modules/index.js';
 import { initTool, openTool, seedFirstDraft, showResult, privacyOK } from './views/tool.js';
-import { initTerms, renderNewTerm, renderTerms, openTerm, openTermDoc, termCount } from './views/term.js';
+import { initTerms, renderNewTerm, refreshTermSelects, renderTerms, openTerm, openTermDoc, termCount } from './views/term.js';
 import { initSaved, renderSaved, updateCount } from './views/saved.js';
 import { initAiConnection, keyUI } from './views/ai-connection.js';
 import { initCurriculum } from './views/curriculum.js';
@@ -108,7 +108,7 @@ function setProg(p) {
   ensureCtx();
   $('#progBadge').textContent = S.prog;
   if (S.view === 'tool') openTool();
-  if (S.view === 'new-term') renderNewTerm();
+  if (S.view === 'new-term') refreshTermSelects();
 }
 
 function initTheme() {
