@@ -70,7 +70,8 @@ export async function renderSaved() {
 }
 
 export async function updateCount() {
-  try { $('#docCount').textContent = String(await countDocs()); } catch { $('#docCount').textContent = '0'; }
+  const n = $('#docCount'); // the Saved documents count, where a page shows it
+  if (n) { try { n.textContent = String(await countDocs()); } catch { n.textContent = '0'; } }
 }
 
 function download(blob, name) {

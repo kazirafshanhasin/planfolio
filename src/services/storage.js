@@ -89,6 +89,8 @@ export function normaliseTerm(t) {
     id: str(t?.id || `term-${newId()}`, 80),
     title: scrubKey(str(t?.title || 'Untitled term', 200)),
     prog: t?.prog === 'DP' ? 'DP' : 'MYP',
+    mode: t?.mode === 'ai' ? 'ai' : 'demo',
+    model: str(t?.model, 80),
     brief: cleanFields(t?.brief),
     calendar: t?.calendar && typeof t.calendar === 'object' ? JSON.parse(scrubKey(JSON.stringify(t.calendar))) : { lessons: [], weeks: 0, minutes: 0, totalMinutes: 0 },
     docs,

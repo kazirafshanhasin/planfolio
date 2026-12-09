@@ -10,8 +10,8 @@ import { useKatex } from './lib/markdown.js';
 import { $, $$, el } from './lib/dom.js';
 import { S, prefs, ensureCtx, on } from './state.js';
 import { TOOLS, byHash } from './modules/index.js';
-import { initTool, openTool, seedFirstDraft, showResult } from './views/tool.js';
-import { renderDash } from './views/dashboard.js';
+import { initTool, openTool, seedFirstDraft, showResult, privacyOK } from './views/tool.js';
+import { initTerms, renderNewTerm, renderTerms, openTerm, openTermDoc, termCount } from './views/term.js';
 import { initSaved, renderSaved, updateCount } from './views/saved.js';
 import { initAiConnection, keyUI } from './views/ai-connection.js';
 import { initCurriculum } from './views/curriculum.js';
@@ -20,8 +20,10 @@ import { APP } from './config.js';
 
 useKatex(katex);
 
-const VIEWS = { dashboard: 'Dashboard', 'saved-documents': 'Saved documents', curriculum: 'Curriculum resources', 'connect-ai': 'AI connection', help: 'Help and about' };
-const SECTION = { dashboard: 'v-dashboard', 'saved-documents': 'v-saved', curriculum: 'v-curriculum', 'connect-ai': 'v-connect-ai', help: 'v-help' };
+const VIEWS = { 'new-term': 'New term', terms: 'My terms', 'more-tools': 'More tools', 'saved-documents': 'Saved documents', curriculum: 'Curriculum resources', 'connect-ai': 'AI connection', help: 'Help and about' };
+const SECTION = { 'new-term': 'v-new-term', terms: 'v-terms', 'more-tools': 'v-more-tools', 'saved-documents': 'v-saved', curriculum: 'v-curriculum', 'connect-ai': 'v-connect-ai', help: 'v-help' };
+// Which menu item is lit for pages that are not in the menu themselves.
+const NAV_FOR = { 'saved-documents': 'more-tools', curriculum: 'more-tools', tool: 'more-tools', term: 'terms', termdoc: 'terms' };
 
 function buildNav() {
   const n = $('#nav');
@@ -33,40 +35,55 @@ function buildNav() {
     if (extra) b.append(extra);
     n.append(b);
   };
-  add('dashboard', 'Dashboard');
-  let g = '';
-  for (const t of TOOLS) {
-    if (t.group !== g) { g = t.group; n.append(el('div', g, 'ngroup')); }
-    add(t.hash, t.name);
-  }
-  n.append(el('div', 'Workspace', 'ngroup'));
-  const cnt = el('span', '0', 'count');
-  cnt.id = 'docCount';
-  add('saved-documents', 'Saved documents', cnt);
-  add('curriculum', 'Curriculum resources');
+  add('new-term', 'New term');
+  const tc = el('span', '0', 'count');
+  tc.id = 'termCount';
+  add('terms', 'My terms', tc);
+  add('more-tools', 'More tools');
+  n.append(el('div', 'Settings', 'ngroup'));
   add('connect-ai', 'AI connection');
   add('help', 'Help and about');
 }
 
-function route() {
-  const h = decodeURIComponent((location.hash || '#dashboard').slice(1));
+async function route() {
+  let h = decodeURIComponent((location.hash || '#new-term').slice(1));
+  if (h === 'dashboard') h = 'new-term';
   const tool = byHash(h);
+  const termPath = h.startsWith('term/') ? h.split('/').slice(1) : null;
   $$('.view').forEach((v) => v.classList.add('hidden'));
-  if (tool) {
+  let title;
+  if (termPath && termPath.length >= 2) {
+    S.view = 'termdoc';
+    const d = await openTermDoc(termPath[0], termPath[1]);
+    if (!d) { location.hash = `term/${termPath[0]}`; return; }
+    $('#v-tool').classList.remove('hidden');
+    openTool();
+    title = d.title;
+  } else if (termPath) {
+    S.view = 'term';
+    S.termDoc = null;
+    $('#v-term').classList.remove('hidden');
+    const t = await openTerm(termPath[0]);
+    title = t ? t.title : 'Term set';
+  } else if (tool) {
     S.view = 'tool';
+    S.termDoc = null;
     S.tool = tool.id;
     $('#v-tool').classList.remove('hidden');
     openTool();
+    title = tool.name;
   } else {
-    S.view = VIEWS[h] ? h : 'dashboard';
+    S.termDoc = null;
+    S.view = VIEWS[h] ? h : 'new-term';
     $(`#${SECTION[S.view]}`).classList.remove('hidden');
     if (S.view === 'saved-documents') renderSaved();
-    if (S.view === 'dashboard') renderDash();
+    if (S.view === 'new-term') renderNewTerm();
+    if (S.view === 'terms') renderTerms();
+    title = VIEWS[S.view];
   }
-  const title = tool ? tool.name : VIEWS[S.view];
   $('#crumb').textContent = title;
   document.title = `${title} · ${APP.name}`;
-  const current = tool ? tool.hash : S.view;
+  const current = NAV_FOR[S.view] || S.view;
   $$('.nav').forEach((b) => {
     if (b.dataset.go === current) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
@@ -75,6 +92,8 @@ function route() {
   $('.nav[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   window.scrollTo(0, 0);
 }
+
+async function updateTermCount() { $('#termCount').textContent = String(await termCount()); }
 
 function go(hash) {
   if (location.hash === `#${hash}`) route();
@@ -89,7 +108,7 @@ function setProg(p) {
   ensureCtx();
   $('#progBadge').textContent = S.prog;
   if (S.view === 'tool') openTool();
-  if (S.view === 'dashboard') renderDash();
+  if (S.view === 'new-term') renderNewTerm();
 }
 
 function initTheme() {
@@ -119,6 +138,7 @@ async function boot() {
   initTheme();
   buildNav();
   await initTool();
+  initTerms({ privacy: privacyOK });
   initSaved();
   initAiConnection();
   initCurriculum();
@@ -134,13 +154,14 @@ async function boot() {
 
   on('go', go);
   on('prog', setProg);
-  on('docs', () => { updateCount(); if (S.view === 'saved-documents') renderSaved(); if (S.view === 'dashboard') renderDash(); });
-  on('key', () => { if (S.view === 'dashboard') renderDash(); if (S.view === 'tool') showResult(); });
-  on('ctx', () => { if (S.view === 'dashboard') renderDash(); });
+  on('docs', () => { updateCount(); if (S.view === 'saved-documents') renderSaved(); });
+  on('terms', () => { updateTermCount(); if (S.view === 'terms') renderTerms(); });
+  on('key', () => { if (S.view === 'tool' || S.view === 'termdoc') showResult(); });
 
   setProg(S.prog);
   keyUI();
   updateCount();
+  updateTermCount();
   seedFirstDraft();
   window.addEventListener('hashchange', route);
   route();

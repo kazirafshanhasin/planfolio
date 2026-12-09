@@ -27,6 +27,7 @@ export const S = {
   redo: [],
   audience: 'teacher', // teacher, student or markscheme view
   proposal: null, // a change waiting for Accept or Reject
+  termDoc: null, // { termId, docId, title, label } while a term set's document is open in the workspace
   uploads: [], // reference files: { id, name, kind, size, text, truncated }
   model: prefs.get('pf-model', GEMINI.defaultModel),
   models: prefs.get('pf-models', [GEMINI.defaultModel, GEMINI.lightModel]),

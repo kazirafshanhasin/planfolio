@@ -180,5 +180,5 @@ export async function makeDocx(text, meta, options = {}) {
       ],
     }],
   });
-  return options.asBuffer ? Packer.toBuffer(doc) : Packer.toBlob(doc);
+  return options.asBuffer ? Packer.toArrayBuffer(doc) : Packer.toBlob(doc);
 }

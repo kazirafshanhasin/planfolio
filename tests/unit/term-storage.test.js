@@ -24,6 +24,12 @@ describe('stored terms', () => {
     expect(normaliseTerm({ ...t, status: 'drafting' }).status).toBe('paused');
   });
 
+  it('remember whether they were drafted by AI, and with which model', () => {
+    const n = normaliseTerm({ ...newTerm(BRIEF), mode: 'ai', model: 'gemini-3.5-flash' });
+    expect([n.mode, n.model]).toEqual(['ai', 'gemini-3.5-flash']);
+    expect(normaliseTerm(newTerm(BRIEF)).mode).toBe('demo');
+  });
+
   it('keep a sensible title', () => {
     expect(normaliseTerm({ ...newTerm(BRIEF), title: 'x'.repeat(500) }).title).toHaveLength(200);
   });

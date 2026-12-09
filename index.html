@@ -52,28 +52,73 @@
       </div>
     </header>
 
-    <!-- Dashboard -->
-    <section class="view" id="v-dashboard">
-      <div class="vhead"><div><h1 id="dashTitle">Planning</h1><p id="dashSub"></p></div><button class="btn" type="button" data-go="lesson-plan">Plan a lesson</button></div>
-      <div class="stack">
-        <div class="progs">
-          <div class="prog myp"><h2><span class="dot myp"></span>MYP</h2><p>Years 1 to 5, eight subject groups, criteria A to D, units built on concepts and global contexts</p><button class="ghost" type="button" data-pickprog="MYP">Plan for MYP</button></div>
-          <div class="prog dp"><h2><span class="dot dp"></span>DP</h2><p>Years 1 and 2, SL and HL courses, exam sessions and syllabus versions</p><button class="ghost" type="button" data-pickprog="DP">Plan for DP</button></div>
+    <!-- New term: one form for a whole term -->
+    <section class="view" id="v-new-term">
+      <div class="vhead"><div><h1>New term</h1><p>One form drafts the whole term: a unit planner, a dated plan for every lesson, formatives and the summative with markschemes</p></div></div>
+      <form class="panel pad termform" id="termForm" novalidate>
+        <div class="tgrid3">
+          <div class="field"><label for="tGroup">Subject group</label><select id="tGroup"></select></div>
+          <div class="field"><label for="tSubject">Subject or course</label><select id="tSubject"></select></div>
+          <div class="two"><div class="field"><label for="tYear">Year</label><select id="tYear"></select></div><div class="field"><label for="tLevel">Level</label><select id="tLevel"></select></div></div>
         </div>
-        <div class="panel pad">
-          <h2 class="ptitle">Teaching context</h2><p class="psub">Entered once and shared by all ten tools. Change it in any tool's planning brief.</p>
-          <div class="ctx" id="ctxCards"></div>
-          <h2 class="ptitle mt-24">Workflow</h2><p class="psub">Each step can start from the one before it</p>
-          <div class="flow" id="flow"></div>
+        <div class="tgrid2">
+          <div class="field"><label for="tUnit">Unit name <span class="req">required</span></label><input id="tUnit" maxlength="160" required autocomplete="off"></div>
+          <div class="two"><div class="field"><label for="tClass">Class size</label><input id="tClass" type="number" min="1" max="60" value="24" inputmode="numeric"></div><div class="field"><label for="tHours">Total hours</label><input id="tHours" type="number" min="1" max="400" value="40" inputmode="numeric"></div></div>
         </div>
-        <div class="panel pad callout" id="keyCallout"><div><h2 class="ptitle">Demo templates until you add a Gemini key</h2><p class="psub">A free key from Google AI Studio takes about two minutes</p></div><button class="ghost" type="button" data-go="connect-ai">Add key</button></div>
-        <div class="panel pad"><h2 class="ptitle mb-8">Recent documents</h2><div class="list" id="recent"></div></div>
-      </div>
+        <div class="field"><label for="tTopics">Topics, in teaching order <span class="req">required</span></label><textarea id="tTopics" rows="3" maxlength="3000" required placeholder="One per line, or separated by semicolons"></textarea></div>
+        <div class="tgrid4">
+          <div class="field"><label for="tStart">Term starts</label><input id="tStart" type="date" required></div>
+          <div class="field"><label for="tEnd">Term ends</label><input id="tEnd" type="date" required></div>
+          <div class="field"><label for="tPerWeek">Lessons per week</label><input id="tPerWeek" type="number" min="1" max="10" value="4" inputmode="numeric"></div>
+          <fieldset class="field weekseg"><legend>School week</legend>
+            <label><input type="radio" name="tWeek" value="sun-thu"><span>Sun–Thu</span></label><label><input type="radio" name="tWeek" value="mon-fri" checked><span>Mon–Fri</span></label>
+          </fieldset>
+        </div>
+        <p class="hint" id="tCalc" aria-live="polite"></p>
+        <details class="tmore"><summary>More options</summary>
+          <div class="tgrid4">
+            <div class="field" id="tMypVer"><label for="tFramework">MYP framework</label><select id="tFramework"><option>Established MYP framework</option><option>Enhanced framework (school confirmed)</option></select></div>
+            <div class="field tdp"><label for="tSession">Exam session</label><select id="tSession"><option>May</option><option>November</option></select></div>
+            <div class="field tdp"><label for="tExam">Exam year</label><input id="tExam" type="number" min="2026" max="2035" value="2027" inputmode="numeric"></div>
+            <div class="field"><label for="tMinutes">Lesson length (minutes)</label><input id="tMinutes" type="number" min="15" max="240" inputmode="numeric" placeholder="Worked out"></div>
+            <div class="field"><label for="tLang">Language</label><input id="tLang" value="English" maxlength="60"></div>
+          </div>
+          <div class="field mb-0"><label for="tNotes">Notes for the AI, such as guide wording or school requirements</label><textarea id="tNotes" rows="3" maxlength="20000"></textarea></div>
+        </details>
+        <div class="tactions"><p class="fstatus" id="tStatus" role="status" aria-live="polite"></p><button class="btn tall" type="submit" id="tMake">Make the term set</button></div>
+        <p class="privacy">With your own key, the brief goes from this browser straight to Google's Gemini API. Never enter student names or personal data.</p>
+      </form>
+    </section>
+
+    <!-- One term set -->
+    <section class="view hidden" id="v-term">
+      <section class="banner" id="tbBanner" aria-labelledby="tbTitle">
+        <div class="bmain"><p id="tbProg"></p><h1 id="tbTitle"></h1><p id="tbWhen"></p></div>
+        <div class="bstats" id="tbStats"></div>
+      </section>
+      <div class="chiprow" id="tbChips"></div>
+      <div class="tbstate"><p id="tbNote" role="status" aria-live="polite"></p><div class="acts gap-8"><button class="ghost tall hidden" type="button" id="tbStop">Stop drafting</button><button class="btn hidden" type="button" id="tbContinue">Continue drafting</button></div></div>
+      <div class="tcards" id="tbTypes"></div>
+      <h2 class="lhead">Lesson plans</h2>
+      <div class="lgrid" id="tbLessons"></div>
+      <div class="tbfoot"><button class="btn tall" type="button" id="tbDownload">Download everything</button></div>
+    </section>
+
+    <!-- My terms -->
+    <section class="view hidden" id="v-terms">
+      <div class="vhead"><div><h1>My terms</h1><p>Term sets made in this browser. They don't sync between devices, so export a backup from Saved documents now and then.</p></div><button class="btn" type="button" data-go="new-term">New term</button></div>
+      <div class="panel"><div class="list" id="termList"></div></div>
+    </section>
+
+    <!-- More tools -->
+    <section class="view hidden" id="v-more-tools">
+      <div class="vhead"><div><h1>More tools</h1><p>Make one document at a time, with the full planning brief</p></div></div>
+      <div class="toolgrid" id="toolGrid"></div>
     </section>
 
     <!-- Tool workspace, shared by all ten modules -->
     <section class="view hidden" id="v-tool">
-      <div class="vhead"><div><h1 id="toolTitle">Lesson planner</h1><p id="toolDesc"></p></div></div>
+      <div class="vhead"><div><h1 id="toolTitle">Lesson planner</h1><p id="toolDesc"></p></div><button class="ghost tall hidden" type="button" id="backToTerm">Back to term</button></div>
       <div class="work">
         <section class="panel" aria-label="Planning brief">
           <div class="phead"><h2 class="ptitle">Planning brief</h2><span class="badge" id="progBadge">MYP</span></div>

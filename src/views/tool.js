@@ -21,7 +21,7 @@ import { APP } from '../config.js';
 export { readCtx, saveCtx };
 
 /** Drafts are kept per programme and tool, so an MYP draft never shows under DP. */
-export const rk = (tool = S.tool, prog = S.prog) => `${prog}:${tool}`;
+export const rk = (tool = S.tool, prog = S.prog) => (S.termDoc ? `term:${S.termDoc.termId}:${S.termDoc.docId}` : `${prog}:${tool}`);
 const cur = () => S.results[rk()];
 
 // ---------- drafts survive a refresh ----------
@@ -31,6 +31,7 @@ function persistDrafts() {
   persistTimer = setTimeout(() => {
     const safe = {};
     for (const [k, r] of Object.entries(S.results)) {
+      if (k.startsWith('term:')) continue;
       safe[k] = { ...r, text: scrubKey(r.text), parent: r.parent ? { ...r.parent, text: scrubKey(r.parent.text).slice(0, 40000) } : null };
     }
     if (!prefs.set('pf-drafts', safe)) toast('This browser is full, so the draft will not survive a refresh. Press Save to keep it.');
@@ -110,6 +111,7 @@ export function showResult({ keepMode = false } = {}) {
   $('#tPrev').setAttribute('aria-pressed', String(!edit));
   $('#tEdit').setAttribute('aria-pressed', String(edit));
   ['#aSave', '#aCopy', '#aDocx', '#aPdf', '#tEdit'].forEach((s) => { $(s).disabled = !has; });
+  $('#aSave').classList.toggle('hidden', !!S.termDoc); // term documents save themselves
   $('#aUndo').disabled = !S.undo.some((e) => e.key === rk());
   $('#aRedo').disabled = !S.redo.some((e) => e.key === rk());
   showProposal();
@@ -157,6 +159,7 @@ export function showResult({ keepMode = false } = {}) {
     });
   } else nx.classList.add('hidden');
   $('#words').textContent = `${wordCount(r.text)} words`;
+  if (S.termDoc) { nx.classList.add('hidden'); emit('termdoc', { ...S.termDoc, text: r.text }); }
   persistDrafts();
 }
 
@@ -164,8 +167,11 @@ export function openTool() {
   const t = T(S.tool);
   ensureCtx();
   editBase = null;
-  $('#toolTitle').textContent = t.name;
-  $('#toolDesc').textContent = t.desc;
+  const td = S.termDoc;
+  $('#v-tool').classList.toggle('termdoc', !!td);
+  $('#backToTerm').classList.toggle('hidden', !td);
+  $('#toolTitle').textContent = td ? td.title : t.name;
+  $('#toolDesc').textContent = td ? td.label : t.desc;
   $('#qtyLabel').textContent = t.qty;
   $('#fQty').max = t.max;
   $('#fQty').value = S.qty[t.id] || t.def;
@@ -178,7 +184,7 @@ export function openTool() {
 }
 
 // ---------- privacy notice before the first AI request ----------
-function privacyOK() {
+export function privacyOK() {
   if (prefs.get('pf-privacy-ack', false)) return Promise.resolve(true);
   const d = $('#privacy');
   return new Promise((resolve) => {
@@ -348,7 +354,7 @@ function acceptProposal() {
   }
   snapshot();
   S.results[rk()] = { ...r, text: next, ctx: p.ctxPatch ? { ...r.ctx, ...p.ctxPatch } : r.ctx };
-  if (p.ctxPatch?.dur) { $('#fDur').value = p.ctxPatch.dur; saveCtx(); }
+  if (p.ctxPatch?.dur && !S.termDoc) { $('#fDur').value = p.ctxPatch.dur; saveCtx(); }
   S.proposal = null;
   showResult();
   toast('Change accepted. Undo brings back the previous version.');
@@ -423,6 +429,7 @@ export async function initTool() {
     catch { setMode(true); $('#editor').select(); toast('Press Ctrl+C (or Cmd+C) to copy the selected text.'); }
   });
   initExportDialog();
+  $('#backToTerm').addEventListener('click', () => { commitEdit(); if (S.termDoc) emit('go', `term/${S.termDoc.termId}`); });
   const exportJob = { view: exportView, fileName: fname, download };
   $('#aDocx').addEventListener('click', () => { commitEdit(); openExport('docx', exportJob); });
   $('#aPdf').addEventListener('click', () => { commitEdit(); openExport('pdf', exportJob); });

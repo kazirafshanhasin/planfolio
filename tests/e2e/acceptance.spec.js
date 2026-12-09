@@ -222,7 +222,7 @@ test.describe('acceptance', () => {
     await expect(page.locator('input[type="password"]')).toHaveCount(1); // the teacher's own Gemini key field, never a Planfolio login
     await expect(page.getByRole('button', { name: /sign in|log in|sign up|register/i })).toHaveCount(0);
     await expect(page.getByRole('link', { name: /sign in|log in|sign up|register/i })).toHaveCount(0);
-    await expect(page.locator('#v-dashboard')).toBeVisible();
+    await expect(page.locator('#v-new-term')).toBeVisible();
     for (const hash of ['lesson-plan', 'summative', 'saved-documents', 'curriculum', 'help']) {
       await page.goto(`./#${hash}`);
       await expect(page.locator(`#v-${hash === 'lesson-plan' || hash === 'summative' ? 'tool' : hash.replace('-documents', '')}`)).toBeVisible();

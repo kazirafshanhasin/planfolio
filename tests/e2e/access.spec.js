@@ -1,7 +1,7 @@
 // Keyboard navigation, the 390px layout on every view, and theme switching that sticks.
 import { test, expect } from '@playwright/test';
 
-const HASHES = ['dashboard', 'annual-plan', 'unit-plan', 'lesson-plan', 'formative', 'summative', 'markscheme', 'worksheet', 'differentiated', 'homework', 'slides', 'saved-documents', 'curriculum', 'connect-ai', 'help'];
+const HASHES = ['new-term', 'terms', 'more-tools', 'annual-plan', 'unit-plan', 'lesson-plan', 'formative', 'summative', 'markscheme', 'worksheet', 'differentiated', 'homework', 'slides', 'saved-documents', 'curriculum', 'connect-ai', 'help'];
 const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const focused = (page) => page.evaluate(() => ({ id: document.activeElement?.id, text: document.activeElement?.textContent?.trim().slice(0, 60), tag: document.activeElement?.tagName }));
 
@@ -29,6 +29,10 @@ test('keyboard: skip link, navigation, generate, and dialogs that return focus',
   expect((await focused(page)).id).toBe('main');
 
   await page.goto('./');
+  await tabTo(page, (f) => f.text === 'More tools');
+  expect(await ringVisible(page)).toBe(true);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#more-tools$/);
   await tabTo(page, (f) => f.text === 'Lesson planner');
   expect(await ringVisible(page)).toBe(true);
   await page.keyboard.press('Enter');
@@ -79,7 +83,7 @@ for (const prog of ['MYP', 'DP']) {
     await page.addInitScript((p) => localStorage.setItem('pf-prog', JSON.stringify(p)), prog);
     for (const h of HASHES) {
       await page.goto(`./#${h}`);
-      if (h !== 'dashboard' && (await page.locator('#genBtn').isVisible())) await page.click('#genBtn');
+      if (await page.locator('#genBtn').isVisible()) await page.click('#genBtn');
       expect(await sideways(page), `${prog} #${h}`).toBe(0);
     }
     await page.goto('./#lesson-plan');
