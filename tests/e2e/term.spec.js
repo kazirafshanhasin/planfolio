@@ -47,7 +47,7 @@ test('demo term set, MYP: the whole term, dated, in orange', async ({ page }) =>
   await expect(page.locator('#tbLessons .lcard')).toHaveCount(48);
   await expect(page.locator('#tbLessons .lcard').first()).toContainText('Sun 10 Jan');
   await expect(page.locator('#tbLessons .lstatus', { hasText: 'Ready to review' })).toHaveCount(48);
-  await expect(page.locator('.tcard[data-kind="summative"]')).toContainText('Done');
+  await expect(page.locator('#tbTypes .tcard[data-kind="summative"]')).toContainText('Done');
   expect(await page.locator('#tbBanner').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await token(page, '--myp'));
 });
 
@@ -186,6 +186,9 @@ test('switching programme on the form keeps what the teacher typed', async ({ pa
   await expect(page.locator('#tTopics')).toHaveValue('Typed topic one; typed topic two');
   await expect(page.locator('#tHours')).toHaveValue('33');
   await expect(page.locator('#tYear option').first()).toHaveText('DP 1');
+  // The subject follows the shared brief for that programme, not the first entry in the list.
+  await expect(page.locator('#tGroup')).toHaveValue('Mathematics');
+  await expect(page.locator('#tSubject')).toHaveValue('Mathematics: analysis and approaches');
 });
 
 test('deleting a term while it drafts removes it for good', async ({ page }) => {
@@ -201,4 +204,39 @@ test('deleting a term while it drafts removes it for good', async ({ page }) => 
   await page.waitForTimeout(2500); // the request that was running finishes
   await page.reload();
   await expect(page.locator('#termList .trow')).toHaveCount(0);
+});
+
+test('New term is in colour blocks: a live programme banner, numbered steps and a preview of what you get', async ({ page }) => {
+  await page.goto('./#new-term');
+  await page.click('.seg [data-prog="MYP"]');
+  expect(await page.locator('#ntBanner').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await token(page, '--myp'));
+  await page.fill('#tUnit', 'Fractions');
+  await expect(page.locator('#ntTitle')).toHaveText('Fractions');
+  await page.fill('#tTopics', FRACTIONS.topics);
+  await page.fill('#tHours', '40');
+  await page.fill('#tStart', '2027-01-10');
+  await page.fill('#tEnd', '2027-04-01');
+  await page.fill('#tPerWeek', '4');
+  await page.check('input[name="tWeek"][value="sun-thu"]');
+  await expect(page.locator('#ntStats')).toContainText('48');
+  await expect(page.locator('#ntStats')).toContainText('12');
+  await expect(page.locator('#ntPreview')).toContainText('48 lesson plans');
+  await expect(page.locator('#ntPreview')).toContainText('3 formatives');
+  await expect(page.locator('.step .stepnum')).toHaveText(['1', '2', '3', '4']);
+  expect(await page.locator('.step').first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await token(page, '--myp-tint'));
+  await page.fill('#tEnd', '2027-01-28');
+  await expect(page.locator('#ntPreview')).toContainText('12 lesson plans');
+  await page.click('.seg [data-prog="DP"]');
+  expect(await page.locator('#ntBanner').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await token(page, '--dp'));
+  await expect(page.locator('#tUnit')).toHaveValue('Fractions');
+});
+
+test('page headers are colour blocks in the programme tint', async ({ page }) => {
+  await page.goto('./#terms');
+  await page.click('.seg [data-prog="MYP"]');
+  for (const h of ['terms', 'more-tools', 'connect-ai', 'help']) {
+    await page.goto(`./#${h}`);
+    const head = page.locator(`#${({ terms: 'v-terms', 'more-tools': 'v-more-tools', 'connect-ai': 'v-connect-ai', help: 'v-help' })[h]} .vhead`);
+    expect(await head.evaluate((e) => getComputedStyle(e).backgroundColor), h).toBe(await token(page, '--myp-tint'));
+  }
 });

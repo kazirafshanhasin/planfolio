@@ -52,41 +52,58 @@
       </div>
     </header>
 
-    <!-- New term: one form for a whole term -->
-    <section class="view" id="v-new-term">
-      <div class="vhead"><div><h1>New term</h1><p>One form drafts the whole term: a unit planner, a dated plan for every lesson, formatives and the summative with markschemes</p></div></div>
-      <form class="panel pad termform" id="termForm" novalidate>
-        <div class="tgrid3">
-          <div class="field"><label for="tGroup">Subject group</label><select id="tGroup"></select></div>
-          <div class="field"><label for="tSubject">Subject or course</label><select id="tSubject"></select></div>
-          <div class="two"><div class="field"><label for="tYear">Year</label><select id="tYear"></select></div><div class="field"><label for="tLevel">Level</label><select id="tLevel"></select></div></div>
-        </div>
-        <div class="tgrid2">
-          <div class="field"><label for="tUnit">Unit name <span class="req">required</span></label><input id="tUnit" maxlength="160" required autocomplete="off"></div>
-          <div class="two"><div class="field"><label for="tClass">Class size</label><input id="tClass" type="number" min="1" max="60" value="24" inputmode="numeric"></div><div class="field"><label for="tHours">Total hours</label><input id="tHours" type="number" min="1" max="400" value="40" inputmode="numeric"></div></div>
-        </div>
-        <div class="field"><label for="tTopics">Topics, in teaching order <span class="req">required</span></label><textarea id="tTopics" rows="3" maxlength="3000" required placeholder="One per line, or separated by semicolons"></textarea></div>
-        <div class="tgrid4">
-          <div class="field"><label for="tStart">Term starts</label><input id="tStart" type="date" required></div>
-          <div class="field"><label for="tEnd">Term ends</label><input id="tEnd" type="date" required></div>
-          <div class="field"><label for="tPerWeek">Lessons per week</label><input id="tPerWeek" type="number" min="1" max="10" value="4" inputmode="numeric"></div>
-          <fieldset class="field weekseg"><legend>School week</legend>
-            <label><input type="radio" name="tWeek" value="sun-thu"><span>Sun–Thu</span></label><label><input type="radio" name="tWeek" value="mon-fri" checked><span>Mon–Fri</span></label>
-          </fieldset>
-        </div>
-        <p class="hint" id="tCalc" aria-live="polite"></p>
-        <details class="tmore"><summary>More options</summary>
+    <!-- New term: one form for a whole term, in colour blocks -->
+    <section class="view" id="v-new-term" data-prog="MYP">
+      <section class="banner" id="ntBanner" data-prog="MYP" aria-labelledby="ntTitle">
+        <div class="bmain"><p id="ntProg">New term set</p><h1 id="ntTitle">New term</h1><p id="ntWhen">One form drafts the whole term: a unit planner, a dated plan for every lesson, formatives and the summative with markschemes</p></div>
+        <div class="bstats" id="ntStats" aria-live="polite"></div>
+      </section>
+      <form class="termform" id="termForm" novalidate>
+        <section class="step" aria-labelledby="st1">
+          <div class="stephead"><span class="stepnum" aria-hidden="true">1</span><h2 id="st1">What you teach</h2></div>
           <div class="tgrid4">
-            <div class="field" id="tMypVer"><label for="tFramework">MYP framework</label><select id="tFramework"><option>Established MYP framework</option><option>Enhanced framework (school confirmed)</option></select></div>
-            <div class="field tdp"><label for="tSession">Exam session</label><select id="tSession"><option>May</option><option>November</option></select></div>
-            <div class="field tdp"><label for="tExam">Exam year</label><input id="tExam" type="number" min="2026" max="2035" value="2027" inputmode="numeric"></div>
-            <div class="field"><label for="tMinutes">Lesson length (minutes)</label><input id="tMinutes" type="number" min="15" max="240" inputmode="numeric" placeholder="Worked out"></div>
-            <div class="field"><label for="tLang">Language</label><input id="tLang" value="English" maxlength="60"></div>
+            <div class="field"><label for="tGroup">Subject group</label><select id="tGroup"></select></div>
+            <div class="field"><label for="tSubject">Subject or course</label><select id="tSubject"></select></div>
+            <div class="field"><label for="tYear">Year</label><select id="tYear"></select></div>
+            <div class="field"><label for="tLevel">Level</label><select id="tLevel"></select></div>
           </div>
-          <div class="field mb-0"><label for="tNotes">Notes for the AI, such as guide wording or school requirements</label><textarea id="tNotes" rows="3" maxlength="20000"></textarea></div>
-        </details>
-        <div class="tactions"><p class="fstatus" id="tStatus" role="status" aria-live="polite"></p><button class="btn tall" type="submit" id="tMake">Make the term set</button></div>
-        <p class="privacy">With your own key, the brief goes from this browser straight to Google's Gemini API. Never enter student names or personal data.</p>
+        </section>
+        <section class="step" aria-labelledby="st2">
+          <div class="stephead"><span class="stepnum" aria-hidden="true">2</span><h2 id="st2">The unit</h2></div>
+          <div class="tgrid2">
+            <div class="field"><label for="tUnit">Unit name <span class="req">required</span></label><input id="tUnit" maxlength="160" required autocomplete="off"></div>
+            <div class="two"><div class="field"><label for="tClass">Class size</label><input id="tClass" type="number" min="1" max="60" value="24" inputmode="numeric"></div><div class="field"><label for="tHours">Total hours</label><input id="tHours" type="number" min="1" max="400" value="40" inputmode="numeric"></div></div>
+          </div>
+          <div class="field mb-0"><label for="tTopics">Topics, in teaching order <span class="req">required</span></label><textarea id="tTopics" rows="3" maxlength="3000" required placeholder="One per line, or separated by semicolons"></textarea></div>
+        </section>
+        <section class="step" aria-labelledby="st3">
+          <div class="stephead"><span class="stepnum" aria-hidden="true">3</span><h2 id="st3">The term</h2></div>
+          <div class="tgrid4">
+            <div class="field"><label for="tStart">Term starts</label><input id="tStart" type="date" required></div>
+            <div class="field"><label for="tEnd">Term ends</label><input id="tEnd" type="date" required></div>
+            <div class="field"><label for="tPerWeek">Lessons per week</label><input id="tPerWeek" type="number" min="1" max="10" value="4" inputmode="numeric"></div>
+            <fieldset class="field weekseg"><legend>School week</legend>
+              <label><input type="radio" name="tWeek" value="sun-thu"><span>Sun–Thu</span></label><label><input type="radio" name="tWeek" value="mon-fri" checked><span>Mon–Fri</span></label>
+            </fieldset>
+          </div>
+          <p class="calcline" id="tCalc" aria-live="polite"></p>
+        </section>
+        <section class="step getstep" aria-labelledby="st4">
+          <div class="stephead"><span class="stepnum" aria-hidden="true">4</span><h2 id="st4">What you get</h2></div>
+          <div class="tcards" id="ntPreview"></div>
+          <details class="tmore"><summary>More options</summary>
+            <div class="tgrid4">
+              <div class="field" id="tMypVer"><label for="tFramework">MYP framework</label><select id="tFramework"><option>Established MYP framework</option><option>Enhanced framework (school confirmed)</option></select></div>
+              <div class="field tdp"><label for="tSession">Exam session</label><select id="tSession"><option>May</option><option>November</option></select></div>
+              <div class="field tdp"><label for="tExam">Exam year</label><input id="tExam" type="number" min="2026" max="2035" value="2027" inputmode="numeric"></div>
+              <div class="field"><label for="tMinutes">Lesson length (minutes)</label><input id="tMinutes" type="number" min="15" max="240" inputmode="numeric" placeholder="Worked out"></div>
+              <div class="field"><label for="tLang">Language</label><input id="tLang" value="English" maxlength="60"></div>
+            </div>
+            <div class="field mb-0"><label for="tNotes">Notes for the AI, such as guide wording or school requirements</label><textarea id="tNotes" rows="3" maxlength="20000"></textarea></div>
+          </details>
+          <div class="tactions"><p class="fstatus" id="tStatus" role="status" aria-live="polite"></p><button class="btn tall" type="submit" id="tMake">Make the term set</button></div>
+          <p class="privacy">With your own key, the brief goes from this browser straight to Google's Gemini API. Never enter student names or personal data.</p>
+        </section>
       </form>
     </section>
 
@@ -107,7 +124,7 @@
     <!-- My terms -->
     <section class="view hidden" id="v-terms">
       <div class="vhead"><div><h1>My terms</h1><p>Term sets made in this browser. They don't sync between devices, so export a backup from Saved documents now and then.</p></div><button class="btn" type="button" data-go="new-term">New term</button></div>
-      <div class="panel"><div class="list" id="termList"></div></div>
+      <div class="termcards" id="termList"></div>
     </section>
 
     <!-- More tools -->

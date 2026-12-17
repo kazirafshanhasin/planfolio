@@ -53,7 +53,7 @@ function nextDay(from, week) {
 /** After a programme switch: new subject, year and level lists, and nothing the teacher typed is lost. */
 export function refreshTermSelects() {
   const typed = readTermForm();
-  fillSelects({ ...saved(), prog: S.prog, group: undefined, subject: undefined, year: undefined, level: undefined, exam: undefined });
+  fillSelects({ prog: S.prog }); // subject, year and level from the shared brief for this programme
   calcLine();
   return typed;
 }
@@ -114,13 +114,49 @@ function problem(b) {
   return validateTerm(b) || (!b.unit && 'Enter the unit name.') || (!topicsOf(b).length && 'Enter at least one topic.') || null;
 }
 
-/** "48 lessons of 50 minutes over 12 weeks, 40 h" under the dates. */
+/** One "what you get" card: icon, name, detail. */
+function previewCard(kind, letter, name, sub) {
+  const card = el('div', null, 'tcard');
+  card.dataset.kind = kind;
+  const ic = el('span', letter, 'ticon');
+  ic.setAttribute('aria-hidden', 'true');
+  card.append(ic, el('b', name), el('span', sub, 'tsub'));
+  return card;
+}
+
+/** The banner, the stats and the "what you get" cards follow the form as the teacher types. */
 function calcLine() {
   const b = readTermForm();
+  $('#v-new-term').dataset.prog = S.prog;
+  $('#ntBanner').dataset.prog = S.prog;
+  $('#ntTitle').textContent = b.unit || 'New term';
+  $('#ntProg').textContent = `${S.prog} ${String(b.year || '').replace(/^(MYP|DP) /, '')} ${b.subject || ''}${S.prog === 'DP' && b.level ? ` ${b.level}` : ''} · new term set`.replace(/\s+/g, ' ');
+  const stat = (n, label) => { const d = el('div'); d.append(el('b', String(n)), el('span', label)); return d; };
   const p = validateTerm(b);
-  if (p) { $('#tCalc').textContent = p; return; }
+  if (p) {
+    $('#tCalc').textContent = p;
+    $('#ntWhen').textContent = 'Fill in the term dates to see the whole term';
+    $('#ntStats').replaceChildren(stat('–', 'lessons'), stat('–', 'teaching'), stat('–', 'weeks'));
+    $('#ntPreview').replaceChildren(
+      previewCard('unit', 'U', 'Unit planner', 'Landscape, with the term calendar'),
+      previewCard('lesson', 'L', 'Lesson plans', 'Portrait, one for every lesson date'),
+      previewCard('formative', 'F', 'Formatives', 'One after each topic, with markschemes'),
+      previewCard('summative', 'S', 'Summative', 'In the last lesson, with markscheme'),
+    );
+    return;
+  }
   const c = buildCalendar({ ...b, topics: topicsOf(b) });
-  $('#tCalc').textContent = `${c.lessons.length} lessons of ${c.minutes} minutes over ${c.weeks} weeks, ${Math.round((c.totalMinutes / 60) * 10) / 10} h in all`;
+  const hours = Math.round((c.totalMinutes / 60) * 10) / 10;
+  const forms = c.lessons.filter((l) => l.formative).length;
+  $('#tCalc').textContent = `${c.lessons.length} lessons of ${c.minutes} minutes over ${c.weeks} weeks, ${hours} h in all`;
+  $('#ntWhen').textContent = `${fmtDate(b.start, 'long')} to ${fmtDate(b.end, 'long')} · ${WEEK[b.week] || ''}`;
+  $('#ntStats').replaceChildren(stat(c.lessons.length, 'lessons'), stat(`${hours} h`, 'teaching'), stat(c.weeks, 'weeks'));
+  $('#ntPreview').replaceChildren(
+    previewCard('unit', 'U', 'Unit planner', 'Landscape, with the term calendar'),
+    previewCard('lesson', 'L', `${c.lessons.length} lesson plans`, `Portrait, ${c.minutes} minutes each, dated`),
+    previewCard('formative', 'F', forms ? `${forms} ${forms === 1 ? 'formative' : 'formatives'}` : 'No formative', forms ? 'One after each topic, with markschemes' : 'Terms of two weeks or more get one'),
+    previewCard('summative', 'S', 'Summative', `In lesson ${c.lessons.length}, ${fmtDate(c.lessons.at(-1).date)}, with markscheme`),
+  );
 }
 
 async function makeTerm(e) {
@@ -353,9 +389,15 @@ export async function renderTerms() {
   if (!ts.length) { list.replaceChildren(el('p', 'No term sets yet. Make one from New term.', 'empty')); return; }
   list.replaceChildren(...ts.map((t) => {
     const row = el('div', null, 'trow');
+    row.dataset.prog = t.prog;
     const info = el('div', null, 'tinfo');
     const done = t.docs.filter((d) => d.status === 'done').length;
-    info.append(el('b', t.title), el('span', `${t.prog} · ${t.brief?.subject || ''} · ${t.brief?.start ? `${fmtDate(t.brief.start)} – ${fmtDate(t.brief.end)}` : ''} · ${done} of ${t.docs.length} documents drafted`, 'psub'));
+    const bar = el('div', null, 'tbar');
+    const fill = el('i');
+    fill.style.width = `${Math.round((done / Math.max(1, t.docs.length)) * 100)}%`;
+    if (done === t.docs.length) fill.classList.add('full');
+    bar.append(fill);
+    info.append(el('b', t.title), el('span', `${t.prog} · ${t.brief?.subject || ''} · ${t.brief?.start ? `${fmtDate(t.brief.start)} – ${fmtDate(t.brief.end)}` : ''}`, 'psub'), bar, el('span', `${done} of ${t.docs.length} documents drafted`, 'psub'));
     const acts = el('div', null, 'acts gap-8');
     const btn = (label, aria, fn, cls = 'ghost') => { const b = el('button', label, cls); b.type = 'button'; b.setAttribute('aria-label', `${aria} ${t.title}`); b.addEventListener('click', fn); return b; };
     acts.append(
