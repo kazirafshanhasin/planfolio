@@ -6,7 +6,7 @@ export const APP = {
   name: 'Planfolio',
   description: 'Free planning documents for IB MYP and DP teachers',
   font: 'Arial', // Word exports; the interface and print use --font in tokens.css
-  version: '0.1.0',
+  version: '0.2.1',
   author: { name: 'Kazi Rafshan Hasin', url: 'https://www.linkedin.com/in/iamkrafshan' },
 };
 

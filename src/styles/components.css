@@ -490,3 +490,4 @@ label.check input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-
 
 @media (prefers-reduced-motion: reduce) { .vhead, .step, .termcards .trow, .toolgroup { animation: none !important; } }
 @media (max-width: 560px) { .step { padding: 16px 16px 4px; } .vhead { padding: 20px; } }
+.linkghost { display: inline-flex; align-items: center; text-decoration: none; }

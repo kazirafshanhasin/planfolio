@@ -24,15 +24,26 @@ npm run build      # production build in dist/
 npm run e2e        # end-to-end tests (Playwright, Gemini mocked)
 ```
 
+## Documentation
+
+- [Teacher guide](docs/teacher-guide.md): getting a free Gemini key, making a term set, reviewing, downloading
+- [Maintenance guide](docs/maintenance.md): running, testing, deploying and changing Planfolio
+- [Curriculum-update guide](docs/curriculum-updates.md): keeping the curriculum records current
+- [Security and privacy notes](docs/security.md)
+- [Known limits](docs/known-limits.md)
+- [Changelog](CHANGELOG.md)
+
 ## Layout
 
 | Path | What it holds |
 | --- | --- |
-| `src/modules/<tool>/` | One folder per generator: `prompt.js`, `schema.js`, `demo.js`, `checks.js` |
-| `src/services/` | Gemini client, key store, IndexedDB storage, DOCX, print, uploads, sanitising |
-| `src/lib/` | Markdown renderer, maths generators, fractions, polynomials |
-| `src/styles/tokens.css` | Every colour, size and font (Arial only) |
-| `curriculum/` | Version-controlled curriculum registry (public facts only) |
-| `src/config.js` | Charity details for the donation panel |
+| `src/lib/term.js`, `src/term/` | Term sets: the calendar, documents and prompts, the drafting queue, the ZIP download |
+| `src/views/` | Screens: New term, My terms, the term page, More tools, the document workspace, settings |
+| `src/modules/<tool>/` | The ten single-document generators: `prompt.js`, `schema.js`, `demo.js`, `checks.js` |
+| `src/services/` | Gemini client, key store, IndexedDB storage and backups, Word and PDF export, uploads, sanitising |
+| `src/lib/` | Markdown renderer, maths generators, fractions, polynomials, section handling |
+| `src/styles/tokens.css` | Every colour, size and the interface font (Arial) |
+| `src/config.js` | Site name, Word font, Gemini settings, charity details, disclaimer |
+| `curriculum/` | Version-controlled curriculum records (public facts only) and their change log |
 
 The interface direction follows the demo's redesign pass "after unslop by Damir Sokolovsky (@heydamir)", CC BY 4.0.

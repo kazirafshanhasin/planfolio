@@ -1,7 +1,7 @@
 {
   "name": "planfolio",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.1",
   "description": "Free planning documents for IB MYP and DP teachers",
   "type": "module",
   "scripts": {
