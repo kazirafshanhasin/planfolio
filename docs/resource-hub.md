@@ -121,4 +121,5 @@ A suggestion needs at least 20 points (`RECOMMEND_MIN`). Ties are broken by sour
 - External links use `target="_blank"` and `rel="noopener noreferrer external"` with no referrer, and a screen reader announces that they open in a new tab.
 - Bookmarks and collections are saved in this browser only and never published. They go into the JSON backup, after `scrubKey` has removed anything that looks like a key.
 - The Content Security Policy is unchanged: the Hub needs no new network access.
+- Sites that share unauthorised copies are blocked in code (`BLOCKED_HOSTS` in `src/data/resources.js`). `safeUrl` refuses them and so do the registry tests, subdomains included. To block another site, add its domain there and record why in `REVIEW_LOG.md`.
 - The site never scrapes, mirrors or proxies another site, and never links to unauthorised copies of IB or publisher material. A taxonomy may be borrowed as a list of category names. That does not make a source usable. See `REVIEW_LOG.md`.

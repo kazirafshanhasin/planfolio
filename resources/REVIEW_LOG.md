@@ -2,6 +2,42 @@
 
 Newest first. Each pass records what was checked, how, and the decision. Dates are the days the checks were actually made; nothing here is back-dated. A link that answers is not permission to reuse what it points to, so licences and terms are recorded separately.
 
+## 21 December 2026: review of the held providers
+
+**Method.** The same automated requests as the first pass, plus a search for each provider's current IB page and a reader that loads pages as a browser does. No content was downloaded or kept, no logins were used, and no site's registration for automated readers was accepted.
+
+**The test applied.** A provider is listed only if:
+- the page is its own;
+- its content is its own, not copies of IB papers, markschemes or guides;
+- it doesn't present itself as the IB.
+
+Where any of these couldn't be confirmed, the provider stays held.
+
+### Accepted (now active)
+
+| Entry | Evidence |
+| --- | --- |
+| `oup-ib` → Oxford Resources for IB (`global.oup.com/education/secondary/curricula/oxford-ib/`) | Page read. Covers DP, MYP and PYP. Says it has published "in cooperation with the IB" for over twenty years. Purchase. |
+| `pearson-ib` → IB curriculum page (`pearson.com/international-schools/international-baccalaureate-curriculum.html`) | Page read. Covers PYP, MYP, DP and CP, and calls itself "an official co-publisher for the IB… since 2022". Purchase. The old homepage link was replaced. |
+| `thinkib` (InThinking subject sites) | Page read. Subject sites for IB teachers, "written by expert practitioners and not by AI". Free trial, then a school subscription. No sign of IB papers. |
+| `paperplainz` | Pages read. **DP Physics** (with some mathematics AA), not English as first assumed. Its FAQ says it cannot provide IB past papers or show past exam questions "due to copyright laws". Its footer says it is "developed independently of the IBO, and is not endorsed by it". Free account, then paid. Tagged for practice only (worksheets, homework), like Revision Village. |
+| `ib-english-guys` (`ibenglishguys.com`) | The address works without `www`. Two IB English teachers share free videos and handouts (Google Docs) on the IO, Paper 1, Paper 2, the HL essay and the EE. No sign of IB papers. The handouts were not opened one by one. |
+
+### Still held
+
+| Entry | Why |
+| --- | --- |
+| `cup-ib` | The IB Diploma page (`cambridge.org/education/qualification/ib-diploma`) exists, but it refused every automated request (403). Check it in a browser. |
+| `revision-dojo` | It has a "Past Papers" feature with walkthroughs of past-paper questions and mark schemes. Whether IB papers are reproduced, and under what permission, could not be confirmed. Its site asks automated readers to register a name, email and machine details, which was declined. |
+| `litlearn` | A paid IB English course with its own practice papers and "IB Past Paper Solutions". Not yet clear whether the IB's Paper 1 texts are reproduced. No statement on its relationship with the IB was found. |
+
+### Rejected
+
+| Source | Decision |
+| --- | --- |
+| `studyib` | The site says it is no longer accepting new subscribers. |
+| `dl.pirateib.su`, `dl.ibdocs.re` | **Not used, not linked, not visited.** They are of the same kind as `dl.pirateib.sh` (below): sites that offer copies of IB or publisher material without permission. These three domains, and their subdomains, are now blocked in code (`BLOCKED_HOSTS` in `src/data/resources.js`): no link to them can be shown, and the registry tests fail if one is added. |
+
 ## 21 December 2026: first registry
 
 **Method.** One automated request per address from a cloud container (HTTP status, redirects, page title), plus reading each provider's public pages where they loaded without JavaScript. No content was downloaded or kept. No logins were used.

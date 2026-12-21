@@ -114,6 +114,22 @@ describe('safe links', () => {
     ['https://user:pass@example.org/'], ['https://192.168.0.1/'], ['https://localhost/'], ['https://example.org:8443/'],
     ['https://example.org/setup.exe'], ['https://example.org/install.sh'], ['https://exa mple.org/'], [''], [null], ['//example.org/'],
   ])('rejects %s', (u) => expect(safeUrl(u)).toBeNull());
+  it.each([
+    ['https://dl.pirateib.sh/'], ['https://dl.pirateib.su/papers'], ['https://dl.ibdocs.re/'], ['https://IBDOCS.RE/'], ['https://pirateib.su/'],
+  ])('never links to a site that shares unauthorised copies: %s', (u) => expect(safeUrl(u)).toBeNull());
+  it('blocks only those sites, not names that merely contain them', () => {
+    expect(safeUrl('https://ibdocs.re.example.org/')).toBe('https://ibdocs.re.example.org/');
+    expect(safeUrl('https://notpirateib.su/')).toBe('https://notpirateib.su/');
+  });
+  it('the registry refuses an entry or provider on a blocked site', () => {
+    const r = JSON.parse(JSON.stringify(registry));
+    const ext = r.resources.find((x) => x.id === 'desmos-graphing');
+    ext.url = 'https://dl.ibdocs.re/';
+    r.providers.find((x) => x.id === 'desmos').homepage = 'https://dl.pirateib.su/';
+    const errs = validateRegistry(r).join('\n');
+    expect(errs).toMatch(/desmos-graphing: url is on a blocked site/);
+    expect(errs).toMatch(/provider desmos: homepage is on a blocked site/);
+  });
 });
 
 describe('programme-aware filters', () => {

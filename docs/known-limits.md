@@ -45,7 +45,7 @@ What Planfolio does not do, or does not do yet, as of version 0.3.0 (21 December
 ## Resource Hub
 
 - The library starts small: 13 original resources. Many categories (past papers, grade boundaries, subject reports, specimen papers) have no hosted items by design, because that material belongs to the IB. For those the Hub points to the official route.
-- Nine outside providers (including Oxford, Cambridge and Pearson) are held for review and not shown. See `resources/REVIEW_LOG.md`.
+- Three outside providers (Cambridge University Press, RevisionDojo and LitLearn) are held for review and not shown; StudyIB was turned down because it no longer takes new subscribers. See `resources/REVIEW_LOG.md`.
 - ibo.org blocks automated checks, so IB links are re-checked by hand.
 - Suggestions come from fixed rules (subject, programme, year, level, criteria, unit topic words, the open tool), not from AI. They don't read a document's text, and topic matching works only in English.
 - The library text is in English only. Language A and B resources aren't filtered by language yet; a language filter appears only once entries in more than one language exist.
