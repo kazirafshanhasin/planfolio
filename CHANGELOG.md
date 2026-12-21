@@ -2,6 +2,18 @@
 
 All notable changes to Planfolio. Dates are when the change went live at https://kazirafshanhasin.github.io/planfolio/.
 
+## Unreleased (0.3.0)
+
+- **Resource Hub.** A new menu item with three tabs:
+  - **Discover:** search, plus filters that follow your brief. The filters are MYP- and DP-aware: SL/HL only where it applies, MYP criteria, core and project categories only for their programme. There is a grid or list view, and each suggestion says why it is shown.
+  - **Browse categories:** 20 categories, with the official route for those that have nothing hosted.
+  - **My resources:** bookmarks, collections by subject, unit and academic year, recently viewed and saved documents.
+- 13 original library resources, labelled as drafts for teacher review, open in the app and can be sent to a planning tool. They include a DP mathematics AA integration practice set with markscheme, MYP mathematics criteria A and C tasks, a mock exam planner, an extended essay supervision log and a personal project planner.
+- Reviewed links to IB pages and outside providers, with access labels (open, account, subscription, purchase). They open safely in a new tab. Nine providers are held for review and not shown.
+- A **Related resources** panel under each planning tool. It follows the brief and returns to the document.
+- Backups include bookmarks and collections; older backups still import.
+- For maintainers: `resources/registry.json` with validation tests, `npm run check:links`, `docs/resource-hub.md` and `resources/REVIEW_LOG.md`.
+
 ## 0.2.1 · 17 December 2026
 
 - The colour-blocks look on every page. New term has a live banner in the programme colour (orange for MYP, sky blue for DP) with the unit name, dates and lesson, hour and week counts; the form is in three numbered, tinted steps; "What you get" previews the documents. My terms shows each term set as a card with a progress bar; More tools groups the tools in tinted blocks; page headers are tinted.

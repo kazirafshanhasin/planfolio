@@ -44,7 +44,7 @@ git push origin main
 | Path | What it holds |
 | --- | --- |
 | `index.html` | The app shell: every view, dialog and form |
-| `src/main.js` | Start-up, menu and hash routing (`#new-term`, `#terms`, `#term/<id>`, `#term/<id>/<doc>`, `#more-tools`, the tool pages) |
+| `src/main.js` | Start-up, menu and hash routing (`#new-term`, `#terms`, `#term/<id>`, `#term/<id>/<doc>`, `#more-tools`, `#resources`, `#resource/<id>`, the tool pages) |
 | `src/config.js` | Site name, Word font, author credit, Gemini settings, charity details, disclaimer |
 | `src/lib/term.js` | The term calendar: lesson days, dates, topic blocks, assessment slots, lesson length |
 | `src/term/` | Term sets: `jobs.js` (documents, demo drafts, prompts), `queue.js` (drafting, pauses, resume), `zip.js` (Download everything) |
@@ -53,6 +53,8 @@ git push origin main
 | `src/services/` | Gemini client, key store, IndexedDB storage and backups, Word and PDF export, uploads, sanitising |
 | `src/styles/tokens.css` | Every colour, size and the interface font |
 | `curriculum/` | Curriculum records and the change log (see `curriculum-updates.md`) |
+| `resources/` | Resource Hub registry, library resources and review log (see `resource-hub.md`) |
+| `src/data/resources.js`, `src/services/resourceStore.js`, `src/views/resources.js` | Resource Hub logic, bookmarks and collections, and screens |
 | `tests/unit/`, `tests/e2e/` | Vitest and Playwright tests |
 | `docs/` | This guide, the teacher guide, curriculum updates, security notes, known limits; design specs and plans in `docs/superpowers/` |
 
@@ -70,6 +72,8 @@ git push origin main
 
 **Curriculum records.** See `curriculum-updates.md`.
 
+**Resource Hub entries.** Edit `resources/registry.json` and see `resource-hub.md`. To take a resource down, set `"active": false` and deploy. `npm test` validates the registry; `npm run check:links` checks that addresses still answer.
+
 ## Dependencies
 
 All dependencies are pinned to exact versions in `package.json` and bundled at build time; nothing is loaded from a CDN. When updating:
@@ -86,7 +90,7 @@ The built `index.html` carries a strict policy (added by `vite.config.js`, build
 
 ## Checks before a release
 
-1. `npm test`, `npm run build`, `npm run e2e` all pass.
+1. `npm test`, `npm run build`, `npm run e2e` all pass. Run `npm run check:links` and review anything it flags.
 2. Push to `main` and watch the deploy finish.
 3. Run the browser tests against the live site (`PF_BASE_URL`, above).
 4. Open the site once in light and dark mode and at phone width.
