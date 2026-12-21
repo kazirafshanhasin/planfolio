@@ -36,7 +36,10 @@ test('MYP: criteria and MYP categories appear, DP-only choices never do', async 
   await expect(first.locator('h3')).toHaveText('MYP mathematics: planning a Criterion A and C assessment');
   await expect(first.locator('.rwhy')).toContainText('Supports criterion A and C');
   await expect(page.locator('#hubResults .rcard', { hasText: 'Programme Resource Centre' }).first()).toBeVisible();
-  for (const card of await page.locator('#hubResults .rcard').all()) await expect(card.locator('.rmeta')).not.toContainText('DP');
+  // No DP-only resource: a card may name DP only alongside MYP (a resource for both programmes).
+  for (const meta of await page.locator('#hubResults .rcard .rmeta').allTextContents()) {
+    expect(!/\bDP\b/.test(meta) || /\bMYP\b/.test(meta), meta).toBe(true);
+  }
   expect(errors).toEqual([]);
 });
 

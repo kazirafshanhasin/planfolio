@@ -2,6 +2,17 @@
 
 All notable changes to Planfolio. Dates are when the change went live at https://kazirafshanhasin.github.io/planfolio/.
 
+## Unreleased
+
+- Resource Hub: five more providers reviewed and listed:
+  - Oxford University Press and Pearson (both IB co-publishers);
+  - ThinkIB, for teachers;
+  - PaperPlainz, for DP Physics;
+  - IB English Guys.
+  
+  Cambridge, RevisionDojo and LitLearn are still held, and StudyIB was turned down.
+- Sites known to share unauthorised copies of IB material can never be linked: the check is in the code and the tests.
+
 ## 0.3.0 · 21 December 2026
 
 - **Resource Hub.** A new menu item with three tabs:

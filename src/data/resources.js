@@ -78,6 +78,13 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ARRAYS = ['categories', 'programmes', 'subjectGroups', 'subjects', 'years', 'levels', 'criteria', 'topics', 'modules', 'tags'];
 
 // ---------- safe links ----------
+/**
+ * Sites known to share copies of IB or publisher material without permission. Never linked, whatever an entry says;
+ * subdomains are blocked too. Review decisions are in resources/REVIEW_LOG.md.
+ */
+export const BLOCKED_HOSTS = ['pirateib.sh', 'pirateib.su', 'ibdocs.re'];
+export const isBlockedHost = (host) => BLOCKED_HOSTS.some((b) => host === b || host.endsWith(`.${b}`));
+
 const EXECUTABLE = /\.(exe|msi|bat|cmd|com|sh|ps1|apk|dmg|pkg|jar|scr|vbs|js|mjs|hta|iso)$/i;
 
 /**
@@ -92,6 +99,7 @@ export function safeUrl(u) {
   const host = p.hostname;
   if (!host.includes('.') || /^[\d.]+$/.test(host) || host.startsWith('[') || !/^[a-z0-9.-]+$/i.test(host)) return null;
   if (EXECUTABLE.test(p.pathname)) return null;
+  if (isBlockedHost(host.toLowerCase())) return null;
   return p.href;
 }
 
@@ -136,7 +144,8 @@ export function validateRegistry(reg, { library = LIBRARY, source = sourceById }
     if (providers.has(p.id)) errs.push(`provider ${p.id}: duplicate id`);
     providers.set(p.id, p);
     if (!SOURCE_TYPES.includes(p.sourceType)) errs.push(`provider ${p.id}: unknown sourceType ${p.sourceType}`);
-    if (p.homepage != null && !safeUrl(p.homepage)) errs.push(`provider ${p.id}: homepage is not a safe https address`);
+    if (p.homepage != null && isBlockedHost(hostOf(p.homepage).toLowerCase())) errs.push(`provider ${p.id}: homepage is on a blocked site`);
+    else if (p.homepage != null && !safeUrl(p.homepage)) errs.push(`provider ${p.id}: homepage is not a safe https address`);
   }
   const groups = allGroups(), subjects = allSubjects(), years = allYears();
   const ids = new Set(), titles = new Map(), links = [], files = new Set();
@@ -179,7 +188,8 @@ export function validateRegistry(reg, { library = LIBRARY, source = sourceById }
       files.add(r.internal);
     } else if (r.sourceType === 'planfolio_original') errs.push(`${at}: original resources must be hosted in the library`);
     if (r.source && !source(r.source)) errs.push(`${at}: unknown curriculum source ${r.source}`);
-    if (r.url && !safeUrl(r.url)) errs.push(`${at}: url is not a safe https address`);
+    if (r.url && isBlockedHost(hostOf(r.url).toLowerCase())) errs.push(`${at}: url is on a blocked site that shares unauthorised copies`);
+    else if (r.url && !safeUrl(r.url)) errs.push(`${at}: url is not a safe https address`);
     if (r.source && source(r.source) && !safeUrl(source(r.source).url)) errs.push(`${at}: curriculum source ${r.source} is not a safe https address`);
 
     if (r.active) {
