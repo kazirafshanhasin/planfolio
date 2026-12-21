@@ -107,6 +107,24 @@ Term sets and saved documents live only in this browser. They don't sync between
 
 **Curriculum resources** (under More tools) lists DP syllabus changes, MYP criteria titles and official sources.
 
+## Resource Hub
+
+**Resource Hub** in the menu finds resources for what you are planning.
+
+- **Discover** starts from your planning brief: programme, subject, year, level and unit. Change the filters, choose what you are doing (plan a unit, prepare a lesson, create an assessment…) or search. Each card says where the resource comes from, what access it needs, and *why* it was suggested. **Reset filters** goes back to your brief.
+- **Browse categories** shows every category for your programme, with how many resources each has. Where there are none, it tells you the official route, for example the Programme Resource Centre for grade boundaries.
+- **My resources** holds your bookmarks, your collections and what you viewed recently. Collections can be organised by subject, unit and academic year, and can include your saved documents. Everything here stays in this browser and is included in your backup.
+
+Resources come in three kinds:
+
+- **Originals** open inside the app. Some began as AI drafts; they are labelled as drafts for you to review, never as IB material. **Use with …** sends one to a planning tool.
+- **Official Source** links go to the IB. Guides need your school's IB login.
+- **Reviewed External Provider** links go to outside sites. Their access label tells you whether they are free, need an account, or are paid.
+
+Links open in a new tab. The site never asks for, or stores, a login for another site.
+
+In each planning tool, the **Related resources** panel under the document suggests a few resources for that tool and your brief. **Open in Resource Hub** shows them all; **Back** returns to your document.
+
 ## If something goes wrong
 
 | Message | What to do |

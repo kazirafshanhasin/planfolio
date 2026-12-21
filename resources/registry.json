@@ -1,0 +1,730 @@
+{
+ "schema": 1,
+ "checked": "2026-12-21",
+ "note": "The Resource Hub registry: one source of truth for every resource the app shows. Original resources live in resources/library/<internal>.md; official IB links point to a source id in curriculum/registry.json so each address is written once. Pending and rejected sources stay inactive and never appear in the app. See docs/resource-hub.md before adding or enabling anything.",
+ "providers": [
+  { "id": "planfolio", "name": "", "sourceType": "planfolio_original", "homepage": null, "note": "The site's own original templates. The name shown comes from src/config.js." },
+  { "id": "ib", "name": "International Baccalaureate", "sourceType": "official", "homepage": "https://www.ibo.org/", "note": "Public pages on ibo.org and the school-login Programme Resource Centre." },
+  { "id": "ib-store", "name": "Follett IB Store", "sourceType": "official", "homepage": "https://www.follettibstore.com/", "note": "The IB's online store for its own publications, run by Follett." },
+  { "id": "phet", "name": "PhET Interactive Simulations, University of Colorado Boulder", "sourceType": "reviewed_external", "homepage": "https://phet.colorado.edu/", "note": "Free simulations." },
+  { "id": "desmos", "name": "Desmos", "sourceType": "reviewed_external", "homepage": "https://www.desmos.com/", "note": "Free online calculators." },
+  { "id": "geogebra", "name": "GeoGebra", "sourceType": "reviewed_external", "homepage": "https://www.geogebra.org/", "note": "Free mathematics apps; an account is optional." },
+  { "id": "khan", "name": "Khan Academy", "sourceType": "reviewed_external", "homepage": "https://www.khanacademy.org/", "note": "Free non-profit lessons and practice." },
+  { "id": "openstax", "name": "OpenStax, Rice University", "sourceType": "reviewed_external", "homepage": "https://openstax.org/", "note": "Free, openly licensed textbooks." },
+  { "id": "revision-village", "name": "Revision Village", "sourceType": "reviewed_external", "homepage": "https://www.revisionvillage.com/", "note": "Commercial revision platform. Independent of the IB." },
+  { "id": "save-my-exams", "name": "Save My Exams", "sourceType": "reviewed_external", "homepage": "https://www.savemyexams.com/", "note": "Commercial revision platform. Independent of the IB." },
+  { "id": "litcharts", "name": "LitCharts", "sourceType": "reviewed_external", "homepage": "https://www.litcharts.com/", "note": "Literature study guides; some content needs a subscription." },
+  { "id": "hachette-learning", "name": "Hachette Learning (formerly Hodder Education)", "sourceType": "reviewed_external", "homepage": "https://www.hachettelearning.com/", "note": "Publisher. hoddereducation.com redirects here." },
+  { "id": "oup", "name": "Oxford University Press", "sourceType": "reviewed_external", "homepage": "https://global.oup.com/education/", "note": "Publisher. Pending: the automated check got an empty 202 reply." },
+  { "id": "cup", "name": "Cambridge University Press & Assessment", "sourceType": "reviewed_external", "homepage": "https://www.cambridge.org/education", "note": "Publisher. Pending: the automated check was refused (403)." },
+  { "id": "pearson", "name": "Pearson", "sourceType": "reviewed_external", "homepage": "https://www.pearson.com/", "note": "Publisher. Pending: no IB-specific page was found to link." },
+  { "id": "revision-dojo", "name": "RevisionDojo", "sourceType": "reviewed_external", "homepage": "https://www.revisiondojo.com/", "note": "Pending review of content rights." },
+  { "id": "thinkib", "name": "ThinkIB", "sourceType": "reviewed_external", "homepage": "https://thinkib.net/", "note": "Pending review of content rights and access terms." },
+  { "id": "studyib", "name": "StudyIB", "sourceType": "reviewed_external", "homepage": "https://studyib.net/", "note": "Pending review of content rights and access terms." },
+  { "id": "paperplainz", "name": "PaperPlainz", "sourceType": "reviewed_external", "homepage": "https://paperplainz.com/", "note": "Pending review of content rights." },
+  { "id": "ib-english-guys", "name": "IB English Guys", "sourceType": "reviewed_external", "homepage": "https://www.ibenglishguys.com/", "note": "Pending: the address did not resolve on 2026-12-21." },
+  { "id": "litlearn", "name": "LitLearn", "sourceType": "reviewed_external", "homepage": "https://litlearn.com/", "note": "Pending review of content rights." }
+ ],
+ "resources": [
+  {
+   "id": "pf-myp-criterion-task-planner",
+   "title": "MYP summative task planner, criteria A to D",
+   "description": "Plan a criterion-based summative task: the statement of inquiry link, a task outline, the criteria it assesses and a task-specific clarification grid to fill from your guide.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["exemplars"],
+   "programmes": ["MYP"], "criteria": ["A", "B", "C", "D"],
+   "internal": "myp-criterion-task-planner", "generator": "summative", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site; contains no IB text.",
+   "modules": ["summative", "markscheme", "unit"], "tags": ["summative", "criteria", "task-specific clarification", "assessment"], "active": true
+  },
+  {
+   "id": "pf-myp-maths-criteria-ac",
+   "title": "MYP mathematics: planning a Criterion A and C assessment",
+   "description": "A checklist and question-planning grid for a summative test that assesses Knowing and understanding (A) and Communicating (C), with a worked MYP 3 example outline.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["exemplars", "worksheets"],
+   "programmes": ["MYP"], "subjectGroups": ["Mathematics"], "subjects": ["Mathematics"], "years": ["MYP 3", "MYP 4", "MYP 5"], "criteria": ["A", "C"],
+   "topics": ["algebra", "linear equations", "number", "test"],
+   "internal": "myp-maths-criteria-ac", "generator": "summative", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site; criterion titles only, from the curriculum records.",
+   "modules": ["summative", "markscheme", "formative"], "tags": ["summative", "criterion A", "criterion C", "communicating", "test"], "active": true
+  },
+  {
+   "id": "pf-dp-aa-integration-practice",
+   "title": "DP mathematics AA: integration practice with markscheme",
+   "description": "Ten original questions on indefinite and definite integrals, areas and substitution, with an HL section on integration by parts, inverse tangent and volumes of revolution. Full markscheme.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["worksheets", "question-banks"],
+   "programmes": ["DP"], "subjectGroups": ["Mathematics"], "subjects": ["Mathematics: analysis and approaches"], "levels": ["SL", "HL"],
+   "topics": ["calculus", "integration", "integrals", "antiderivative", "area under a curve", "definite integral"],
+   "internal": "dp-aa-integration-practice", "generator": "markscheme", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original questions. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Original questions; answers checked by hand when written. Not IB examination material.",
+   "modules": ["worksheet", "homework", "formative", "lesson"], "tags": ["practice", "calculus", "integration"], "active": true
+  },
+  {
+   "id": "pf-dp-integration-lesson",
+   "title": "Introducing integration as reverse differentiation: a lesson sequence",
+   "description": "A 60-minute lesson outline that builds integration from known derivatives and areas under graphs, with a graphing-tool activity, checks for understanding and an exit ticket.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["interactive", "worksheets"],
+   "programmes": ["DP"], "subjectGroups": ["Mathematics"], "subjects": ["Mathematics: analysis and approaches", "Mathematics: applications and interpretation"], "levels": ["SL", "HL"],
+   "topics": ["calculus", "integration", "integrals", "antiderivative", "area under a curve"],
+   "internal": "dp-integration-lesson", "generator": "lesson", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site.",
+   "modules": ["lesson", "slides", "differentiate"], "tags": ["lesson", "calculus", "integration", "graphing"], "active": true
+  },
+  {
+   "id": "pf-dp-mock-exam-planner",
+   "title": "DP mock examination planner",
+   "description": "Plan a fair mock: choose licensed or original papers, set timings and conditions, plan marking and moderation, and turn results into feedback. Includes a sciences example.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["past-exams", "specimen"],
+   "programmes": ["DP"], "years": ["DP 2"],
+   "topics": ["mock", "mock examination", "exam", "revision", "paper"],
+   "internal": "dp-mock-exam-planner", "generator": "summative", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site; points to licensed sources rather than reproducing papers.",
+   "modules": ["summative", "markscheme", "annual"], "tags": ["mock", "exam preparation", "moderation"], "active": true
+  },
+  {
+   "id": "pf-dp-ee-supervision-log",
+   "title": "Extended essay supervision planner and meeting log",
+   "description": "A supervisor's timeline, meeting record and academic-integrity checklist for the extended essay. Guides the student's own work; never writes it.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["ee"],
+   "programmes": ["DP"], "subjectGroups": ["DP core"], "subjects": ["Extended essay"],
+   "topics": ["extended essay", "research", "supervision", "reflection"],
+   "internal": "dp-ee-supervision-log", "generator": "unit", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site; no assessment criteria wording.",
+   "modules": ["unit", "annual", "summative", "markscheme"], "tags": ["supervision", "academic integrity", "core"], "active": true
+  },
+  {
+   "id": "pf-myp-personal-project-planner",
+   "title": "MYP personal project: supervisor planning template",
+   "description": "A term-by-term supervision plan, check-in prompts for the process journal, and a record of meetings, organised by the project's three criteria titles.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["personal-project"],
+   "programmes": ["MYP"], "subjectGroups": ["Projects and interdisciplinary"], "subjects": ["Personal project"], "years": ["MYP 5"], "criteria": ["A", "B", "C"],
+   "topics": ["personal project", "process journal", "supervision", "reflection"],
+   "internal": "myp-personal-project-planner", "generator": "unit", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site; criterion titles only, from the curriculum records.",
+   "modules": ["unit", "annual", "summative", "markscheme"], "tags": ["supervision", "project", "academic integrity"], "active": true
+  },
+  {
+   "id": "pf-ia-supervision-timeline",
+   "title": "Internal assessment supervision timeline",
+   "description": "A generic plan for supervising DP internal assessment: proposal, check-ins, one round of written feedback, authentication and internal standardisation. Adapt to your subject's guide.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["ia"],
+   "programmes": ["DP"],
+   "topics": ["internal assessment", "investigation", "coursework", "supervision"],
+   "internal": "dp-ia-supervision-timeline", "generator": "unit", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site.",
+   "modules": ["unit", "annual", "summative", "markscheme"], "tags": ["coursework", "academic integrity", "standardisation"], "active": true
+  },
+  {
+   "id": "pf-rubric-templates",
+   "title": "Rubric templates: single-point and analytic",
+   "description": "Two blank rubric layouts with guidance on writing clear, observable descriptors for classroom tasks. Use your guide's descriptors for IB-assessed work.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["exemplars"],
+   "topics": ["rubric", "feedback", "marking", "success criteria"],
+   "internal": "rubric-templates", "generator": "markscheme", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site.",
+   "modules": ["markscheme", "formative", "summative"], "tags": ["rubric", "feedback", "marking"], "active": true
+  },
+  {
+   "id": "pf-formative-checks",
+   "title": "Twenty quick formative checks",
+   "description": "Short, low-preparation ways to see what students understand during a lesson, each with what to look for and what to do next.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["worksheets"],
+   "topics": ["formative", "exit ticket", "questioning", "feedback", "retrieval"],
+   "internal": "formative-checks", "generator": "formative", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original resource. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site.",
+   "modules": ["formative", "lesson", "differentiate"], "tags": ["formative", "assessment for learning"], "active": true
+  },
+  {
+   "id": "pf-differentiation-grid",
+   "title": "Differentiation planning grid: support, core, extension",
+   "description": "Plan one learning goal three ways, with scaffolds, challenge and grouping notes, without labelling students.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["worksheets"],
+   "topics": ["differentiation", "scaffolding", "extension", "support"],
+   "internal": "differentiation-grid", "generator": "differentiate", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site.",
+   "modules": ["differentiate", "lesson", "worksheet"], "tags": ["differentiation", "inclusion"], "active": true
+  },
+  {
+   "id": "pf-homework-retrieval",
+   "title": "Retrieval-practice homework template",
+   "description": "A short, spaced homework layout: recall from last lesson, last week and last unit, one stretch question and a self-check.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["worksheets"],
+   "topics": ["homework", "retrieval", "revision", "spaced practice"],
+   "internal": "homework-retrieval", "generator": "homework", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site.",
+   "modules": ["homework", "worksheet"], "tags": ["homework", "retrieval"], "active": true
+  },
+  {
+   "id": "pf-interdisciplinary-unit-planner",
+   "title": "Interdisciplinary unit: co-planning checklist",
+   "description": "A checklist for two subject teachers planning an MYP interdisciplinary unit together: shared purpose, disciplinary grounding, integration and the assessment task.",
+   "provider": "planfolio", "sourceType": "planfolio_original",
+   "categories": ["interdisciplinary"],
+   "programmes": ["MYP"], "subjectGroups": ["Projects and interdisciplinary"], "subjects": ["Interdisciplinary unit"],
+   "topics": ["interdisciplinary", "co-planning", "integration"],
+   "internal": "interdisciplinary-unit-planner", "generator": "unit", "authoring": "ai-drafted",
+   "access": "open", "licence": "Original template. Free to use and adapt in your school.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "Written for this site; criterion titles only, from the curriculum records.",
+   "modules": ["unit", "annual", "summative"], "tags": ["interdisciplinary", "collaboration"], "active": true
+  },
+
+  {
+   "id": "ib-myp-curriculum",
+   "title": "MYP curriculum and subject groups",
+   "description": "The IB's public overview of the MYP curriculum, with a page for each subject group.",
+   "provider": "ib", "sourceType": "official", "categories": ["curriculum"],
+   "programmes": ["MYP"], "source": "M1",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit"], "tags": ["curriculum", "framework"], "active": true
+  },
+  {
+   "id": "ib-myp-how-it-works",
+   "title": "How the MYP works",
+   "description": "The IB's public explanation of the MYP's structure: subject groups, concepts, global contexts and approaches to learning.",
+   "provider": "ib", "sourceType": "official", "categories": ["curriculum"],
+   "programmes": ["MYP"], "source": "M2",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit", "lesson"], "tags": ["concepts", "global contexts", "approaches to learning"], "active": true
+  },
+  {
+   "id": "ib-myp-assessment",
+   "title": "MYP assessment: school-based assessment and eAssessment",
+   "description": "How MYP assessment works: teachers assess against criteria in every year, and the optional eAssessment (on-screen exams and ePortfolios) is in MYP 5 only.",
+   "provider": "ib", "sourceType": "official", "categories": ["curriculum"],
+   "programmes": ["MYP"], "source": "M3",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "formative", "markscheme"], "tags": ["criteria", "assessment", "eAssessment"], "active": true
+  },
+  {
+   "id": "ib-subject-briefs",
+   "title": "Public subject briefs for MYP and DP",
+   "description": "Two-page public briefs for each subject: aims, structure and assessment at a glance. A starting point before the full guide.",
+   "provider": "ib", "sourceType": "official", "categories": ["guides"],
+   "source": "M4",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit"], "tags": ["subject brief", "aims", "assessment overview"], "active": true
+  },
+  {
+   "id": "ib-myp-teacher-resources",
+   "title": "MYP resources for teachers",
+   "description": "The IB's public page of MYP teacher resources and where to find authorised support material.",
+   "provider": "ib", "sourceType": "official", "categories": ["teacher-support"],
+   "programmes": ["MYP"], "source": "M5",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["unit", "lesson", "annual"], "tags": ["teacher support"], "active": true
+  },
+  {
+   "id": "ib-myp-eassessment-start",
+   "title": "Starting with MYP eAssessment",
+   "description": "What schools need to know before registering MYP 5 students for on-screen examinations and ePortfolios.",
+   "provider": "ib", "sourceType": "official", "categories": ["specimen", "teacher-support"],
+   "programmes": ["MYP"], "years": ["MYP 5"], "source": "M6",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "annual"], "tags": ["eAssessment", "on-screen examination", "ePortfolio"], "active": true
+  },
+  {
+   "id": "ib-myp-onscreen-subjects",
+   "title": "MYP on-screen examination subjects",
+   "description": "Which MYP subjects have an on-screen examination in MYP 5. Other subjects are assessed through ePortfolios or school-based assessment.",
+   "provider": "ib", "sourceType": "official", "categories": ["past-exams"],
+   "programmes": ["MYP"], "years": ["MYP 5"], "source": "M8",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "annual"], "tags": ["eAssessment", "on-screen examination"], "active": true
+  },
+  {
+   "id": "ib-myp-eportfolios",
+   "title": "Preparing for MYP ePortfolios",
+   "description": "How MYP 5 ePortfolio subjects are prepared, submitted and moderated.",
+   "provider": "ib", "sourceType": "official", "categories": ["teacher-support"],
+   "programmes": ["MYP"], "years": ["MYP 5"], "source": "M9",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "markscheme"], "tags": ["ePortfolio", "moderation"], "active": true
+  },
+  {
+   "id": "ib-myp-personal-project",
+   "title": "MYP personal project",
+   "description": "The IB's public page on the personal project: its purpose, the student's process and how it is assessed.",
+   "provider": "ib", "sourceType": "official", "categories": ["personal-project"],
+   "programmes": ["MYP"], "subjectGroups": ["Projects and interdisciplinary"], "subjects": ["Personal project"], "years": ["MYP 5"], "source": "M7",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["unit", "annual", "summative", "markscheme"], "tags": ["project", "framework"], "active": true
+  },
+  {
+   "id": "ib-myp-maths-brief",
+   "title": "MYP mathematics subject brief",
+   "description": "The public brief for MYP mathematics: aims, objectives and the four criteria at a glance.",
+   "provider": "ib", "sourceType": "official", "categories": ["guides"],
+   "programmes": ["MYP"], "subjectGroups": ["Mathematics"], "subjects": ["Mathematics"], "criteria": ["A", "B", "C", "D"], "source": "M11",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit", "summative"], "tags": ["subject brief", "criteria"], "active": true
+  },
+  {
+   "id": "ib-myp-passing-criteria",
+   "title": "MYP certificate passing criteria",
+   "description": "What students need for the MYP certificate, for schools taking part in eAssessment.",
+   "provider": "ib", "sourceType": "official", "categories": ["grade-boundaries"],
+   "programmes": ["MYP"], "years": ["MYP 5"], "source": "M12",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "annual"], "tags": ["certificate", "grades"], "active": true
+  },
+  {
+   "id": "ib-dp-curriculum",
+   "title": "DP curriculum: subject pages and briefs",
+   "description": "The IB's public DP curriculum pages for the six subject groups and the core, with subject briefs.",
+   "provider": "ib", "sourceType": "official", "categories": ["curriculum", "guides"],
+   "programmes": ["DP"], "source": "D1",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit", "lesson"], "tags": ["curriculum", "subject brief"], "active": true
+  },
+  {
+   "id": "ib-dp-subject-list",
+   "title": "Full DP subject list with SL and HL availability",
+   "description": "The IB's list of DP subjects, their codes and which are offered at SL, HL or both.",
+   "provider": "ib", "sourceType": "official", "categories": ["curriculum"],
+   "programmes": ["DP"], "source": "D2",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual"], "tags": ["SL", "HL", "subject codes"], "active": true
+  },
+  {
+   "id": "ib-dp-understanding-assessment",
+   "title": "Understanding DP assessment",
+   "description": "How DP assessment works: external examinations, internal assessment, moderation and grading.",
+   "provider": "ib", "sourceType": "official", "categories": ["past-exams", "ia"],
+   "programmes": ["DP"], "source": "D3",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "markscheme", "formative"], "tags": ["assessment", "examinations", "moderation", "mock"], "active": true
+  },
+  {
+   "id": "ib-dp-assessment-exams",
+   "title": "DP assessment and examinations",
+   "description": "The IB's public pages on DP examination sessions, results and assessment policy.",
+   "provider": "ib", "sourceType": "official", "categories": ["past-exams"],
+   "programmes": ["DP"], "years": ["DP 2"], "source": "D4",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "annual"], "tags": ["examinations", "sessions", "mock"], "active": true
+  },
+  {
+   "id": "ib-curriculum-updates",
+   "title": "Latest curriculum updates and transition calendar",
+   "description": "Which DP subjects have a new guide, with first teaching and first assessment dates.",
+   "provider": "ib", "sourceType": "official", "categories": ["curriculum"],
+   "programmes": ["DP"], "source": "D5",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit"], "tags": ["curriculum update", "first assessment", "transition"], "active": true
+  },
+  {
+   "id": "ib-dp-maths-briefs",
+   "title": "DP mathematics: current and 2029 subject briefs",
+   "description": "The IB's mathematics page with briefs for analysis and approaches and applications and interpretation, current and from first assessment 2029.",
+   "provider": "ib", "sourceType": "official", "categories": ["guides"],
+   "programmes": ["DP"], "subjectGroups": ["Mathematics"], "subjects": ["Mathematics: analysis and approaches", "Mathematics: applications and interpretation"], "levels": ["SL", "HL"], "source": "D6",
+   "topics": ["calculus", "functions", "statistics", "algebra", "geometry"],
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit", "lesson"], "tags": ["subject brief", "AA", "AI"], "active": true
+  },
+  {
+   "id": "ib-dp-aa-2029",
+   "title": "Mathematics: analysis and approaches, updates for first assessment 2029",
+   "description": "What changes in the AA course first assessed in May 2029. Useful when planning for cohorts starting from August 2027.",
+   "provider": "ib", "sourceType": "official", "categories": ["curriculum"],
+   "programmes": ["DP"], "subjectGroups": ["Mathematics"], "subjects": ["Mathematics: analysis and approaches"], "levels": ["SL", "HL"], "source": "D7",
+   "firstAssessment": "May 2029",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit"], "tags": ["curriculum update", "AA"], "active": true
+  },
+  {
+   "id": "ib-dp-ai-2029",
+   "title": "Mathematics: applications and interpretation, updates for first assessment 2029",
+   "description": "What changes in the AI course first assessed in May 2029. Useful when planning for cohorts starting from August 2027.",
+   "provider": "ib", "sourceType": "official", "categories": ["curriculum"],
+   "programmes": ["DP"], "subjectGroups": ["Mathematics"], "subjects": ["Mathematics: applications and interpretation"], "levels": ["SL", "HL"], "source": "D8",
+   "firstAssessment": "May 2029",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit"], "tags": ["curriculum update", "AI"], "active": true
+  },
+  {
+   "id": "ib-dp-teacher-resources",
+   "title": "DP resources for teachers",
+   "description": "The IB's public page of DP teacher resources and where authorised support material is published.",
+   "provider": "ib", "sourceType": "official", "categories": ["teacher-support"],
+   "programmes": ["DP"], "source": "D9",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["unit", "lesson", "annual"], "tags": ["teacher support"], "active": true
+  },
+  {
+   "id": "ib-questionbank",
+   "title": "IB Questionbank",
+   "description": "The IB's licensed bank of past examination questions with markschemes, for building practice tests. Needs a school or individual subscription.",
+   "provider": "ib", "sourceType": "official", "categories": ["question-banks", "past-exams"],
+   "programmes": ["DP"], "source": "D10",
+   "access": "subscription_required", "licence": "Licensed IB resource. Use within the terms of your subscription.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["worksheet", "homework", "formative", "summative", "markscheme"], "tags": ["practice", "past questions", "mock"], "active": true
+  },
+  {
+   "id": "ib-dp-passing-criteria",
+   "title": "DP passing criteria",
+   "description": "The conditions for the award of the IB Diploma, including the core points matrix.",
+   "provider": "ib", "sourceType": "official", "categories": ["grade-boundaries"],
+   "programmes": ["DP"], "years": ["DP 2"], "source": "D11",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "summative"], "tags": ["diploma", "points", "core"], "active": true
+  },
+  {
+   "id": "ib-dp-individuals-societies",
+   "title": "DP individuals and societies",
+   "description": "The IB's group 3 page, linking each subject's page and brief.",
+   "provider": "ib", "sourceType": "official", "categories": ["guides"],
+   "programmes": ["DP"], "subjectGroups": ["Individuals and societies"], "source": "D12",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit"], "tags": ["subject brief"], "active": true
+  },
+  {
+   "id": "ib-dp-sciences",
+   "title": "DP sciences and the collaborative sciences project",
+   "description": "The IB's group 4 page, with each science's brief and the collaborative sciences project.",
+   "provider": "ib", "sourceType": "official", "categories": ["guides", "ia"],
+   "programmes": ["DP"], "subjectGroups": ["Sciences"], "source": "D13",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit", "lesson"], "tags": ["subject brief", "collaborative sciences project", "practical work"], "active": true
+  },
+  {
+   "id": "ib-dp-history-briefs",
+   "title": "DP history: outgoing and incoming briefs",
+   "description": "The IB's history page, with briefs for the current course and the one first assessed in May 2028.",
+   "provider": "ib", "sourceType": "official", "categories": ["guides", "curriculum"],
+   "programmes": ["DP"], "subjectGroups": ["Individuals and societies"], "subjects": ["History"], "source": "D14",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit"], "tags": ["subject brief", "curriculum update"], "active": true
+  },
+  {
+   "id": "ib-dp-computer-science-briefs",
+   "title": "DP computer science: outgoing and incoming briefs",
+   "description": "The IB's computer science page, with briefs for the current course and the one first assessed in May 2027.",
+   "provider": "ib", "sourceType": "official", "categories": ["guides", "curriculum"],
+   "programmes": ["DP"], "subjectGroups": ["Sciences"], "subjects": ["Computer science"], "source": "D15",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit"], "tags": ["subject brief", "curriculum update"], "active": true
+  },
+  {
+   "id": "ib-academic-integrity",
+   "title": "IB academic integrity",
+   "description": "The IB's expectations for honest, authentic work, including citation and the use of AI tools. Essential reading for supervising coursework.",
+   "provider": "ib", "sourceType": "official", "categories": ["ee", "ia", "personal-project", "professional-development"],
+   "source": "C1",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "markscheme", "unit"], "tags": ["academic integrity", "plagiarism", "citation", "coursework", "supervision"], "active": true
+  },
+  {
+   "id": "ib-ai-in-learning",
+   "title": "AI in learning, teaching and assessment",
+   "description": "The IB's guidance on using artificial intelligence tools in teaching and in students' work.",
+   "provider": "ib", "sourceType": "official", "categories": ["professional-development"],
+   "source": "C2",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "unit", "lesson"], "tags": ["artificial intelligence", "academic integrity"], "active": true
+  },
+  {
+   "id": "ib-assessment-principles",
+   "title": "IB assessment principles and practices",
+   "description": "How the IB thinks about assessment: validity, reliability and criterion-related marking.",
+   "provider": "ib", "sourceType": "official", "categories": ["professional-development"],
+   "source": "C3",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "markscheme", "formative"], "tags": ["assessment", "marking"], "active": true
+  },
+  {
+   "id": "ib-copyright",
+   "title": "IB copyright and intellectual property",
+   "description": "What may and may not be copied or shared from IB materials. Read before sharing resources with colleagues.",
+   "provider": "ib", "sourceType": "official", "categories": ["professional-development"],
+   "source": "C4",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": [], "tags": ["copyright", "sharing"], "active": true
+  },
+  {
+   "id": "ib-free-learning",
+   "title": "IB free professional learning",
+   "description": "Free short courses and webinars from the IB for teachers.",
+   "provider": "ib", "sourceType": "official", "categories": ["professional-development"],
+   "source": "C6",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": [], "tags": ["courses", "webinars"], "active": true
+  },
+  {
+   "id": "ib-pd-videos",
+   "title": "IB teacher development videos",
+   "description": "Short videos on IB teaching and learning from the IB's digital toolkit.",
+   "provider": "ib", "sourceType": "official", "categories": ["professional-development"],
+   "source": "C7",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["lesson"], "tags": ["video"], "active": true
+  },
+  {
+   "id": "ib-implementation-resources",
+   "title": "IB programme implementation resources",
+   "description": "Public guidance documents for schools implementing IB programmes.",
+   "provider": "ib", "sourceType": "official", "categories": ["teacher-support"],
+   "source": "C8",
+   "access": "open", "licence": "Link only. IB copyright; see the IB's terms.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Checked with the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual"], "tags": ["implementation"], "active": true
+  },
+  {
+   "id": "ib-prc-guides",
+   "title": "Programme Resource Centre: subject guides and teacher support material",
+   "description": "Full subject guides and teacher support material for IB World Schools. Sign in with your school's IB account; ask your coordinator if you don't have one.",
+   "provider": "ib", "sourceType": "official", "categories": ["guides", "teacher-support", "tok", "cas", "ee"],
+   "url": "https://resources.ibo.org/",
+   "access": "account_required", "licence": "Restricted to IB World Schools. Never copy guide text into shared documents.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Listed in the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["annual", "unit", "lesson", "summative", "markscheme"], "tags": ["subject guide", "teacher support material", "criteria descriptors"], "active": true
+  },
+  {
+   "id": "ib-prc-assessment",
+   "title": "Programme Resource Centre: specimen papers, subject reports and grade boundaries",
+   "description": "Assessment documents published to IB World Schools, such as specimen papers for new guides, subject reports after each session and grade boundaries. School login required.",
+   "provider": "ib", "sourceType": "official", "categories": ["specimen", "subject-reports", "grade-boundaries", "exemplars"],
+   "url": "https://resources.ibo.org/",
+   "access": "account_required", "licence": "Restricted to IB World Schools. Use within your school only.",
+   "verification": "verified", "lastVerified": "2026-12-05", "checkNote": "Listed in the curriculum records. Automated re-check on 2026-12-21 was stopped by the site's bot protection.",
+   "modules": ["summative", "markscheme", "formative"], "tags": ["specimen paper", "subject report", "grade boundaries", "mock", "examiner"], "active": true
+  },
+  {
+   "id": "ib-store-past-papers",
+   "title": "Follett IB Store: past papers and IB publications",
+   "description": "The IB's online store for its own publications. Buy past examination papers and markschemes here instead of using unofficial copies.",
+   "provider": "ib-store", "sourceType": "official", "categories": ["past-exams", "textbooks"],
+   "url": "https://www.follettibstore.com/",
+   "access": "purchase", "licence": "Licensed for purchase; follow the store's terms.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 and page title 'Follett IB Store' in the automated link check.",
+   "modules": ["summative", "markscheme", "worksheet"], "tags": ["past papers", "markschemes", "mock", "exam"], "active": true
+  },
+
+  {
+   "id": "phet-simulations",
+   "title": "PhET interactive simulations",
+   "description": "Free science and mathematics simulations that run in the browser, with teacher-submitted activities.",
+   "provider": "phet", "sourceType": "reviewed_external", "categories": ["interactive"],
+   "subjectGroups": ["Sciences", "Mathematics"],
+   "topics": ["physics", "chemistry", "biology", "forces", "waves", "fields", "energy", "circuits", "simulation"],
+   "url": "https://phet.colorado.edu/",
+   "access": "open", "licence": "Free to use; check the provider's licensing page before sharing copies.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 in the automated link check.",
+   "modules": ["lesson", "slides", "differentiate", "worksheet"], "tags": ["simulation", "practical", "inquiry"], "active": true
+  },
+  {
+   "id": "desmos-graphing",
+   "title": "Desmos graphing calculator",
+   "description": "A free online graphing calculator for exploring functions, derivatives and areas in class.",
+   "provider": "desmos", "sourceType": "reviewed_external", "categories": ["interactive"],
+   "subjectGroups": ["Mathematics"],
+   "topics": ["functions", "graphs", "calculus", "integration", "differentiation", "area under a curve", "algebra"],
+   "url": "https://www.desmos.com/calculator",
+   "access": "open", "licence": "Free to use online.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 in the automated link check.",
+   "modules": ["lesson", "slides", "worksheet", "differentiate"], "tags": ["graphing", "calculator"], "active": true
+  },
+  {
+   "id": "geogebra-calculator",
+   "title": "GeoGebra calculator suite",
+   "description": "Free graphing, geometry, 3D and CAS tools for mathematics lessons. An account is optional.",
+   "provider": "geogebra", "sourceType": "reviewed_external", "categories": ["interactive"],
+   "subjectGroups": ["Mathematics"],
+   "topics": ["functions", "graphs", "geometry", "calculus", "integration", "statistics", "vectors"],
+   "url": "https://www.geogebra.org/calculator",
+   "access": "open", "licence": "Free for non-commercial use; see GeoGebra's licence.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 in the automated link check.",
+   "modules": ["lesson", "slides", "worksheet", "differentiate"], "tags": ["graphing", "geometry", "CAS"], "active": true
+  },
+  {
+   "id": "khan-calculus",
+   "title": "Khan Academy calculus",
+   "description": "Free video explanations and practice on limits, derivatives and integrals, useful for support and catch-up.",
+   "provider": "khan", "sourceType": "reviewed_external", "categories": ["revision-notes", "question-banks"],
+   "programmes": ["DP"], "subjectGroups": ["Mathematics"],
+   "topics": ["calculus", "differentiation", "integration", "integrals", "limits"],
+   "url": "https://www.khanacademy.org/math/calculus-1",
+   "access": "open", "licence": "Free to use online.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 in the automated link check.",
+   "modules": ["lesson", "homework", "differentiate"], "tags": ["video", "practice"], "active": true
+  },
+  {
+   "id": "khan-academy",
+   "title": "Khan Academy",
+   "description": "Free lessons and practice in mathematics, science, economics and more, for support, catch-up and independent study.",
+   "provider": "khan", "sourceType": "reviewed_external", "categories": ["revision-notes", "question-banks"],
+   "subjectGroups": ["Mathematics", "Sciences", "Individuals and societies"],
+   "url": "https://www.khanacademy.org/",
+   "access": "open", "licence": "Free to use online.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 in the automated link check.",
+   "modules": ["homework", "differentiate", "lesson"], "tags": ["video", "practice"], "active": true
+  },
+  {
+   "id": "openstax-textbooks",
+   "title": "OpenStax free textbooks",
+   "description": "Free, openly licensed university-level textbooks in sciences, mathematics, economics and psychology. Good background reading for DP teachers and strong students.",
+   "provider": "openstax", "sourceType": "reviewed_external", "categories": ["textbooks"],
+   "programmes": ["DP"], "subjectGroups": ["Sciences", "Mathematics", "Individuals and societies"],
+   "url": "https://openstax.org/subjects",
+   "access": "open", "licence": "Openly licensed by the provider; check each book's licence before adapting.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 in the automated link check.",
+   "modules": ["unit", "lesson"], "tags": ["textbook", "open educational resource"], "active": true
+  },
+  {
+   "id": "revision-village-math",
+   "title": "Revision Village: IB mathematics",
+   "description": "Commercial revision platform with practice questions, video solutions and practice exams for DP mathematics AA and AI. Some content is free.",
+   "provider": "revision-village", "sourceType": "reviewed_external", "categories": ["question-banks", "revision-notes"],
+   "programmes": ["DP"], "subjectGroups": ["Mathematics"], "subjects": ["Mathematics: analysis and approaches", "Mathematics: applications and interpretation"], "levels": ["SL", "HL"],
+   "topics": ["calculus", "functions", "statistics", "algebra", "geometry", "integration"],
+   "url": "https://www.revisionvillage.com/ib-math/",
+   "access": "subscription_required", "licence": "Provider's own terms; no content is hosted here.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 and page title 'IB Maths Revision | Revision Village' in the automated link check.",
+   "modules": ["worksheet", "homework"], "tags": ["practice", "exam preparation", "video"], "active": true
+  },
+  {
+   "id": "save-my-exams-dp",
+   "title": "Save My Exams: DP revision notes and questions",
+   "description": "Commercial revision notes and practice questions across many DP subjects. Some content is free.",
+   "provider": "save-my-exams", "sourceType": "reviewed_external", "categories": ["revision-notes", "question-banks"],
+   "programmes": ["DP"],
+   "url": "https://www.savemyexams.com/dp/",
+   "access": "subscription_required", "licence": "Provider's own terms; no content is hosted here.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 in the automated link check.",
+   "modules": ["homework", "worksheet"], "tags": ["revision", "exam preparation"], "active": true
+  },
+  {
+   "id": "litcharts-guides",
+   "title": "LitCharts literature guides",
+   "description": "Study guides to novels, plays and poems: summaries, themes and literary devices. Some features need a subscription.",
+   "provider": "litcharts", "sourceType": "reviewed_external", "categories": ["revision-notes"],
+   "subjectGroups": ["Language and literature", "Studies in language and literature"],
+   "subjects": ["Language and literature", "Language A: literature", "Language A: language and literature", "Literature and performance"],
+   "topics": ["literature", "novel", "poetry", "drama", "themes", "literary devices"],
+   "url": "https://www.litcharts.com/lit",
+   "access": "subscription_required", "licence": "Provider's own terms; no content is hosted here.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 and page title 'Literature Guides' in the automated link check.",
+   "modules": ["lesson", "unit", "differentiate"], "tags": ["literature", "study guide"], "active": true
+  },
+  {
+   "id": "hachette-learning-ib",
+   "title": "Hachette Learning: resources for the IB",
+   "description": "Publisher's IB textbooks and digital resources, formerly Hodder Education. Most titles are for purchase.",
+   "provider": "hachette-learning", "sourceType": "reviewed_external", "categories": ["textbooks"],
+   "url": "https://www.hachettelearning.com/international-baccalaureate",
+   "access": "purchase", "licence": "Publisher's own terms; no content is hosted here.",
+   "verification": "verified", "lastVerified": "2026-12-21", "checkNote": "HTTP 200 and page title 'Resources for the International Baccalaureate | Hachette Learning' (hoddereducation.com/ib redirects here).",
+   "modules": ["unit", "lesson", "annual"], "tags": ["textbook", "publisher"], "active": true
+  },
+
+  {
+   "id": "oup-ib", "title": "Oxford University Press: IB resources", "description": "Publisher's IB textbooks and courses.",
+   "provider": "oup", "sourceType": "reviewed_external", "categories": ["textbooks"], "url": "https://global.oup.com/education/",
+   "access": "purchase", "licence": "Publisher's own terms.", "verification": "pending", "lastVerified": null,
+   "checkNote": "Automated check returned an empty 202 reply; needs a manual check and an IB-specific page.", "modules": ["unit", "lesson"], "active": false
+  },
+  {
+   "id": "cup-ib", "title": "Cambridge University Press & Assessment: IB resources", "description": "Publisher's IB textbooks and digital resources.",
+   "provider": "cup", "sourceType": "reviewed_external", "categories": ["textbooks"], "url": "https://www.cambridge.org/education",
+   "access": "purchase", "licence": "Publisher's own terms.", "verification": "pending", "lastVerified": null,
+   "checkNote": "Automated check refused (403); needs a manual check and an IB-specific page.", "modules": ["unit", "lesson"], "active": false
+  },
+  {
+   "id": "pearson-ib", "title": "Pearson: IB resources", "description": "Publisher's IB textbooks.",
+   "provider": "pearson", "sourceType": "reviewed_external", "categories": ["textbooks"], "url": "https://www.pearson.com/",
+   "access": "purchase", "licence": "Publisher's own terms.", "verification": "pending", "lastVerified": null,
+   "checkNote": "Homepage reachable, but the IB pages tried returned 'not found'; needs the current IB page.", "modules": ["unit", "lesson"], "active": false
+  },
+  {
+   "id": "revision-dojo", "title": "RevisionDojo", "description": "IB practice platform.",
+   "provider": "revision-dojo", "sourceType": "reviewed_external", "categories": ["question-banks"], "url": "https://www.revisiondojo.com/",
+   "access": "unknown", "licence": "Not reviewed.", "verification": "pending", "lastVerified": null,
+   "checkNote": "Reachable; content rights and access terms not yet reviewed.", "active": false
+  },
+  {
+   "id": "thinkib", "title": "ThinkIB", "description": "Subject sites for IB teachers and students.",
+   "provider": "thinkib", "sourceType": "reviewed_external", "categories": ["teacher-support"], "url": "https://thinkib.net/",
+   "access": "unknown", "licence": "Not reviewed.", "verification": "pending", "lastVerified": null,
+   "checkNote": "Reachable; content rights and access terms not yet reviewed.", "active": false
+  },
+  {
+   "id": "studyib", "title": "StudyIB", "description": "Subject sites for IB students.",
+   "provider": "studyib", "sourceType": "reviewed_external", "categories": ["revision-notes"], "url": "https://studyib.net/",
+   "access": "unknown", "licence": "Not reviewed.", "verification": "pending", "lastVerified": null,
+   "checkNote": "Reachable; content rights and access terms not yet reviewed.", "active": false
+  },
+  {
+   "id": "paperplainz", "title": "PaperPlainz", "description": "IB study platform.",
+   "provider": "paperplainz", "sourceType": "reviewed_external", "categories": ["revision-notes"], "url": "https://paperplainz.com/",
+   "access": "unknown", "licence": "Not reviewed.", "verification": "pending", "lastVerified": null,
+   "checkNote": "Reachable; content rights not yet reviewed.", "active": false
+  },
+  {
+   "id": "ib-english-guys", "title": "IB English Guys", "description": "IB English teaching and revision resources.",
+   "provider": "ib-english-guys", "sourceType": "reviewed_external", "categories": ["revision-notes"], "url": "https://www.ibenglishguys.com/",
+   "access": "unknown", "licence": "Not reviewed.", "verification": "pending", "lastVerified": null,
+   "checkNote": "The address did not resolve on 2026-12-21; find the current address before review.", "active": false
+  },
+  {
+   "id": "litlearn", "title": "LitLearn", "description": "IB English study resources.",
+   "provider": "litlearn", "sourceType": "reviewed_external", "categories": ["revision-notes"], "url": "https://litlearn.com/",
+   "access": "unknown", "licence": "Not reviewed.", "verification": "pending", "lastVerified": null,
+   "checkNote": "Reachable; content rights not yet reviewed.", "active": false
+  }
+ ]
+}

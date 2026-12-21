@@ -10,6 +10,7 @@ Planfolio has no server, no database and no accounts. The site is static files o
 | Planning brief, term sets, documents | IndexedDB database `planfolio` (stores `documents`, `references`, `terms`) and `localStorage` (preferences, open drafts) | To Google only as part of a drafting request the teacher starts, under their own key |
 | Reference files (uploads) | Read in the browser; kept in IndexedDB only if the teacher ticks "Keep these files' text" | Their text goes to Google, fenced as reference data, with the request it belongs to |
 | School logo | `localStorage`, redrawn as a small PNG | Into Word and PDF exports only |
+| Resource Hub bookmarks, collections, recently viewed | `localStorage`, key `pf-resources` (ids, names and dates only) | Into backups only. Never published or shared |
 | Backups | A JSON file the teacher downloads | Wherever the teacher puts it |
 
 Planfolio has no analytics, no tracking and no third-party scripts at run time. Nothing is sent anywhere except Google's Gemini API, and only when the teacher drafts with their key.
@@ -50,6 +51,13 @@ Teachers are told before their first AI request, and on every form, never to ent
 - Secrets, `.env` files and the owner's reference PDFs are ignored by git (`.gitignore`), and restricted IB documents and past papers must never be committed.
 - The two IB planning reference PDFs from the owner's first upload are still in the repository's history (the first commit on `main`), though not in the current code or the site. Removing them completely means rewriting history (for example with `git filter-repo`) and force-pushing; do that deliberately if it is ever needed.
 - Dependencies are pinned to exact versions and bundled; GitHub Actions use the official `actions/*` steps.
+
+## Resource Hub links
+
+- The Hub's resources are built into the site from `resources/registry.json`. The Hub makes no network requests and needs no change to the Content Security Policy.
+- External links must be `https`, with no credentials, ports, IP addresses or file downloads (`safeUrl`). Inactive or unverified entries are never shown. Links open in a new tab with `rel="noopener noreferrer external"` and no referrer.
+- The site never scrapes, mirrors, proxies or re-hosts another provider's content, never asks for or stores a login for another service, and never links to unauthorised copies of IB or publisher material. Review decisions are in `resources/REVIEW_LOG.md`.
+- Collection names and the other fields teachers type go through `scrubKey` before they are saved, and the backup tests check for keys.
 
 ## Reporting a problem
 

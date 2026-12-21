@@ -16,6 +16,7 @@ import { cleanMarkdown } from '../services/sanitize.js';
 import { putDoc } from '../services/storage.js';
 import { openExport, initExportDialog } from './exportDialog.js';
 import { readCtx, writeCtx, saveCtx, initBrief } from './brief.js';
+import { showRelated } from './resources.js';
 import { APP } from '../config.js';
 
 export { readCtx, saveCtx };
@@ -181,7 +182,11 @@ export function openTool() {
   if (S.proposal && S.proposal.key !== rk()) S.proposal = null;
   writeCtx();
   showResult();
+  refreshRelated();
 }
+
+/** Related resources follow the brief as it is typed, or a term document's own context. */
+function refreshRelated() { showRelated(S.termDoc ? cur()?.ctx : readCtx(), S.tool); }
 
 // ---------- privacy notice before the first AI request ----------
 export function privacyOK() {
@@ -388,6 +393,7 @@ function download(blob, name) {
 export async function initTool() {
   await initBrief();
   $('#brief').addEventListener('submit', (e) => { e.preventDefault(); generate(); });
+  $('#brief').addEventListener('change', () => { if (!S.termDoc) refreshRelated(); });
   $('#stopBtn').addEventListener('click', () => S.abort?.abort());
   $('#tPrev').addEventListener('click', () => setMode(false));
   $('#tEdit').addEventListener('click', () => setMode(true));
