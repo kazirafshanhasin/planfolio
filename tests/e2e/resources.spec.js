@@ -216,6 +216,7 @@ test('keyboard: reach the Hub, search, open a resource and bookmark it', async (
   expect(reached).toBe(true);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#resources$/);
+  await expect(page.locator('#hubResults .rcard').first()).toBeVisible();
   await page.focus('#hubReset');
   await page.keyboard.press('Enter');
   await expect(page.locator('#hubQ')).toBeFocused();

@@ -106,9 +106,13 @@ async function route() {
 
 async function updateTermCount() { $('#termCount').textContent = String(await termCount()); }
 
+// The menu is drawn before start-up finishes. Until it does, a click only changes the address;
+// the route() at the end of boot() then opens whatever page was asked for, so no click is lost.
+let booted = false;
+
 function go(hash) {
-  if (location.hash === `#${hash}`) route();
-  else location.hash = hash;
+  if (location.hash !== `#${hash}`) location.hash = hash;
+  else if (booted) route();
 }
 
 function setProg(p) {
@@ -149,6 +153,13 @@ async function boot() {
   initCredit();
   initTheme();
   buildNav();
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]');
+    if (g) { e.preventDefault(); go(g.dataset.go); return; }
+    const p = e.target.closest('[data-pickprog]');
+    if (p) { setProg(p.dataset.pickprog); go('lesson-plan'); }
+  });
+  window.addEventListener('hashchange', () => { if (booted) route(); });
   await initTool();
   initTerms({ privacy: privacyOK });
   initSaved();
@@ -157,12 +168,6 @@ async function boot() {
   initResources();
   initDonate();
 
-  document.addEventListener('click', (e) => {
-    const g = e.target.closest('[data-go]');
-    if (g) { e.preventDefault(); go(g.dataset.go); return; }
-    const p = e.target.closest('[data-pickprog]');
-    if (p) { setProg(p.dataset.pickprog); go('lesson-plan'); }
-  });
   $$('.seg button').forEach((b) => b.addEventListener('click', () => setProg(b.dataset.prog)));
 
   on('go', go);
@@ -177,7 +182,7 @@ async function boot() {
   updateCount();
   updateTermCount();
   seedFirstDraft();
-  window.addEventListener('hashchange', route);
+  booted = true;
   route();
 }
 

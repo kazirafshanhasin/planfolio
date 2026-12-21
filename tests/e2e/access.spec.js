@@ -33,6 +33,7 @@ test('keyboard: skip link, navigation, generate, and dialogs that return focus',
   expect(await ringVisible(page)).toBe(true);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#more-tools$/);
+  await expect(page.locator('#v-more-tools')).toBeVisible();
   await tabTo(page, (f) => f.text === 'Lesson planner');
   expect(await ringVisible(page)).toBe(true);
   await page.keyboard.press('Enter');
