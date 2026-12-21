@@ -205,6 +205,7 @@
           </div>
           <div class="next hidden" id="next"></div>
           <div class="foot"><span>Teacher review required</span><span id="words">0 words</span></div>
+          <details class="related" id="related"><summary><span class="ptitle">Related resources</span><span class="psub" id="relSub"></span></summary><div class="rlist" id="relList"></div><p class="relfoot"><button class="linkbtn" type="button" id="relAll">See all in the Resource Hub</button></p></details>
         </section>
       </div>
     </section>
@@ -254,6 +255,62 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Resource Hub: discover, browse and My resources -->
+    <section class="view hidden" id="v-resources">
+      <div class="vhead"><div><h1>Resource Hub</h1><p>Original templates, official IB pages and reviewed providers, matched to what you are planning. External links open the provider's own site in a new tab.</p></div><button class="ghost tall hidden" type="button" id="hubBack">Back</button></div>
+      <div class="tabs hubtabs" role="group" aria-label="Resource Hub sections" id="hubTabs"><button type="button" data-hubtab="discover" aria-pressed="true">Discover</button><button type="button" data-hubtab="browse" aria-pressed="false">Browse categories</button><button type="button" data-hubtab="mine" aria-pressed="false">My resources<span class="count" id="hubMineCount" aria-label="bookmarks">0</span></button></div>
+
+      <div id="hubDiscover">
+        <section class="hubfilters" aria-labelledby="hubFilterTitle">
+          <div class="hubhead"><h2 id="hubFilterTitle">Find resources</h2><div class="acts gap-8"><button class="ghost" type="button" id="hubBrief">Match my planning brief</button><button class="ghost" type="button" id="hubReset">Reset filters</button></div></div>
+          <div class="field"><label for="hubQ">Search</label><input id="hubQ" type="search" maxlength="120" autocomplete="off" placeholder="Title, topic, provider or category"></div>
+          <div class="tgrid4">
+            <div class="field"><label for="hubObjective">What are you doing?</label><select id="hubObjective"></select></div>
+            <div class="field"><label for="hubGroup">Subject group</label><select id="hubGroup"></select></div>
+            <div class="field"><label for="hubSubject">Subject or course</label><select id="hubSubject"></select></div>
+            <div class="field"><label for="hubYear">Year</label><select id="hubYear"></select></div>
+            <div class="field hidden" id="hubLevelWrap"><label for="hubLevel">Level</label><select id="hubLevel"></select></div>
+            <div class="field"><label for="hubCategory">Category</label><select id="hubCategory"></select></div>
+            <div class="field"><label for="hubSource">Source</label><select id="hubSource"></select></div>
+            <div class="field"><label for="hubAccess">Access</label><select id="hubAccess"></select></div>
+            <div class="field hidden" id="hubLangWrap"><label for="hubLang">Language</label><select id="hubLang"></select></div>
+          </div>
+          <fieldset class="hubcrit hidden" id="hubCrit"><legend>MYP criteria</legend><div class="critboxes" id="hubCritList"></div></fieldset>
+          <p class="hint mb-0" id="hubContext"></p>
+        </section>
+        <div class="hubresult"><p id="hubCount" role="status" aria-live="polite"></p><div class="tabs" role="group" aria-label="Layout"><button type="button" data-layout="grid" aria-pressed="true">Grid</button><button type="button" data-layout="list" aria-pressed="false">List</button></div></div>
+        <div class="rgrid" id="hubResults"></div>
+        <p class="psub mt-16" id="hubPending"></p>
+      </div>
+
+      <div id="hubBrowse" class="hidden"><section class="catgroup" aria-labelledby="hubCatTitle"><h2 class="ptitle" id="hubCatTitle">Categories</h2><div class="catgrid" id="hubCats"></div></section></div>
+
+      <div id="hubMine" class="hidden">
+        <div class="filters"><input id="mineQ" type="search" maxlength="120" placeholder="Search my resources" aria-label="Search my resources"></div>
+        <section class="minesec" aria-labelledby="mineBmTitle"><h2 class="ptitle" id="mineBmTitle">Bookmarks</h2><div class="rgrid" id="mineBookmarks"></div></section>
+        <section class="minesec" aria-labelledby="mineColTitle"><h2 class="ptitle" id="mineColTitle">Collections</h2>
+          <form class="colform" id="colForm" novalidate>
+            <div class="field"><label for="colName">Collection name <span class="req">required</span></label><input id="colName" maxlength="120" autocomplete="off" placeholder="Calculus, term 2"></div>
+            <div class="field"><label for="colSubject">Subject</label><input id="colSubject" maxlength="120" autocomplete="off"></div>
+            <div class="field"><label for="colUnit">Unit</label><input id="colUnit" maxlength="160" autocomplete="off"></div>
+            <div class="field"><label for="colYear">Academic year</label><input id="colYear" maxlength="20" autocomplete="off" placeholder="2026–27"></div>
+            <button class="btn" type="submit">Create collection</button>
+          </form>
+          <div class="colgrid" id="mineCollections"></div></section>
+        <section class="minesec" aria-labelledby="mineRecentTitle"><div class="hubhead"><h2 class="ptitle" id="mineRecentTitle">Recently viewed</h2><button class="ghost" type="button" id="mineClearRecent">Clear</button></div><div class="list" id="mineRecent"></div></section>
+        <section class="minesec" aria-labelledby="mineDocsTitle"><div class="hubhead"><h2 class="ptitle" id="mineDocsTitle">Saved documents</h2><button class="ghost" type="button" data-go="saved-documents">Manage saved documents</button></div><div class="list" id="mineDocs"></div></section>
+        <p class="privacy">Bookmarks and collections stay in this browser and are never shared or published. Export backup in Saved documents includes them.</p>
+      </div>
+    </section>
+
+    <!-- One resource: an original shown here, or the details of an external one -->
+    <section class="view hidden" id="v-resource">
+      <div class="vhead"><div><p class="rvlabel" id="rvLabel"></p><h1 id="rvTitle"></h1><p id="rvDesc"></p></div><div class="acts gap-8" id="rvActs"></div></div>
+      <p class="meta" id="rvMeta"></p>
+      <div class="sheet-wrap" id="rvSheet"><article class="doc" id="rvDoc"></article></div>
+      <div class="panel pad hidden" id="rvExternal"></div>
     </section>
 
     <!-- Curriculum resources -->

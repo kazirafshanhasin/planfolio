@@ -1,7 +1,7 @@
 // Keyboard navigation, the 390px layout on every view, and theme switching that sticks.
 import { test, expect } from '@playwright/test';
 
-const HASHES = ['new-term', 'terms', 'more-tools', 'annual-plan', 'unit-plan', 'lesson-plan', 'formative', 'summative', 'markscheme', 'worksheet', 'differentiated', 'homework', 'slides', 'saved-documents', 'curriculum', 'connect-ai', 'help'];
+const HASHES = ['new-term', 'terms', 'more-tools', 'annual-plan', 'unit-plan', 'lesson-plan', 'formative', 'summative', 'markscheme', 'worksheet', 'differentiated', 'homework', 'slides', 'saved-documents', 'curriculum', 'resources', 'resource/pf-dp-aa-integration-practice', 'resource/ib-prc-assessment', 'connect-ai', 'help'];
 const sideways = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const focused = (page) => page.evaluate(() => ({ id: document.activeElement?.id, text: document.activeElement?.textContent?.trim().slice(0, 60), tag: document.activeElement?.tagName }));
 
