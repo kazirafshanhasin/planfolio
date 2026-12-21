@@ -3,6 +3,7 @@ import { S, prefs, emit } from '../state.js';
 import { T, TOOLS } from '../modules/index.js';
 import { allDocs, putDoc, deleteDoc, clearDocs, exportBackup, importBackup, countDocs, newId } from '../services/storage.js';
 import { APP } from '../config.js';
+import { loadState, saveState, mergeState } from '../services/resourceStore.js';
 
 /** Open a saved document in its tool. */
 function openDoc(d) {
@@ -99,7 +100,7 @@ export function initSaved() {
     }
   });
   $('#expProj').addEventListener('click', async () => {
-    const json = await exportBackup(S.ctx);
+    const json = await exportBackup(S.ctx, { resources: loadState() });
     download(new Blob([json], { type: 'application/json' }), `planfolio-backup-${new Date().toISOString().slice(0, 10)}.json`);
   });
   $('#impProj').addEventListener('change', async (e) => {
@@ -107,7 +108,12 @@ export function initSaved() {
     e.target.value = '';
     if (!f) return;
     if (f.size > 5e6) { toast('That file is too large.'); return; }
-    try { const n = await importBackup(await f.text()); emit('docs'); emit('terms'); toast(`Imported ${n.docs} documents${n.terms ? ` and ${n.terms} term sets` : ''}.`); }
+    try {
+      const n = await importBackup(await f.text());
+      if (n.resources) { saveState(mergeState(loadState(), n.resources)); emit('resources'); }
+      emit('docs'); emit('terms');
+      toast(`Imported ${n.docs} documents${n.terms ? ` and ${n.terms} term sets` : ''}${n.resources ? ', bookmarks and collections' : ''}.`);
+    }
     catch { toast(`Not a ${APP.name} backup file.`); }
   });
 }

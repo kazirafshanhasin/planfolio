@@ -3,6 +3,7 @@ import { openDB } from 'idb';
 import { scrubKey } from './keyStore.js';
 import { cleanText } from './sanitize.js';
 import { APP } from '../config.js';
+import { normaliseState } from './resourceStore.js';
 
 // The backup file's format name. It stays fixed when the site is renamed, so older backups still import.
 const BACKUP_APP = 'Planfolio';
@@ -117,33 +118,35 @@ export async function deleteDoc(id) { await (await db()).delete(STORE, id); }
 export async function clearDocs() { await (await db()).clear(STORE); }
 export async function countDocs() { return (await db()).count(STORE); }
 
-/** Backup file contents. Never includes the key. */
-export async function exportBackup(ctx) {
+/** Backup file contents. Never includes the key. `resources` is the My resources state (bookmarks, collections). */
+export async function exportBackup(ctx, { resources } = {}) {
   const docs = (await allDocs()).map(normalise);
   const safeCtx = normalise({ ctx }).ctx;
   const terms = (await allTerms()).map(normaliseTerm);
-  return scrubKey(JSON.stringify({ app: BACKUP_APP, version: 3, exported: new Date().toISOString(), docs, terms, ctx: safeCtx }, null, 1));
+  const extra = resources ? { resources: normaliseState(resources) } : {};
+  return scrubKey(JSON.stringify({ app: BACKUP_APP, version: 3, exported: new Date().toISOString(), docs, terms, ctx: safeCtx, ...extra }, null, 1));
 }
 
-/** Read and clean a backup file's text: { docs, terms }. Version 2 files have no terms. */
+/** Read and clean a backup file's text: { docs, terms, resources }. Version 2 files have no terms; older files no resources. */
 export function parseBackup(json) {
   let j;
   try { j = JSON.parse(json); } catch { j = null; }
   if (j?.app !== BACKUP_APP || !Array.isArray(j.docs)) throw new Error(`Not a ${APP.name} backup file.`);
   const docs = j.docs.filter((d) => d && typeof d.text === 'string' && TOOL_IDS.includes(d.tool)).slice(0, 500).map(normalise);
   const terms = (Array.isArray(j.terms) ? j.terms : []).filter((t) => t && Array.isArray(t.docs)).slice(0, 100).map(normaliseTerm);
-  return { docs, terms };
+  const resources = j.resources && typeof j.resources === 'object' ? normaliseState(j.resources) : null;
+  return { docs, terms, resources };
 }
 
-/** Import a backup file's text. Returns how many documents and terms were added. */
+/** Import a backup file's text. Returns how many documents and terms were added, and the My resources state found. */
 export async function importBackup(json) {
-  const { docs, terms } = parseBackup(json);
+  const { docs, terms, resources } = parseBackup(json);
   const d = await db();
   const tx = d.transaction([STORE, TERMS], 'readwrite');
   for (const rec of docs) await tx.objectStore(STORE).put(rec);
   for (const t of terms) await tx.objectStore(TERMS).put(t);
   await tx.done;
-  return { docs: docs.length, terms: terms.length };
+  return { docs: docs.length, terms: terms.length, resources };
 }
 
 // ---------- term sets ----------
