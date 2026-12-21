@@ -2,7 +2,7 @@
 
 All notable changes to Planfolio. Dates are when the change went live at https://kazirafshanhasin.github.io/planfolio/.
 
-## Unreleased (0.3.0)
+## 0.3.0 · 21 December 2026
 
 - **Resource Hub.** A new menu item with three tabs:
   - **Discover:** search, plus filters that follow your brief. The filters are MYP- and DP-aware: SL/HL only where it applies, MYP criteria, core and project categories only for their programme. There is a grid or list view, and each suggestion says why it is shown.

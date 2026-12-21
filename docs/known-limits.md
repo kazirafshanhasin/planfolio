@@ -1,6 +1,6 @@
 # Known limits
 
-What Planfolio does not do, or does not do yet, as of version 0.2.1 (17 December 2026).
+What Planfolio does not do, or does not do yet, as of version 0.3.0 (21 December 2026).
 
 ## Not verified yet
 
